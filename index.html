@@ -160,7 +160,7 @@ dialog{background:var(--card);color:var(--text);max-height:94dvh;overflow:auto}d
 #report .finance-payment-track{height:22px;background:var(--tablehead)}#report .finance-payment-paid{background:linear-gradient(90deg,#0d9488,#3fc5aa)}#report .finance-payment-open{background:linear-gradient(90deg,#e99028,#f5b65e)}
 #report .finance-payment-card .finance-legend{margin-top:18px;gap:12px 18px}#report .finance-payment-card .finance-dot{width:10px;height:10px}
 #report .finance-assoc-section .association-card{border-radius:14px;position:relative;overflow:hidden;padding:18px}#report .finance-assoc-section .association-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#2563eb}#report .finance-assoc-section .association-card:nth-child(2)::before{background:#0d9488}
-#report .finance-status-section .status-stat{border-radius:13px;padding:15px}#report .finance-status-section .status-stat:nth-child(1){border-top:3px solid #2563eb}#report .finance-status-section .status-stat:nth-child(2){border-top:3px solid #f59e0b}#report .finance-status-section .status-stat:nth-child(3){border-top:3px solid #8b5cf6}#report .finance-status-section .status-stat:nth-child(4){border-top:3px solid #0d9488}
+#report .finance-status-section .status-stat{border-radius:13px;padding:15px}#report .finance-status-section .status-stat:nth-child(1){border-top:3px solid #2563eb}#report .finance-status-section .status-stat:nth-child(2){border-top:3px solid #f59e0b}#report .finance-status-section .status-stat:nth-child(3){border-top:3px solid #2563eb}#report .finance-status-section .status-stat:nth-child(4){border-top:3px solid #0d9488}
 #report .finance-table-details{padding:0;overflow:hidden}#report .finance-table-details>summary{display:flex;align-items:center;gap:12px;cursor:pointer;padding:20px 18px;font-weight:750;font-size:18px;list-style:none}#report .finance-table-details>summary::-webkit-details-marker{display:none}#report .finance-table-details>summary:after{content:"⌄";margin-left:auto;font-size:24px;font-weight:400;color:var(--muted);transition:transform .15s}#report .finance-table-details[open]>summary:after{transform:rotate(180deg)}#report .finance-table-details>summary small{font-size:12px;font-weight:400;color:var(--muted)}#report .finance-table-details>.tablewrap{margin:0 18px 18px}#report .finance-table-details[open]>summary{border-bottom:1px solid var(--border);margin-bottom:14px}
 @media(max-width:900px){#report .finance-panels{grid-template-columns:1fr}}@media(max-width:580px){#report .finance-month-row{grid-template-columns:58px minmax(0,1fr) 90px;gap:7px}#report .finance-table-details>summary{flex-wrap:wrap}#report .finance-table-details>summary small{flex-basis:100%;order:2}}
 </style><style id="v725-finance-games">
@@ -195,7 +195,7 @@ dialog{background:var(--card);color:var(--text);max-height:94dvh;overflow:auto}d
 #games .status-chip strong{margin:0;min-width:24px;text-align:center;border-radius:7px;padding:3px 7px;background:var(--tablehead);font-size:14px}
 #games .status-chip[data-kind="upcoming"]{border-left:4px solid #2563eb}
 #games .status-chip[data-kind="due"]{border-left:4px solid #f59e0b}
-#games .status-chip[data-kind="billed"]{border-left:4px solid #0d9488}
+#games .status-chip[data-kind="billed"]{border-left:4px solid #2563eb}
 #games .status-chip[data-kind="paid"]{border-left:4px solid #16a34a}
 #games .status-chip[data-kind="review"]{border-left:4px solid #d4a017}
 #games .status-chip[aria-pressed="true"]{outline:2px solid var(--accent);outline-offset:1px}
@@ -212,18 +212,18 @@ dialog{background:var(--card);color:var(--text);max-height:94dvh;overflow:auto}d
 #games .status-badge{border-radius:9px;padding:6px 9px}
 #games .status-badge.upcoming{border-color:#93b5ff;background:color-mix(in srgb,#2563eb 12%,var(--card));color:var(--text)}
 #games .status-badge.due{border-color:#f0b567;background:color-mix(in srgb,#f59e0b 14%,var(--card));color:var(--text)}
-#games .status-badge.billed{border-color:#67c6b8;background:color-mix(in srgb,#0d9488 14%,var(--card));color:var(--text)}
+#games .status-badge.billed{border-color:#2563eb;background:#2563eb;color:#fff}
 #games .status-badge.paid{border-color:#7dc99b;background:color-mix(in srgb,#16a34a 14%,var(--card));color:var(--text)}
 #games .status-badge.review{border-color:#e1c16b;background:color-mix(in srgb,#eab308 13%,var(--card));color:var(--text)}
 #games .game-row-upcoming td:first-child{box-shadow:inset 4px 0 0 #2563eb}
 #games .game-row-due td:first-child{box-shadow:inset 4px 0 0 #f59e0b}
-#games .game-row-billed td:first-child{box-shadow:inset 4px 0 0 #0d9488}
+#games .game-row-billed td:first-child{box-shadow:inset 4px 0 0 #2563eb}
 #games .game-row-paid td:first-child{box-shadow:inset 4px 0 0 #16a34a}
 #games .game-row-review td:first-child{box-shadow:inset 4px 0 0 #d4a017}
 #games .game-card{border-top:4px solid var(--border);box-shadow:var(--shadow)}
 #games .game-card[data-status="upcoming"]{border-top-color:#2563eb}
 #games .game-card[data-status="due"]{border-top-color:#f59e0b}
-#games .game-card[data-status="billed"]{border-top-color:#0d9488}
+#games .game-card[data-status="billed"]{border-top-color:#2563eb}
 #games .game-card[data-status="paid"]{border-top-color:#16a34a}
 #games .game-card[data-status="review"]{border-top-color:#d4a017}
 @media(max-width:700px){#report .finance-payment-visual{grid-template-columns:120px minmax(0,1fr);gap:12px}#report .finance-payment-donut{width:118px;height:118px}#report .finance-payment-donut:before{inset:19px}#report .finance-payment-center strong{font-size:21px}#report .finance-status-section .report-status-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -309,7 +309,7 @@ dialog{background:var(--card);color:var(--text);max-height:94dvh;overflow:auto}d
 <body>
 <div class="wrap">
   <h1 style="margin:0 0 4px">Schiedsrichter-Verwaltung</h1>
-  <div class="muted" style="margin-bottom:14px">Version 7.4.8 PWA · Importprüfung nacheinander</div>
+  <div class="muted" style="margin-bottom:14px">Version 7.4.9 PWA · Statusfarben</div>
 
   <div class="top">
     <a class="btn navlink nav-dashboard" href="#dashboard"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9"/><path d="M9 21v-7h6v7"/></svg><span>Start</span></a>
@@ -587,7 +587,7 @@ dialog{background:var(--card);color:var(--text);max-height:94dvh;overflow:auto}d
 <div id="teamAliasList" style="margin-top:8px"></div>
 </div>
 </div></div></div></div></section>
-  <div class="muted" style="text-align:center;margin:22px 0 8px">Schiedsrichter-Verwaltung 7.4.8 PWA · lokal + optional verschlüsselte Konto-Anmeldung für Cloud-Sync</div>
+  <div class="muted" style="text-align:center;margin:22px 0 8px">Schiedsrichter-Verwaltung 7.4.9 PWA · lokal + optional verschlüsselte Konto-Anmeldung für Cloud-Sync</div>
 </div>
 
 <dialog id="gameDlg"><form method="dialog" id="gameForm" class="modal">
