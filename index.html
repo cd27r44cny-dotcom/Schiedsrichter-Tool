@@ -241,11 +241,18 @@ dialog{background:var(--card);color:var(--text);max-height:94dvh;overflow:auto}d
 #games .games-table th:nth-child(4),#games .games-table td:nth-child(4){min-width:225px}
 #games .games-table tbody td:nth-child(4) strong{min-width:205px}
 #games .games-table .rowactions{min-width:195px;width:195px}
-#games .game-actions-main{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#games .game-actions-main{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:6px}
+#games .game-actions-main>.btn:first-child{grid-column:1/-1}
+#games .games-table .rowactions .game-actions-main>.btn{min-height:40px;line-height:1.2;white-space:nowrap}
 #games .game-actions-main>.btn{margin:0!important}
 #games .game-actions-main>.review-action{background:#7c3aed;color:#fff!important;border-color:#7c3aed!important;font-weight:750}
 #games .game-actions-main>.review-action:hover{background:#6d28d9}
-#games .game-card-actions{align-items:center}
+#games .game-card-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;align-items:stretch}
+#games .game-card-actions>.btn{min-width:0;min-height:44px;padding-inline:8px}
+@media(max-width:390px){
+ #games .game-card-actions{grid-template-columns:minmax(0,1fr) 44px}
+ #games .game-card-actions>.btn:first-child{grid-column:1/-1}
+}
 #games .game-card-actions>.btn.review-action{background:#7c3aed;color:#fff;border-color:#7c3aed}
 @media(max-width:650px){#games .games-table th:nth-child(4),#games .games-table td:nth-child(4){min-width:180px}#games .games-table tbody td:nth-child(4) strong{min-width:160px}}
 </style>
@@ -390,11 +397,38 @@ body:has(#statusUndo:not([hidden])){padding-bottom:calc(88px + env(safe-area-ins
   #statusUndo:not([hidden]){font-size:12px;gap:5px;padding:6px 6px 6px 11px}
   #undoBilling{padding:7px}
 }
+</style>
+<style id="dashboard-v751">
+#installApp[hidden]{display:none!important}
+@media (display-mode:standalone),(display-mode:minimal-ui),(display-mode:window-controls-overlay){
+ #installApp{display:none!important}
+}
+.dash-next-layout{margin-bottom:14px}
+.dash-season,.dash-next-layout>.dash-tasks-layout{grid-column:1/-1;min-width:0;margin:0}
+.dash-season .dash-section-label{margin:4px 0 10px}
+.dash-upcoming-card{min-width:0}
+.dash-game-copy{overflow-wrap:anywhere}
+@media(min-width:901px){
+ .tasks-beside{grid-template-rows:min-content auto auto}
+ .tasks-beside>.dash-feature-card{grid-area:1/1/3/2}
+ .tasks-beside>.dash-upcoming-card{grid-area:1/2/2/3}
+ .tasks-beside>.dash-tasks-layout{grid-area:2/2/3/3}
+ .tasks-beside>.dash-season{grid-row:3}
+ .tasks-beside #dashTodoCard>.sectiontitle{margin:0}
+ .tasks-beside #dashTodoCard>.dash-link{display:none}
+ .tasks-beside #dashTodo{grid-template-columns:minmax(0,1fr)}
+ .tasks-beside #dashTodo .dash-task{min-width:0;padding:10px;gap:3px 9px;grid-template-columns:auto minmax(0,1fr) auto;overflow-wrap:anywhere}
+ .tasks-beside #dashTodo .dash-task b{min-width:36px;height:36px}
+}
+@media(min-width:1200px){
+ .tasks-beside:not(.few-games) #dashTodo{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tasks-beside #dashTodo .dash-task:last-child:nth-child(odd){grid-column:1/-1}
+}
 </style></head>
 <body>
 <div class="wrap">
   <h1 style="margin:0 0 4px">Schiedsrichter-Verwaltung</h1>
-  <div class="muted" style="margin-bottom:14px">Version 7.5.0 PWA · Spielvorbereitung & Zahlungen</div>
+  <div class="muted" style="margin-bottom:14px">Version 7.5.1 PWA · Spielvorbereitung & Zahlungen</div>
 
   <div class="top">
     <a class="btn navlink nav-dashboard" href="#dashboard"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9"/><path d="M9 21v-7h6v7"/></svg><span>Start</span></a>
@@ -402,7 +436,7 @@ body:has(#statusUndo:not([hidden])){padding-bottom:calc(88px + env(safe-area-ins
     <a class="btn navlink nav-report" href="#report"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18M16 15h2"/></svg><span>Finanzen</span></a>
     <a class="btn navlink nav-statistics" href="#statistics"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 16 4-5 3 2 5-7"/></svg><span>Statistik</span></a>
     <a class="btn navlink nav-settings" href="#settings"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="var(--card)"/><circle cx="15" cy="17" r="2" fill="var(--card)"/></svg><span>Mehr</span></a>
-    <button type="button" class="btn" onclick="installPWA()">App installieren</button>
+    <button type="button" class="btn" id="installApp" onclick="installPWA()">App installieren</button>
   </div>
   <noscript><div class="notice" style="margin-bottom:12px"><strong>Hinweis:</strong> Die Navigation funktioniert auch ohne JavaScript. Berechnungen, Speichern und Exportieren benötigen jedoch einen normalen Browser mit aktiviertem JavaScript.</div></noscript>
 
@@ -413,10 +447,10 @@ body:has(#statusUndo:not([hidden])){padding-bottom:calc(88px + env(safe-area-ins
       <select id="dashYear" class="btn"><option value="all">Alle Kalenderjahre</option></select>
       <select id="dashAssoc" class="btn"><option value="all">DEB + BEV</option><option>DEB</option><option>BEV</option></select>
     </div>
-    <div class="dash-next-layout">
+    <div class="dash-next-layout" id="dashTop">
       <div class="card dash-feature-card"><div class="dash-feature-title"><span>🏒 Nächster Einsatz</span><span id="dashNextBadge" class="dash-feature-badge">Bevorstehend</span></div><div id="dashFeaturedGame" class="dash-feature-body"><span class="muted">Noch keine bevorstehenden Spiele.</span></div></div>
-      <div class="card dash-upcoming-card"><div class="sectiontitle">Weitere Spiele <span class="muted" style="font-size:13px;font-weight:400">· nächste 5 insgesamt</span></div><div id="dashNextGames" class="dash-list"></div><a href="#games" class="btn dash-link">Alle Spiele ansehen</a></div>
-    </div>
+      <div class="card dash-upcoming-card"><div class="sectiontitle">Weitere Spiele</div><div id="dashNextGames" class="dash-list"></div><a href="#games" class="btn dash-link">Alle Spiele ansehen</a></div>
+      <div class="dash-season">
     <div class="dash-section-label">Saison & Abrechnung</div>
     <div class="hero-grid">
       <div class="card metric-card accent"><div class="metric-label">Spiele bereits absolviert</div><div class="metric-value" id="statPlayed">0</div><div class="metric-sub" id="statPlayedSub">von 0 Spielen</div></div>
@@ -424,8 +458,10 @@ body:has(#statusUndo:not([hidden])){padding-bottom:calc(88px + env(safe-area-ins
       <div class="card metric-card"><div class="metric-label">Davon bezahlt</div><div class="metric-value" id="statPaid">0,00 €</div><div class="metric-sub" id="statPaidSub">0 Spiele bezahlt</div></div>
       <div class="card metric-card"><div class="metric-label">Noch bevorstehend</div><div class="metric-value" id="statUpcoming">0</div><div class="metric-sub" id="statUpcomingMoney">0,00 € geplant</div></div>
     </div>
+      </div>
     <div class="dash-action-grid dash-tasks-layout">
       <div class="card dash-action-card dash-todo-card" id="dashTodoCard"><div class="sectiontitle">Noch zu erledigen</div><div id="dashTodo" class="dash-list"><span class="muted">Keine offenen Aufgaben.</span></div><a href="#games" class="btn dash-link">Zur Spieleverwaltung</a></div>
+    </div>
     </div>
     <div class="overview-split">
       <div class="card"><div class="sectiontitle">Saisonstand</div><div id="dashDetails"></div></div>
@@ -448,8 +484,8 @@ body:has(#statusUndo:not([hidden])){padding-bottom:calc(88px + env(safe-area-ins
       <select id="gameYearFilter" class="btn"><option value="all">Alle Kalenderjahre</option></select>
       <select id="gameAssocFilter" class="btn"><option value="all">DEB + BEV</option><option>DEB</option><option>BEV</option></select>
       <input id="gameSearch" class="btn game-search" type="search" placeholder="Spiel, Mannschaft, Halle suchen …" aria-label="Spiele durchsuchen">
-      <select id="gameStatusFilter" class="btn">
-        <option value="all">Alle Stati</option>
+      <select id="gameStatusFilter" aria-label="Spielstatus" class="btn">
+        <option value="all">Alle Status</option>
         <option value="bevorstehend">Bevorstehend</option>
         <option value="offen">Vergangen · offen</option>
         <option value="abgerechnet">Abgerechnet</option>
@@ -691,7 +727,7 @@ body:has(#statusUndo:not([hidden])){padding-bottom:calc(88px + env(safe-area-ins
 <div id="teamAliasList" style="margin-top:8px"></div>
 </div>
 </div></div></div></div></section>
-  <div class="muted" style="text-align:center;margin:22px 0 8px">Schiedsrichter-Verwaltung 7.5.0 PWA · lokal + optional verschlüsselte Konto-Anmeldung für Cloud-Sync</div>
+  <div class="muted" style="text-align:center;margin:22px 0 8px">Schiedsrichter-Verwaltung 7.5.1 PWA · lokal + optional verschlüsselte Konto-Anmeldung für Cloud-Sync</div>
 </div>
 
 <div id="statusUndo" hidden>
@@ -1772,12 +1808,15 @@ function filteredGames(forDash=false){
    return !g.cancelled&&(g.billingStatus||'offen')===st;
  });
 }
+function gameCount(n,singular='Spiel',plural='Spiele'){
+ return n+' '+(n===1?singular:plural);
+}
 function renderDash(){
  const a=filteredGames(true).filter(g=>!g.cancelled);
  const past=a.filter(g=>hasEnded(g)),upcoming=a.filter(g=>!hasEnded(g));
  const earned=past.reduce((s,g)=>s+effectiveAmount(g),0),paid=past.filter(g=>g.billingStatus==='bezahlt').reduce((s,g)=>s+effectiveAmount(g),0),upcomingMoney=upcoming.reduce((s,g)=>s+effectiveAmount(g),0);
  const km=past.reduce((s,g)=>s+Number(g.km||0),0),meal=mealTotal(past),lev=past.reduce((s,g)=>s+bevLevy(g),0);
- $('statPlayed').textContent=past.length;$('statPlayedSub').textContent=`von ${a.length} Spielen im Zeitraum`;$('statEarned').textContent=money(earned);$('statPaid').textContent=money(paid);$('statPaidSub').textContent=`${past.filter(g=>g.billingStatus==='bezahlt').length} Spiele bezahlt`;$('statUpcoming').textContent=upcoming.length;$('statUpcomingMoney').textContent=`${money(upcomingMoney)} geplant`;
+ $('statPlayed').textContent=past.length;$('statPlayedSub').textContent=`von ${gameCount(a.length,'Spiel','Spielen')} im Zeitraum`;$('statEarned').textContent=money(earned);$('statPaid').textContent=money(paid);$('statPaidSub').textContent=`${gameCount(past.filter(g=>g.billingStatus==='bezahlt').length)} bezahlt`;$('statUpcoming').textContent=upcoming.length;$('statUpcomingMoney').textContent=`${money(upcomingMoney)} geplant`;
  const pct=a.length?Math.round(past.length/a.length*100):0;
  $('dashDetails').innerHTML=`<div class="mini-list"><div class="mini-row"><span>Vergangene · noch offen</span><strong>${past.filter(g=>(g.billingStatus||'offen')==='offen').length}</strong></div><div class="mini-row"><span>Abgerechnet, noch nicht bezahlt</span><strong class="bill-text">${past.filter(g=>g.billingStatus==='abgerechnet').length}</strong></div><div class="mini-row"><span>Gefahrene Kilometer bisher</span><strong>${km1(km)} km</strong></div><div class="mini-row"><span>Verpflegungspauschalen bisher</span><strong>${money(meal)}</strong></div><div class="mini-row"><span>BEV-Spielabgaben bisher</span><strong>${money(lev)}</strong></div></div><div class="progress-wrap"><div class="progress-head"><span>Saisonfortschritt nach Spielen</span><strong>${pct} %</strong></div><div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div></div>`;
  $('dashMonthlyBody').innerHTML=monthlyRows(past);
@@ -1794,7 +1833,7 @@ function renderDash(){
    const league=document.createElement('div');league.className='dash-feature-league';league.textContent=[g.assoc,g.league].filter(Boolean).join(' · ')||'Liga noch offen';
    const teams=document.createElement('div');teams.className='dash-feature-teams';teams.textContent=(g.home||'Heimteam')+' – '+(g.away||'Gastteam');
    const facts=document.createElement('div');facts.className='dash-feature-facts';
-   [['📅',gameDate(g)],['🕒',(g.start||g.time||'Uhrzeit offen')+' Uhr'],['📍',gameHall(g)],['🏒',g.role||'Funktion noch offen']].forEach(([ico,value])=>{const e=document.createElement('div');e.className='dash-feature-fact';const ic=document.createElement('span');ic.textContent=ico;const t=document.createElement('span');t.textContent=value;e.append(ic,t);facts.append(e)});
+   [['📅',gameDate(g)],['🕒',(g.start||g.time)?(g.start||g.time)+' Uhr':'Uhrzeit offen'],['📍',gameHall(g)],['🏒',g.role||'Funktion noch offen']].forEach(([ico,value])=>{const e=document.createElement('div');e.className='dash-feature-fact';const ic=document.createElement('span');ic.textContent=ico;const t=document.createElement('span');t.textContent=value;e.append(ic,t);facts.append(e)});
    const actions=document.createElement('div');actions.className='dash-feature-actions';const btn=document.createElement('button');btn.className='btn primary';btn.type='button';btn.textContent=g.needsReview?'Jetzt prüfen':'Spiel öffnen';btn.onclick=()=>openDashGame(g);actions.append(btn);
    featured.append(league,teams,facts,actions,prepControls(g));
    // Nur hinterlegte Routenwerte verwenden: keine geschätzte Fahrzeit vortäuschen.
@@ -1832,6 +1871,8 @@ function renderDash(){
      {kind:'review',list:reviews,title:'Import prüfen',detail:'Jetzt prüfen',action:()=>startImportReview(reviews)}
    ].filter(x=>x.list.length);
    $('dashTodoCard').classList.toggle('dash-todo-empty',!entries.length);
+   $('dashTop').classList.toggle('tasks-beside',nextAll.length>0&&nextAll.length<=3&&entries.length>0);
+   $('dashTop').classList.toggle('few-games',nextAll.length<=2);
    if(!entries.length)todoBox.textContent='Aktuell keine offenen Aufgaben im gewählten Zeitraum.';
    entries.forEach(x=>{
      const item=document.createElement('button');item.type='button';item.className='dash-task';item.dataset.kind=x.kind;
@@ -1874,6 +1915,16 @@ function setGameView(view){
  if(cards)cards.hidden=view!=='cards';if(table)table.hidden=view==='cards';
  const a=$('gamesTableView'),b=$('gamesCardView');if(a)a.setAttribute('aria-pressed',String(view==='table'));if(b)b.setAttribute('aria-pressed',String(view==='cards'));
 }
+function gameAssignment(g){
+ const system=String(g.system??'').trim();
+ const crew=/^[234]$/.test(system)?system+'-Mann':system==='*'?'beliebig':'';
+ const tournament=g.tournament?'Turnier '+(g.tournamentNo||1)+'. Spiel':'';
+ return [String(g.role||'').trim(),crew,tournament].filter(Boolean).join(' · ');
+}
+function gameLeagueCell(g){
+ const assignment=gameAssignment(g);
+ return escapeHtml(g.league||'Liga noch offen')+(assignment?'<div class="muted">'+escapeHtml(assignment)+'</div>':'');
+}
 function renderGameCards(list){
  const el=$('gamesCards');if(!el)return;
  el.replaceChildren();
@@ -1886,7 +1937,7 @@ function renderGameCards(list){
   const badge=document.createElement('span');badge.className='status-badge '+vs.key;badge.textContent=vs.label;top.append(date,badge);
   if(g.needsReview&&vs.key!=='review'&&!g.cancelled){const review=document.createElement('span');review.className='status-badge review';review.textContent='Import prüfen';top.append(review)}
   const title=document.createElement('div');title.className='game-card-title';title.textContent=(g.home||'Heimteam')+' – '+(g.away||'Gastteam');
-  const meta=document.createElement('div');meta.className='game-card-meta';meta.textContent=[g.assoc,g.league,g.role,g.system&&g.system!=='*'?g.system+'-Mann':null,h?.name].filter(Boolean).join(' · ');
+  const meta=document.createElement('div');meta.className='game-card-meta';meta.textContent=[g.assoc,g.league,gameAssignment(g),h?.name].filter(Boolean).join(' · ');
   const moneyRow=document.createElement('div');moneyRow.className='game-card-money';const fee=document.createElement('strong');fee.textContent=money(effectiveAmount(g));const km=document.createElement('span');km.className='game-card-meta';km.textContent=km1(g.km)+' km';moneyRow.append(fee,km);
   const actions=document.createElement('div');actions.className='game-card-actions';
   const primary=document.createElement('button');primary.type='button';primary.className='btn'+(g.needsReview?' review-action':'');primary.textContent=g.needsReview?'Jetzt prüfen':'Bearbeiten';primary.addEventListener('click',()=>openGame(g.id));actions.append(primary);
@@ -1902,12 +1953,12 @@ function renderGames(){
  const list=filteredGames(false).filter(g=>!q||[g.home,g.away,g.league,g.assoc,g.date,state.halls.find(h=>h.id===g.hallId)?.name].some(v=>String(v||'').toLocaleLowerCase('de').includes(q))).sort((a,b)=>b.date.localeCompare(a.date)||(b.start||'').localeCompare(a.start||''));
  $('gamesBody').innerHTML=list.map(g=>{const h=state.halls.find(x=>x.id===g.hallId),vs=visualGameStatus(g);return `<tr data-game-id="${g.id}" class="game-row-${vs.key}">
  <td>${g.date.split('-').reverse().join('.')}</td><td>${g.start||'–'}</td><td>${g.assoc}</td><td><strong>${escapeHtml(g.home)} – ${escapeHtml(g.away)}</strong>${gameHint(g)?`<small class="game-hint${g.billingStatus==='abgerechnet'?' bill-text':''}">${escapeHtml(gameHint(g))}</small>`:''}${g.cancelled?'<div class="muted">abgesagt</div>':''}</td>
- <td>${g.league}<div class="muted">${g.role} · ${g.system==='*'?'beliebig':g.system+'-Mann'}${g.tournament?' · Turnier '+(g.tournamentNo||1)+'. Spiel':''}</div></td><td><span class="status-badge ${vs.key}">${vs.label}</span>${g.needsReview&&vs.key!=='review'&&!g.cancelled?'<br><span class="status-badge review">Import prüfen</span>':''}</td><td>${h?h.name:'–'}</td>
+ <td>${gameLeagueCell(g)}</td><td><span class="status-badge ${vs.key}">${vs.label}</span>${g.needsReview&&vs.key!=='review'&&!g.cancelled?'<br><span class="status-badge review">Import prüfen</span>':''}</td><td>${h?h.name:'–'}</td>
  <td class="right">${money(feeRule(g))}</td><td class="right"><strong>${money(effectiveAmount(g))}</strong></td><td class="right">${km1(g.km)}</td>
  <td class="rowactions"><div class="game-actions-main"><button class="btn ${g.needsReview?'review-action':''}" onclick="openGame(${g.id})">${g.needsReview?'Jetzt prüfen':'Bearbeiten'}</button><button class="btn" onclick="printInvoice(${g.id})">Rechnung</button><button type="button" class="btn more-action" aria-label="Weitere Aktionen" onclick="openActions(${g.id})">⋯</button></div></td></tr>`}).join('');
  renderGameStatusSummary();
  renderGameCards(list);
- const count=$('gamesResultCount');if(count)count.textContent=list.length+' '+(list.length===1?'Spiel':'Spiele')+' angezeigt';
+ const count=$('gamesResultCount');if(count)count.textContent=gameCount(list.length)+' angezeigt';
  setGameView(currentGameView());
  renderDays();
 }
@@ -2062,8 +2113,11 @@ function parseEasyRefICS(raw){
  return out;
 }
 // Only repair known names. Unknown question marks remain visible for manual review.
+function repairFuessen(value){
+ return String(value||'').replace(/\bEV\s+F(?:[?\uFFFD]|Ã¼)ssen\b/gi,'EV Füssen');
+}
 function repairEasyRefText(value){
- let v=String(value||'');
+ let v=repairFuessen(value);
  const replacements=[
   [/Jung-Eisb\?ren/gi,'Jung-Eisbären'],[/T\?lzer L\?wen/gi,'Tölzer Löwen'],[/T\?lzer/gi,'Tölzer'],
   [/M\?nchen/gi,'München'],[/N\?rnberg/gi,'Nürnberg'],
@@ -2078,23 +2132,18 @@ function repairEasyRefText(value){
 // Never replace arbitrary question marks or rewrite manually edited team names.
 function repairExistingEasyRefTeams(){
  let count=0;
- const known=new Map([
-  ['Jung-Eisb?ren Regensburg','Jung-Eisbären Regensburg'],
-  ['T?lzer L?wen','Tölzer Löwen'],
-  ['Rookie Bulls M?nchen','Rookie Bulls München'],
-  ['EHC 80 N?rnberg','EHC 80 Nürnberg'],
-  ['Selber W?lfe','Selber Wölfe']
- ]);
+ const known=new Set(['Jung-Eisb?ren Regensburg','T?lzer L?wen','Rookie Bulls M?nchen','EHC 80 N?rnberg','Selber W?lfe']);
  for(const g of state.games||[]){
   if(g.source!=='easyRef')continue;
   for(const field of ['home','away']){
    const current=String(g[field]||'');
-   const corrected=known.get(current);
-   if(!corrected)continue;
+   if(!known.has(current)&&repairFuessen(current)===current)continue;
    const snap=g.easyRefSnapshot;
    // Preserve edits: only migrate fields still identical to the imported value,
    // or legacy imported fields without a previous snapshot.
    if(snap&&snap[field]!==current)continue;
+   const corrected=applyTeamAlias(current);
+   if(!corrected||corrected===current)continue;
    g[field]=corrected;count++;
    if(snap)snap[field]=corrected;
   }
@@ -2221,7 +2270,7 @@ function findOrCreateHall(location){
 }
 function easyUid(v){return String(v||'').trim().replace(/^urn:uuid:/i,'').replace(/[{}]/g,'').toLowerCase()}
 function easySignature(v){
- const team=x=>String(x||'').toLocaleLowerCase('de').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9?]/g,'');
+ const team=x=>repairFuessen(x).toLocaleLowerCase('de').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9?]/g,'');
  return [v.date||'',v.start||'',team(v.rawHome||v.home),team(v.rawAway||v.away)].join('|');
 }
 function isEasyGame(g){return g.source==='easyRef'||!!g.easyRefSnapshot||!!g.sourceKey}
@@ -2386,7 +2435,7 @@ function renderReport(){
  const billedTotal=sumFees(billed);
  $('unpaidKpi').style.setProperty('--kpi-color',billed.length?'var(--bill)':'var(--due)');
  renderPayments(billed);
- $('repPlayed').textContent=past.length;$('repPlayedSub').textContent=`von ${a.length} Spielen im Zeitraum`;$('repEarned').textContent=money(earned);$('repPaid').textContent=money(paid);$('repPaidSub').textContent=`${paidGames.length} Spiele bezahlt`;$('repOpen').textContent=money(open);$('repOpenSub').textContent=`${due.length+billed.length} vergangene Spiele nicht bezahlt`;
+ $('repPlayed').textContent=past.length;$('repPlayedSub').textContent=`von ${gameCount(a.length,'Spiel','Spielen')} im Zeitraum`;$('repEarned').textContent=money(earned);$('repPaid').textContent=money(paid);$('repPaidSub').textContent=`${gameCount(paidGames.length)} bezahlt`;$('repOpen').textContent=money(open);$('repOpenSub').textContent=`${gameCount(due.length+billed.length)} noch nicht bezahlt`;
  $('repStatusSummary').innerHTML=`<div class="status-stat"><div class="muted">Bevorstehend</div><div class="n">${upcoming.length}</div><div class="small">${money(upcoming.reduce((s,g)=>s+effectiveAmount(g),0))} geplant</div></div><div class="status-stat"><div class="muted">Vergangen · offen</div><div class="n">${due.length}</div><div class="small">noch nicht abgerechnet</div></div><div class="status-stat"><div class="muted">Abgerechnet</div><div class="n">${billed.length}</div><div class="small bill-text">${money(billedTotal)} ausstehend</div></div><div class="status-stat"><div class="muted">Bezahlt</div><div class="n">${paidGames.length}</div><div class="small">${money(paid)}</div></div>`;
  const monthly={};for(const g of past){const key=String(g.date||'').slice(0,7);if(!/^\d{4}-\d{2}$/.test(key))continue;monthly[key]=(monthly[key]||0)+effectiveAmount(g)}
  const monthKeys=Object.keys(monthly).sort().reverse().slice(0,8);const maxMonth=Math.max(1,...monthKeys.map(k=>monthly[k]));
@@ -2403,7 +2452,7 @@ function renderReport(){
   for(const [color,name,value] of [['#16a34a','Bezahlt',paid],['var(--bill)','Abgerechnet',billedTotal],['#ea8b23','Noch offen',sumFees(due)]]){const row=document.createElement('div');row.className='finance-payment-legend-row';const label=document.createElement('span');const dot=document.createElement('i');dot.style.background=color;label.append(dot,document.createTextNode(name));const amount=document.createElement('strong');amount.textContent=money(value);row.append(label,amount);legend.append(row)}
   visual.append(donut,legend);payBox.append(visual);
  }
- if($('repPaymentNote'))$('repPaymentNote').textContent=upcoming.length+' bevorstehende Spiele · '+money(upcoming.reduce((n,g)=>n+effectiveAmount(g),0))+' geplant (nicht als verdient gezählt)';
+ if($('repPaymentNote'))$('repPaymentNote').textContent=gameCount(upcoming.length,'bevorstehendes Spiel','bevorstehende Spiele')+' · '+money(upcoming.reduce((n,g)=>n+effectiveAmount(g),0))+' geplant (nicht als verdient gezählt)';
  const assocBox=$('repAssocBreakdown');if(assocBox){assocBox.replaceChildren();for(const assoc of ['DEB','BEV']){const games=a.filter(g=>g.assoc===assoc),done=games.filter(g=>hasEnded(g)),paidDone=done.filter(g=>g.billingStatus==='bezahlt');const card=document.createElement('div');card.className='association-card';const heading=document.createElement('strong');heading.textContent=assoc;const count=document.createElement('span');count.textContent=done.length+' absolviert · '+games.filter(g=>!hasEnded(g)).length+' bevorstehend';const value=document.createElement('b');value.textContent=money(done.reduce((n,g)=>n+effectiveAmount(g),0));const sub=document.createElement('small');sub.textContent=money(paidDone.reduce((n,g)=>n+effectiveAmount(g),0))+' bezahlt';card.append(heading,count,value,sub);assocBox.append(card)}}
  $('repFinanceDetails').innerHTML=`<div class="mini-list"><div class="mini-row"><span>Regelgebühren vergangener Spiele</span><strong>${money(rule)}</strong></div><div class="mini-row"><span>Abweichung tatsächlich / Regel</span><strong>${money(earned-rule)}</strong></div><div class="mini-row"><span>BEV-Spielabgaben</span><strong>${money(levy)}</strong></div><div class="mini-row"><span>Gefahrene Kilometer</span><strong>${km1(km)} km</strong></div></div>`;
  const lg={};for(const g of past){const k=g.assoc+'|'+g.league;lg[k]??={assoc:g.assoc,league:g.league,n:0,rule:0,actual:0,km:0};lg[k].n++;lg[k].rule+=feeRule(g);lg[k].actual+=effectiveAmount(g);lg[k].km+=Number(g.km||0)}
@@ -2640,7 +2689,7 @@ $('syncLogout').onclick=()=>{syncSession=null;safeSet(SYNC_SESSION_KEY,'null');s
 $('syncAuto').onchange=()=>{persistSyncConfig();if(syncCfg.auto)scheduleCloudPush()};
 
 $('exportBackup').onclick=downloadBackup;
-$('importBackup').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text());if(!obj||!Array.isArray(obj.games)||!Array.isArray(obj.fees)||!Array.isArray(obj.halls))throw new Error('Format');resetBillingUI();state=obj;save();renderAll();alert('Backup importiert')}catch(err){alert('Das Backup konnte nicht importiert werden.')}e.target.value=''};
+$('importBackup').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text());if(!obj||!Array.isArray(obj.games)||!Array.isArray(obj.fees)||!Array.isArray(obj.halls))throw new Error('Format');resetBillingUI();state=obj;repairExistingEasyRefTeams();save();renderAll();alert('Backup importiert')}catch(err){alert('Das Backup konnte nicht importiert werden.')}e.target.value=''};
 $('autoTimes').onclick=calculateTimes;
 $('gBillingStatus').onchange=()=>{const t=localIsoDate(),s=$('gBillingStatus').value;
  if((s==='abgerechnet'||s==='bezahlt')&&!$('gBilledDate').value)$('gBilledDate').value=t;
@@ -2912,9 +2961,25 @@ setTimeout(async()=>{await cloudStartupSync();if(!billingReady){billingReady=tru
 <script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=7.5.0', {updateViaCache:'none'}).then(reg => reg.update()).catch(err => console.warn('Service Worker:', err));
+    navigator.serviceWorker.register('./sw.js?v=7.5.1', {updateViaCache:'none'}).then(reg => reg.update()).catch(err => console.warn('Service Worker:', err));
   });
 }
+(() => {
+  const button = document.getElementById('installApp');
+  const appMode = window.matchMedia?.('(display-mode: standalone), (display-mode: minimal-ui), (display-mode: window-controls-overlay)');
+  let installed = false;
+  function refreshInstallButton() {
+    button.hidden = installed || navigator.standalone === true || !!appMode?.matches;
+  }
+  refreshInstallButton();
+  appMode?.addEventListener?.('change', refreshInstallButton);
+  window.addEventListener('pageshow', refreshInstallButton);
+  window.addEventListener('appinstalled', () => {
+    installed = true;
+    window.__pwaInstallPrompt = null;
+    refreshInstallButton();
+  });
+})();
 window.addEventListener('beforeinstallprompt', (event) => {
   event.preventDefault();
   window.__pwaInstallPrompt = event;
