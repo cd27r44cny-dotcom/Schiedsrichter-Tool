@@ -1,5 +1,36 @@
-const CACHE='sr-tool-v7.4.10-20261212';
+const CACHE='sr-tool-v7.5.0-20261224';
 const CORE=['./','./index.html','./invoice.html','./invoice.js','./deb-rechnung-vorlage.png','./manifest.webmanifest','./icons/icon-180.png','./icons/icon-192.png','./icons/icon-512.png'];
-self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE).catch(()=>{})))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
-self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.mode==='navigate'){e.respondWith(fetch(e.request,{cache:'no-store'}).then(r=>{const x=r.clone();caches.open(CACHE).then(c=>c.put(e.request,x));return r}).catch(()=>caches.match(e.request).then(r=>r||caches.match('./index.html'))));return}e.respondWith(fetch(e.request,{cache:'no-store'}).then(r=>{if(r.ok&&u.origin===location.origin){const x=r.clone();caches.open(CACHE).then(c=>c.put(e.request,x))}return r}).catch(()=>caches.match(e.request)))});
+self.addEventListener('install',event=>{
+  event.waitUntil((async()=>{
+    const store=await caches.open(CACHE);
+    await Promise.all(CORE.map(async path=>{
+      const response=await fetch(path,{cache:'reload'});
+      if(response.ok)await store.put(path,response);
+      else if(path==='./index.html')throw new Error('Startseite fehlt');
+    }));
+    await self.skipWaiting();
+  })());
+});
+self.addEventListener('activate',event=>{
+  event.waitUntil((async()=>{
+    const keys=await caches.keys();
+    await Promise.all(keys.filter(k=>k.startsWith('sr-tool-v')&&k!==CACHE).map(k=>caches.delete(k)));
+    await self.clients.claim();
+  })());
+});
+const paths=new Map(CORE.map(p=>[new URL(p,self.registration.scope).href,p]));
+self.addEventListener('fetch',event=>{
+  if(event.request.method!=='GET')return;
+  const u=new URL(event.request.url);
+  // Druckzeit und Versionsnummern ändern den Inhalt der statischen Dateien nicht.
+  const path=paths.get(u.origin+u.pathname);
+  if(!path)return;
+  const response=fetch(event.request,{cache:'no-store'});
+  event.waitUntil(response.then(r=>{
+    if(r.ok){const copy=r.clone();return caches.open(CACHE).then(c=>c.put(path,copy))}
+  }).catch(()=>{}));
+  event.respondWith(response.catch(async()=>{
+    const store=await caches.open(CACHE);
+    return await store.match(path)||Response.error();
+  }));
+});

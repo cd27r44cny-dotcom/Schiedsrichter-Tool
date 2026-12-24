@@ -56,7 +56,7 @@ dialog{background:var(--card);color:var(--text);max-height:94dvh;overflow:auto}d
 @media(max-width:480px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.big{font-size:20px}.pageheading{flex-wrap:wrap}.pageheading #addGameTop{width:100%}.filterbar select{flex:1 1 100%}.filterbar button{flex:1 1 100%}.formgrid{grid-template-columns:minmax(0,1fr)}}
 
 /* v6.4.12 Spielstatus */
-.status-summary{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.status-chip{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:999px;padding:7px 11px;font-size:13px;font-weight:650;cursor:pointer}.status-chip strong{margin-left:5px}.status-chip[data-kind="upcoming"]{border-color:#8ab4ff;background:color-mix(in srgb,var(--accent2) 70%,var(--card))}.status-chip[data-kind="due"]{border-color:#f0a44b;background:color-mix(in srgb,#f59e0b 12%,var(--card))}.status-chip[data-kind="billed"]{border-color:#68b58a;background:color-mix(in srgb,#22c55e 10%,var(--card))}.status-chip[data-kind="review"]{border-color:#d6a72d;background:color-mix(in srgb,#eab308 12%,var(--card))}.status-badge{display:inline-flex;align-items:center;white-space:nowrap;border-radius:999px;padding:5px 9px;font-size:12px;font-weight:750;border:1px solid var(--border)}.status-badge.upcoming{border-color:#8ab4ff;background:color-mix(in srgb,var(--accent2) 75%,var(--card))}.status-badge.due{border-color:#f0a44b;background:color-mix(in srgb,#f59e0b 14%,var(--card))}.status-badge.billed,.status-badge.paid{border-color:#68b58a;background:color-mix(in srgb,#22c55e 11%,var(--card))}.status-badge.review{border-color:#d6a72d;background:color-mix(in srgb,#eab308 14%,var(--card))}.status-badge.cancelled{opacity:.75}.game-row-due td:first-child{box-shadow:inset 4px 0 0 #f0a44b}.game-row-review td:first-child{box-shadow:inset 4px 0 0 #d6a72d}.game-row-billed td:first-child,.game-row-paid td:first-child{box-shadow:inset 4px 0 0 #68b58a}
+.status-summary{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.status-chip{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:999px;padding:7px 11px;font-size:13px;font-weight:650;cursor:pointer}.status-chip strong{margin-left:5px}.status-chip[data-kind="upcoming"]{border-color:#8ab4ff;background:color-mix(in srgb,var(--accent2) 70%,var(--card))}.status-chip[data-kind="due"]{border-color:#f0a44b;background:color-mix(in srgb,#f59e0b 12%,var(--card))}.status-chip[data-kind="billed"]{border-color:var(--bill);background:color-mix(in srgb,var(--bill) 10%,var(--card))}.status-chip[data-kind="review"]{border-color:#d6a72d;background:color-mix(in srgb,#eab308 12%,var(--card))}.status-badge{display:inline-flex;align-items:center;white-space:nowrap;border-radius:999px;padding:5px 9px;font-size:12px;font-weight:750;border:1px solid var(--border)}.status-badge.upcoming{border-color:#8ab4ff;background:color-mix(in srgb,var(--accent2) 75%,var(--card))}.status-badge.due{border-color:#f0a44b;background:color-mix(in srgb,#f59e0b 14%,var(--card))}.status-badge.paid{border-color:#68b58a;background:color-mix(in srgb,#22c55e 11%,var(--card))}.status-badge.review{border-color:#d6a72d;background:color-mix(in srgb,#eab308 14%,var(--card))}.status-badge.cancelled{opacity:.75}.game-row-due td:first-child{box-shadow:inset 4px 0 0 #f0a44b}.game-row-review td:first-child{box-shadow:inset 4px 0 0 #d6a72d}.game-row-paid td:first-child{box-shadow:inset 4px 0 0 #68b58a}
 
 /* v6.4.13 – kompakte Saisonübersicht */
 .hero-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.metric-card{position:relative;overflow:hidden}.metric-card .metric-label{color:var(--muted);font-size:13px;font-weight:650}.metric-card .metric-value{font-size:28px;font-weight:800;letter-spacing:-.6px;margin-top:5px}.metric-card .metric-sub{color:var(--muted);font-size:12px;margin-top:5px}.metric-card.accent{border-color:color-mix(in srgb,var(--accent) 35%,var(--border));background:color-mix(in srgb,var(--accent2) 34%,var(--card))}.overview-split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:12px;margin-top:12px}.mini-list{display:grid;gap:2px}.mini-row{display:flex;justify-content:space-between;gap:18px;padding:9px 0;border-bottom:1px solid var(--border)}.mini-row:last-child{border-bottom:0}.mini-row span{color:var(--muted)}.progress-wrap{margin-top:14px}.progress-head{display:flex;justify-content:space-between;gap:12px;font-size:13px;margin-bottom:7px}.progress-track{height:9px;border-radius:999px;background:var(--tablehead);overflow:hidden}.progress-fill{height:100%;border-radius:999px;background:var(--accent)}.report-status-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}.status-stat{padding:13px;border:1px solid var(--border);border-radius:12px;background:var(--card)}.status-stat .n{font-size:22px;font-weight:800;margin-top:3px}.status-stat .small{font-size:12px;color:var(--muted);margin-top:3px}
@@ -160,7 +160,7 @@ dialog{background:var(--card);color:var(--text);max-height:94dvh;overflow:auto}d
 #report .finance-payment-track{height:22px;background:var(--tablehead)}#report .finance-payment-paid{background:linear-gradient(90deg,#0d9488,#3fc5aa)}#report .finance-payment-open{background:linear-gradient(90deg,#e99028,#f5b65e)}
 #report .finance-payment-card .finance-legend{margin-top:18px;gap:12px 18px}#report .finance-payment-card .finance-dot{width:10px;height:10px}
 #report .finance-assoc-section .association-card{border-radius:14px;position:relative;overflow:hidden;padding:18px}#report .finance-assoc-section .association-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#2563eb}#report .finance-assoc-section .association-card:nth-child(2)::before{background:#0d9488}
-#report .finance-status-section .status-stat{border-radius:13px;padding:15px}#report .finance-status-section .status-stat:nth-child(1){border-top:3px solid #2563eb}#report .finance-status-section .status-stat:nth-child(2){border-top:3px solid #f59e0b}#report .finance-status-section .status-stat:nth-child(3){border-top:3px solid #2563eb}#report .finance-status-section .status-stat:nth-child(4){border-top:3px solid #0d9488}
+#report .finance-status-section .status-stat{border-radius:13px;padding:15px}#report .finance-status-section .status-stat:nth-child(1){border-top:3px solid #2563eb}#report .finance-status-section .status-stat:nth-child(2){border-top:3px solid #f59e0b}#report .finance-status-section .status-stat:nth-child(3){border-top:3px solid var(--bill)}#report .finance-status-section .status-stat:nth-child(4){border-top:3px solid #16a34a}
 #report .finance-table-details{padding:0;overflow:hidden}#report .finance-table-details>summary{display:flex;align-items:center;gap:12px;cursor:pointer;padding:20px 18px;font-weight:750;font-size:18px;list-style:none}#report .finance-table-details>summary::-webkit-details-marker{display:none}#report .finance-table-details>summary:after{content:"⌄";margin-left:auto;font-size:24px;font-weight:400;color:var(--muted);transition:transform .15s}#report .finance-table-details[open]>summary:after{transform:rotate(180deg)}#report .finance-table-details>summary small{font-size:12px;font-weight:400;color:var(--muted)}#report .finance-table-details>.tablewrap{margin:0 18px 18px}#report .finance-table-details[open]>summary{border-bottom:1px solid var(--border);margin-bottom:14px}
 @media(max-width:900px){#report .finance-panels{grid-template-columns:1fr}}@media(max-width:580px){#report .finance-month-row{grid-template-columns:58px minmax(0,1fr) 90px;gap:7px}#report .finance-table-details>summary{flex-wrap:wrap}#report .finance-table-details>summary small{flex-basis:100%;order:2}}
 </style><style id="v725-finance-games">
@@ -168,7 +168,7 @@ dialog{background:var(--card);color:var(--text);max-height:94dvh;overflow:auto}d
 #report .finance-payment-card{display:flex;flex-direction:column}
 #report .finance-payment-card #repPaymentVisual{flex:1;display:flex;align-items:center}
 #report .finance-payment-visual{display:grid;grid-template-columns:156px minmax(0,1fr);gap:24px;align-items:center;width:100%;padding:4px 0}
-#report .finance-payment-donut{width:154px;height:154px;border-radius:50%;display:grid;place-items:center;position:relative;background:conic-gradient(#0d9488 0 var(--paid-percent),#f59e0b var(--paid-percent) 100%)}
+#report .finance-payment-donut{width:154px;height:154px;border-radius:50%;display:grid;place-items:center;position:relative;background:conic-gradient(#16a34a 0 var(--paid-percent),var(--bill) var(--paid-percent) var(--invoiced-end),#ea8b23 var(--invoiced-end) 100%)}
 #report .finance-payment-donut:before{content:"";position:absolute;inset:24px;border-radius:50%;background:var(--card)}
 #report .finance-payment-center{z-index:1;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
 #report .finance-payment-center strong{font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
@@ -195,7 +195,7 @@ dialog{background:var(--card);color:var(--text);max-height:94dvh;overflow:auto}d
 #games .status-chip strong{margin:0;min-width:24px;text-align:center;border-radius:7px;padding:3px 7px;background:var(--tablehead);font-size:14px}
 #games .status-chip[data-kind="upcoming"]{border-left:4px solid #2563eb}
 #games .status-chip[data-kind="due"]{border-left:4px solid #f59e0b}
-#games .status-chip[data-kind="billed"]{border-left:4px solid #2563eb}
+#games .status-chip[data-kind="billed"]{border-left:4px solid var(--bill)}
 #games .status-chip[data-kind="paid"]{border-left:4px solid #16a34a}
 #games .status-chip[data-kind="review"]{border-left:4px solid #d4a017}
 #games .status-chip[aria-pressed="true"]{outline:2px solid var(--accent);outline-offset:1px}
@@ -212,18 +212,18 @@ dialog{background:var(--card);color:var(--text);max-height:94dvh;overflow:auto}d
 #games .status-badge{border-radius:9px;padding:6px 9px}
 #games .status-badge.upcoming{border-color:#93b5ff;background:color-mix(in srgb,#2563eb 12%,var(--card));color:var(--text)}
 #games .status-badge.due{border-color:#f0b567;background:color-mix(in srgb,#f59e0b 14%,var(--card));color:var(--text)}
-#games .status-badge.billed{border-color:#6495ef;background:color-mix(in srgb,#2563eb 17%,var(--card));color:var(--text)}
+#games .status-badge.billed{border-color:color-mix(in srgb,var(--bill) 65%,var(--border));background:color-mix(in srgb,var(--bill) 15%,var(--card));color:var(--text)}
 #games .status-badge.paid{border-color:#7dc99b;background:color-mix(in srgb,#16a34a 14%,var(--card));color:var(--text)}
 #games .status-badge.review{border-color:#e1c16b;background:color-mix(in srgb,#eab308 13%,var(--card));color:var(--text)}
 #games .game-row-upcoming td:first-child{box-shadow:inset 4px 0 0 #2563eb}
 #games .game-row-due td:first-child{box-shadow:inset 4px 0 0 #f59e0b}
-#games .game-row-billed td:first-child{box-shadow:inset 4px 0 0 #2563eb}
+#games .game-row-billed td:first-child{box-shadow:inset 4px 0 0 var(--bill)}
 #games .game-row-paid td:first-child{box-shadow:inset 4px 0 0 #16a34a}
 #games .game-row-review td:first-child{box-shadow:inset 4px 0 0 #d4a017}
 #games .game-card{border-top:4px solid var(--border);box-shadow:var(--shadow)}
 #games .game-card[data-status="upcoming"]{border-top-color:#2563eb}
 #games .game-card[data-status="due"]{border-top-color:#f59e0b}
-#games .game-card[data-status="billed"]{border-top-color:#2563eb}
+#games .game-card[data-status="billed"]{border-top-color:var(--bill)}
 #games .game-card[data-status="paid"]{border-top-color:#16a34a}
 #games .game-card[data-status="review"]{border-top-color:#d4a017}
 @media(max-width:700px){#report .finance-payment-visual{grid-template-columns:120px minmax(0,1fr);gap:12px}#report .finance-payment-donut{width:118px;height:118px}#report .finance-payment-donut:before{inset:19px}#report .finance-payment-center strong{font-size:21px}#report .finance-status-section .report-status-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -245,12 +245,6 @@ dialog{background:var(--card);color:var(--text);max-height:94dvh;overflow:auto}d
 #games .game-actions-main>.btn{margin:0!important}
 #games .game-actions-main>.review-action{background:#7c3aed;color:#fff!important;border-color:#7c3aed!important;font-weight:750}
 #games .game-actions-main>.review-action:hover{background:#6d28d9}
-#games .game-more{position:relative;display:inline-block}
-#games .game-more>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:34px;padding:5px 10px;border:1px solid var(--border);border-radius:9px;background:var(--card);font-size:20px;font-weight:750;line-height:1;color:var(--text)}
-#games .game-more>summary::-webkit-details-marker{display:none}
-#games .game-more[open]>summary{border-color:#7c3aed}
-#games .game-more-panel{position:absolute;z-index:25;right:0;top:calc(100% + 5px);min-width:170px;padding:6px;display:grid;gap:4px;background:var(--card);border:1px solid var(--border);box-shadow:0 10px 25px #0f172a22;border-radius:12px}
-#games .game-more-panel button{width:100%;text-align:left;white-space:nowrap;margin:0!important;justify-content:flex-start}
 #games .game-card-actions{align-items:center}
 #games .game-card-actions>.btn.review-action{background:#7c3aed;color:#fff;border-color:#7c3aed}
 @media(max-width:650px){#games .games-table th:nth-child(4),#games .games-table td:nth-child(4){min-width:180px}#games .games-table tbody td:nth-child(4) strong{min-width:160px}}
@@ -305,11 +299,102 @@ dialog{background:var(--card);color:var(--text);max-height:94dvh;overflow:auto}d
 .dash-travel-label{font-size:12px;color:var(--muted)}
 .dash-travel-note{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.5}
 @media(max-width:550px){.dash-travel-grid{grid-template-columns:1fr 1fr}}
+</style>
+<style id="v750">:root{--bill:#e24247;--review:#7c3aed;--due:#ea8b23}
+.bill-text,#report #paymentTotal,#report .status-stat:nth-child(3) .n{color:var(--danger)}
+#games .status-chip[data-kind="billed"][aria-pressed=true]{outline-color:var(--bill)}
+#games .status-chip[data-kind=billed] strong{background:var(--errorbg);color:var(--danger)}
+#games .game-hint{display:block;font-size:12px;line-height:1.45;margin-top:3px;font-weight:600}
+#games .game-hint:not(.bill-text){color:var(--muted)}
+#games .more-action{font-size:19px!important;line-height:1;min-width:40px;padding:5px 8px!important;margin:0}
+#games .games-table .rowactions .more-action{margin:0}
+#gameActions{max-width:415px}
+#actionTeams{font-weight:650;overflow-wrap:anywhere;line-height:1.5;margin:0 0 15px}
+#gameActions .modal>.btn{width:100%;margin-top:12px}
+#gameActions #changeBilling:not([hidden]){font-weight:650;color:var(--accent)}
+#gameActions .prep-checks{display:grid;grid-template-columns:1fr}
+.prep-checks{display:flex;align-items:center;flex-wrap:wrap;column-gap:20px;row-gap:0;font-size:14px}
+.edit-prep{grid-column:1/-1;background:var(--bg);border-radius:10px;padding:2px 12px}
+#dashFeaturedGame .prep-checks{margin:7px 0 -7px;column-gap:16px;font-size:13px}
+.prep-checks label,#paymentTools label{display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer}
+.prep-checks input,#paymentTools input[type=checkbox]{flex-shrink:0;width:20px;height:20px;accent-color:var(--accent);margin:0;cursor:pointer}
+#dashFeaturedGame .prep-checks label:has(input:checked){font-weight:650}
+.billing-info{font-size:13px;line-height:1.4;align-self:center;color:var(--muted)}
+#dashTodo{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+#dashTodo .dash-task{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;gap:3px 12px;align-items:center;color:var(--text);text-align:left;cursor:pointer}
+#dashTodo .dash-task:hover{background:var(--hover)}
+#dashTodo [data-kind=due]{--tint:var(--due)}
+#dashTodo [data-kind=billed]{--tint:var(--bill)}
+#dashTodo [data-kind=review]{--tint:var(--review)}
+#dashTodo .dash-task b{grid-row:1/3;min-width:41px;height:41px;background:color-mix(in srgb,var(--tint) 16%,var(--card));border:1px solid color-mix(in srgb,var(--tint) 52%,var(--border));font-variant-numeric:tabular-nums}
+#dashTodo .dash-task i{grid-column:3;grid-row:1/3;font-style:normal;font-size:22px;color:var(--muted)}
+#dashTodo .dash-task span{font-weight:650}
+#dashTodo .dash-task strong{font-size:13px;font-weight:500;color:var(--muted)}
+#dashTodo .dash-task[data-kind=billed] strong{color:var(--danger);font-weight:650}
+#report #payments{scroll-margin-top:94px}
+#report #payments summary{gap:10px;flex-wrap:wrap}
+#report #payments summary:after{margin-left:3px}
+#report #payments summary small{font-weight:600;font-size:13px}
+#paymentTotal{margin-left:auto;font-size:17px;font-variant-numeric:tabular-nums}
+#paymentBody{padding:0 18px 16px}
+#paymentBody p{margin:0;line-height:1.5}
+#paymentTools{font-size:14px}
+#paymentTools .muted{font-size:13px}
+.pay-header,#payBar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pay-header{padding:0 12px 6px;font-weight:600}
+.pay-header span{font-weight:400}
+#paymentRows{max-height:min(50vh,490px);overflow:auto;overscroll-behavior:contain}
+#paymentRows .pay-row{display:grid;grid-template-columns:20px minmax(0,1.55fr) minmax(180px,1fr) auto;gap:14px;padding:14px 12px;border-top:1px solid var(--border);line-height:1.4}
+#paymentRows .pay-row:has(:checked){background:var(--accent2)}
+#paymentRows .pay-row:hover{background:var(--hover)}
+#paymentRows .pay-row small{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+#paymentRows .pay-row span{overflow-wrap:anywhere}
+#paymentRows .pay-row b{font-size:16px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;color:var(--danger)}
+#payBar{padding:12px 0 0;border-top:1px solid var(--border)}
+#payBar label{white-space:nowrap}
+#paymentDate{border:1px solid var(--border);border-radius:10px;min-height:44px;padding:6px 9px;width:152px}
+#selectionSum{margin-right:auto;font-variant-numeric:tabular-nums}
+#paymentTools #paymentNote{margin:10px 0 0}
+#markPaid{font-weight:650}
+#markPaid:disabled{background:var(--tablehead);color:var(--muted);border-color:var(--border);cursor:default}
+#report .finance-payment-legend-row:nth-child(2) strong{color:var(--danger)}
+#report .finance-payment-legend{min-width:0}
+#statusUndo:not([hidden]){position:fixed;display:flex;gap:10px;align-items:center;z-index:45;bottom:max(15px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);border-radius:14px;padding:7px 9px 7px 16px;background:var(--text);color:var(--card);max-width:calc(100vw - 24px);width:max-content;box-shadow:0 6px 24px #0003;font-size:14px}
+body:has(#statusUndo:not([hidden])){padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+#undoBilling{font-weight:650}
+#dismissUndo{border:none;background:none;color:inherit;font-size:22px;cursor:pointer;min-height:42px;width:36px}
+@media(min-width:901px) and (max-width:1070px){
+  #report .finance-panels{grid-template-columns:1fr 1fr}
+  #report .finance-payment-visual{grid-template-columns:125px minmax(0,1fr);gap:14px}
+  #report .finance-payment-donut{width:122px;height:122px}
+  #report .finance-payment-donut:before{inset:19px}
+  #report .finance-payment-center strong{font-size:21px}
+}
+@media(max-width:740px){
+  #paymentBody{padding:0 12px 12px}
+  #paymentRows .pay-row{grid-template-columns:20px 1fr auto;gap:4px 10px;padding:12px 6px}
+  #paymentRows .pay-row input{grid-row:1/3}
+  #paymentRows .pay-row .pay-when{grid-column:2/4;grid-row:2;font-size:12px}
+  #paymentRows .pay-row .pay-when small{display:inline}
+  #paymentRows .pay-row .pay-when small:before{content:' · '}
+  #paymentRows .pay-row b{font-size:14px}
+  .pay-header{padding-left:6px}
+  #selectionSum{flex-basis:100%}
+}
+@media(max-width:540px){
+  #report #payments summary{font-size:16px;padding:14px}
+  #report #paymentTotal{font-size:15px}
+  #report .finance-payment-visual{grid-template-columns:1fr;justify-items:center}
+  #report .finance-payment-legend{width:100%}
+  #payBar .btn,#payBar label{width:100%;justify-content:space-between}
+  #statusUndo:not([hidden]){font-size:12px;gap:5px;padding:6px 6px 6px 11px}
+  #undoBilling{padding:7px}
+}
 </style></head>
 <body>
 <div class="wrap">
   <h1 style="margin:0 0 4px">Schiedsrichter-Verwaltung</h1>
-  <div class="muted" style="margin-bottom:14px">Version 7.4.10 PWA · Einheitliches Statusdesign</div>
+  <div class="muted" style="margin-bottom:14px">Version 7.5.0 PWA · Spielvorbereitung & Zahlungen</div>
 
   <div class="top">
     <a class="btn navlink nav-dashboard" href="#dashboard"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9"/><path d="M9 21v-7h6v7"/></svg><span>Start</span></a>
@@ -400,13 +485,32 @@ dialog{background:var(--card);color:var(--text);max-height:94dvh;overflow:auto}d
     <div class="hero-grid finance-kpis">
       <div class="card metric-card finance-kpi finance-kpi-green"><div class="finance-kpi-top"><div class="metric-label">Bisher verdient</div><span aria-hidden="true">€</span></div><div class="metric-value" id="repEarned">0,00 €</div><div class="metric-sub">aus vergangenen Spielen</div></div>
       <div class="card metric-card finance-kpi finance-kpi-teal"><div class="finance-kpi-top"><div class="metric-label">Bereits bezahlt</div><span aria-hidden="true">✓</span></div><div class="metric-value" id="repPaid">0,00 €</div><div class="metric-sub" id="repPaidSub">0 Spiele bezahlt</div></div>
-      <div class="card metric-card finance-kpi finance-kpi-orange"><div class="finance-kpi-top"><div class="metric-label">Offener Betrag</div><span aria-hidden="true">◷</span></div><div class="metric-value" id="repOpen">0,00 €</div><div class="metric-sub" id="repOpenSub">vergangene, noch nicht bezahlte Spiele</div></div>
+      <div id="unpaidKpi" class="card metric-card finance-kpi finance-kpi-orange"><div class="finance-kpi-top"><div class="metric-label">Noch nicht bezahlt</div><span aria-hidden="true">◷</span></div><div class="metric-value" id="repOpen">0,00 €</div><div class="metric-sub" id="repOpenSub">vergangene, noch nicht bezahlte Spiele</div></div>
       <div class="card metric-card finance-kpi finance-kpi-blue"><div class="finance-kpi-top"><div class="metric-label">Spiele absolviert</div><span aria-hidden="true">▦</span></div><div class="metric-value" id="repPlayed">0</div><div class="metric-sub" id="repPlayedSub">im gewählten Zeitraum</div></div>
     </div>
     <div class="finance-panels">
       <div class="card finance-month-card"><div class="sectiontitle">Einnahmen nach Monat</div><p class="muted" style="margin:0 0 14px">Nur bereits absolvierte Spiele · tatsächliche Gebühren</p><div id="repMonthlyChart" class="finance-month-bars"></div></div>
       <div class="card finance-payment-card"><div class="sectiontitle">Zahlungsübersicht</div><p class="muted" style="margin:0 0 14px">Verdient und bereits bezahlt – zukünftige Spiele werden nicht mitgezählt.</p><div id="repPaymentVisual"></div><div id="repPaymentNote" class="muted finance-payment-note" style="margin-top:12px"></div></div>
     </div>
+    <details class="card finance-table-details" id="payments">
+      <summary><span>Ausstehende Zahlungen</span><small id="paymentCount"></small><b id="paymentTotal"></b></summary>
+      <div id="paymentBody">
+        <p id="paymentEmpty" class="muted">Keine ausstehenden Zahlungen im gewählten Zeitraum.</p>
+        <div id="paymentTools" hidden>
+          <div class="pay-header">
+            <label><input id="allPayments" type="checkbox">Alle auswählen</label>
+            <span class="muted">Älteste Abrechnung zuerst</span>
+          </div>
+          <div id="paymentRows"></div>
+          <div id="payBar">
+            <strong id="selectionSum" aria-live="polite"></strong>
+            <label>Bezahlt am <input id="paymentDate" type="date" required></label>
+            <button type="button" class="btn primary" id="markPaid" disabled>Als bezahlt markieren</button>
+          </div>
+          <p class="muted" id="paymentNote" hidden></p>
+        </div>
+      </div>
+    </details>
     <div class="card finance-assoc-section" style="margin-top:12px"><div class="sectiontitle">DEB und BEV im Vergleich</div><div id="repAssocBreakdown" class="association-breakdown"></div></div>
     <div class="card finance-status-section" style="margin-top:12px"><div class="sectiontitle">Abrechnungsstatus & Details</div><div id="repStatusSummary" class="report-status-grid"></div><div id="repFinanceDetails" style="margin-top:12px"></div></div>
     <details class="card finance-table-details" style="margin-top:12px">
@@ -587,9 +691,21 @@ dialog{background:var(--card);color:var(--text);max-height:94dvh;overflow:auto}d
 <div id="teamAliasList" style="margin-top:8px"></div>
 </div>
 </div></div></div></div></section>
-  <div class="muted" style="text-align:center;margin:22px 0 8px">Schiedsrichter-Verwaltung 7.4.10 PWA · lokal + optional verschlüsselte Konto-Anmeldung für Cloud-Sync</div>
+  <div class="muted" style="text-align:center;margin:22px 0 8px">Schiedsrichter-Verwaltung 7.5.0 PWA · lokal + optional verschlüsselte Konto-Anmeldung für Cloud-Sync</div>
 </div>
 
+<div id="statusUndo" hidden>
+  <span id="undoMessage" role="status"></span>
+  <button type="button" class="btn" id="undoBilling">Rückgängig</button>
+  <button type="button" aria-label="Hinweis schließen" id="dismissUndo">×</button>
+</div>
+<dialog id="gameActions" aria-labelledby="moreTitle"><div class="modal">
+  <div class="modaltop"><strong id="moreTitle">Spielaktionen</strong><button class="btn" id="closeActions" type="button">Schließen</button></div>
+  <div id="actionTeams"></div>
+  <div id="actionPrep"></div>
+  <button class="btn" type="button" id="changeBilling"></button>
+  <button class="btn danger" type="button" id="removeGame">Spiel löschen</button>
+</div></dialog>
 <dialog id="gameDlg"><form method="dialog" id="gameForm" class="modal">
   <div class="modaltop"><strong id="gameTitle">Spiel hinzufügen</strong><button type="button" class="btn" id="closeGame">Schließen</button></div>
   <div id="reviewQueueBar" hidden style="margin:10px 0;padding:12px;border:1px solid var(--border,#cbd5e1);border-radius:12px;display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><strong id="reviewQueueLabel">Importprüfung</strong><button type="button" class="btn" id="reviewQueueSkip">Überspringen →</button></div>
@@ -616,10 +732,14 @@ dialog{background:var(--card);color:var(--text);max-height:94dvh;overflow:auto}d
     <label class="field conditional" id="tournamentNoWrap">Turnierspiel Nr.<select id="gTournamentNo"><option value="1">1. Spiel – 100 %</option><option value="2">2. Spiel – 50 %</option><option value="3">3. oder weiteres – 25 %</option></select></label>
 
     <div class="game-section"><div class="game-section-title">Abrechnung</div></div>
+    <div class="prep-checks edit-prep">
+      <label><input type="checkbox" id="gInvoicePrepared">Rechnung vorbereitet</label>
+      <label><input type="checkbox" id="gInvoicePrinted">Rechnung ausgedruckt</label>
+    </div>
     <label class="field">Abrechnungsstatus<select id="gBillingStatus"><option value="offen">Offen</option><option value="abgerechnet">Abgerechnet</option><option value="bezahlt">Bezahlt</option></select></label>
     <label class="field">Abgerechnet am<input type="date" id="gBilledDate"></label>
     <label class="field">Bezahlt am<input type="date" id="gPaidDate"></label>
-    <div></div>
+    <div class="billing-info" id="billingInfo"></div>
 
     <div class="game-section"><div class="game-section-title">Sonderfälle</div></div>
     <label class="field conditional" id="hotelWrap">Hotelkosten Rechnung €<input type="number" min="0" step="0.01" id="gHotel" value="0"></label>
@@ -829,7 +949,7 @@ state.personal=state.personal||{};
 if(state.personal.prepYouth==null)state.personal.prepYouth=60;
 if(state.personal.prepDnl==null)state.personal.prepDnl=75;
 if(state.personal.prepSenior==null)state.personal.prepSenior=90;
-if(state.personal.gameMinutes==null||state.personal.gameMinutes===150)state.personal.gameMinutes=135;
+if(!(Number(state.personal.gameMinutes)>0))state.personal.gameMinutes=135;
 if(state.personal.postYouth==null)state.personal.postYouth=Number(state.personal.post??45);
 if(state.personal.postDnl==null)state.personal.postDnl=Number(state.personal.post??45);
 if(state.personal.postSenior==null)state.personal.postSenior=60;
@@ -866,6 +986,7 @@ function save(){
  syncAllImportReviews();
  if(!cloudApplying){
    state._meta=state._meta||{};
+   state._meta.billingStartV750=billingStart();
    state._meta.updatedAt=Date.now();
  }
  safeSet(KEY,JSON.stringify(state));
@@ -1019,7 +1140,7 @@ async function syncCloudBidirectional(interactive=false){
   }
   if(takeRemote){
     cloudApplying=true;
-    try{state=remote.data;repairExistingEasyRefTeams();safeSet(KEY,JSON.stringify(state))}
+    try{resetBillingUI();state=remote.data;repairExistingEasyRefTeams();safeSet(KEY,JSON.stringify(state))}
     finally{cloudApplying=false}
     markSynced();renderAll();setCloudStatus('Cloud-Daten auf dieses Gerät übernommen.','ok');
   }else{
@@ -1362,6 +1483,257 @@ renderAll();
  else alert('Tagesrouten wurden berechnet. Manuelle km- oder Zeitwerte kannst du anschließend weiterhin ändern.');
 }
 
+// The local cutoff is written on first launch, even if the user never edits a game.
+// Carry it with the next regular save for subsequent backups and cloud restores.
+const BILLING_START_KEY=KEY+':billingStartV750';
+const firstBillingStart=Number(safeGet(BILLING_START_KEY))||Date.now();
+safeSet(BILLING_START_KEY,String(firstBillingStart));
+function billingStart(){
+ const fromState=Number(state._meta?.billingStartV750);
+ return fromState>0?Math.min(firstBillingStart,fromState):firstBillingStart;
+}
+function gameEndMs(g){
+ const day=String(g.date||'');
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(day))return NaN;
+ const d=new Date(day+'T00:00:00');
+ if(localIsoDate(d)!==day)return NaN;
+ const clock=String(g.start||g.time||'').trim().match(/^([01]?\d|2[0-3]):([0-5]\d)(?::\d\d)?$/);
+ if(!clock)return d.setDate(d.getDate()+1);
+ d.setHours(+clock[1],+clock[2],0,0);
+ const minutes=Number(state.personal?.gameMinutes);
+ return d.getTime()+(Number.isFinite(minutes)&&minutes>0?minutes:135)*60000;
+}
+function hasEnded(g){return gameEndMs(g)<=Date.now()}
+
+function deDate(iso){return String(iso||'').split('-').reverse().join('.')}
+function ageText(g){
+ const day=String(g.billedDate||'');
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||!Number.isFinite(Date.parse(day)))return 'Datum fehlt';
+ // Calendar days, including daylight-saving changes.
+ const days=(Date.parse(localIsoDate())-Date.parse(day))/86400000;
+ return days<0?'Datum prüfen':days===0?'Heute abgerechnet':days===1?'Seit 1 Tag offen':'Seit '+days+' Tagen offen';
+}
+function gameHint(g){
+ if(g.cancelled)return '';
+ if(g.billingStatus==='abgerechnet')return ageText(g);
+ if(g.billingStatus==='bezahlt')return '';
+ return g.invoicePrinted?'✓ Ausgedruckt':g.invoicePrepared?'✓ Vorbereitet':'';
+}
+function sumFees(games){return games.reduce((sum,g)=>sum+effectiveAmount(g),0)}
+// The matching invoice may include reimbursable expenses, unlike earned fees.
+function invoiceParts(g){
+ const invKm=g.invoiceTravel?Number(g.km||0):0;
+ const travel=invKm*0.25,hotel=Number(g.hotel||0),other=Number(g.other||0);
+ const fee=g.cancelled?cancellationAmount(g):g.actualManual?effectiveAmount(g):Number(g.actual??feeRule(g));
+ const total=Number((fee+travel+hotel+other).toLocaleString('en-US',{useGrouping:false,maximumFractionDigits:2}));
+ return {fee,travel,invKm,hotel,other,total};
+}
+function invoiceAmount(g){return invoiceParts(g).total}
+function sumInvoices(games){return games.reduce((sum,g)=>sum+invoiceAmount(g),0)}
+
+function openDueGames(){
+ $('gameSeasonFilter').value=$('dashSeason').value;
+ $('gameYearFilter').value=$('dashYear').value;
+ $('gameAssocFilter').value=$('dashAssoc').value;
+ $('gameSearch').value='';$('gameStatusFilter').value='offen';
+ renderGames();location.hash='#games';showHashView();
+ requestAnimationFrame(()=>window.scrollTo(0,0));
+}
+function openPayments(){
+ for(const id of ['Season','Year','Assoc'])$('report'+id).value=$('dash'+id).value;
+ renderReport();$('payments').open=true;location.hash='#report';showHashView();
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   const box=$('payments');box.querySelector('summary').focus({preventScroll:true});
+   box.scrollIntoView({block:'start'});
+ }));
+}
+function prepControls(g){
+ const box=document.createElement('div');box.className='prep-checks';
+ for(const [key,text] of [['invoicePrepared','Rechnung vorbereitet'],['invoicePrinted','Rechnung ausgedruckt']]){
+   const label=document.createElement('label'),check=document.createElement('input');
+   check.type='checkbox';check.checked=!!g[key];check.dataset.prep=key;
+   check.onchange=()=>{
+     if(!state.games.includes(g)){check.checked=!check.checked;return}
+     g[key]=check.checked;save();
+     if($('gameActions').open)renderDash();
+     renderGames();
+   };
+   label.append(check,text);box.append(label);
+ }
+ return box;
+}
+
+const billingHistory=[];
+function billingSnapshot(g){
+ return {billingStatus:g.billingStatus||'offen',billedDate:g.billedDate||'',paidDate:g.paidDate||'',
+   autoBilled:!!g.autoBilled,keepOpen:!!g.keepOpen};
+}
+function sameBilling(a,b){return Object.keys(a).every(k=>a[k]===b[k])}
+function keepBillingIntent(old,g){
+ const status=old.billingStatus||'offen';
+ g.autoBilled=!!old.autoBilled&&g.billingStatus==='abgerechnet'&&status===g.billingStatus&&g.billedDate===(old.billedDate||'');
+ g.keepOpen=g.billingStatus==='offen'&&(status!=='offen'||!!old.keepOpen);
+ if(g.keepOpen&&!hasEnded(g)&&!old.keepOpen)g.keepOpen=false;
+}
+function recordBilling(changes,message){
+ const rows=changes.filter(c=>!sameBilling(c.before,c.after));
+ if(!rows.length)return;
+ billingHistory.push({rows,message});
+ if(billingHistory.length>20)billingHistory.shift();
+ showBillingUndo();
+}
+function showBillingUndo(){
+ const latest=billingHistory[billingHistory.length-1];
+ $('statusUndo').hidden=!latest;
+ $('undoMessage').textContent=latest?.message||'';
+}
+function resetBillingUI(){
+ billingHistory.length=0;showBillingUndo();
+ if($('gameActions').open)$('gameActions').close();
+}
+$('dismissUndo').onclick=()=>{$('statusUndo').hidden=true};
+$('undoBilling').onclick=()=>{
+ const action=billingHistory.pop();if(!action)return;
+ const targets=action.rows.map(c=>state.games.find(g=>g.id===c.id));
+ if(targets.some((g,i)=>!g||!sameBilling(action.rows[i].after,billingSnapshot(g)))){
+   alert('Die Spiele wurden inzwischen geändert. Der aktuelle Stand bleibt erhalten.');
+ }else{
+   targets.forEach((g,i)=>{
+     Object.assign(g,action.rows[i].before);
+     if(g.billingStatus==='offen'&&hasEnded(g)&&gameEndMs(g)>=billingStart())g.keepOpen=true;
+   });
+   save();refreshBillingViews();
+ }
+ showBillingUndo();
+};
+function changeStatus(g,status,date){
+ const before=billingSnapshot(g);
+ g.billingStatus=status;g.autoBilled=false;g.keepOpen=status==='offen'&&hasEnded(g);
+ if(status==='abgerechnet')g.billedDate=g.billedDate||date;
+ if(status==='offen')g.billedDate='';
+ g.paidDate=status==='bezahlt'?date:'';
+ return {id:g.id,before,after:billingSnapshot(g)};
+}
+
+// Run after the initial sync, so merely opening the app does not win a cloud conflict.
+let billingReady=!(syncCfg.auto&&syncSession?.access_token);
+let billingTimer,previousDay=localIsoDate(),nextBoundary=Infinity;
+function reconcileBilling(){
+ if(!billingReady)return;
+ const now=Date.now(),start=billingStart(),midnight=new Date(now);
+ midnight.setHours(24,0,0,0);nextBoundary=+midnight;
+ const changes=[];let rescheduled=false;
+ for(const g of state.games){
+   if(g.cancelled)continue;
+   const end=gameEndMs(g);
+   if(!Number.isFinite(end))continue;
+   if(end>now)nextBoundary=Math.min(nextBoundary,end);
+   // A rescheduled fixture can undo only the status set by this automation.
+   if(g.autoBilled&&g.billingStatus==='abgerechnet'&&end>now){
+     g.billingStatus='offen';g.billedDate='';g.autoBilled=false;
+     rescheduled=true;continue;
+   }
+   if(end<start||end>now||g.keepOpen||(g.billingStatus||'offen')!=='offen'||g.paidDate)continue;
+   if($('gameDlg').open&&String(g.id)===$('gId').value)continue;
+   const before=billingSnapshot(g);
+   g.billingStatus='abgerechnet';g.billedDate=localIsoDate(new Date(end));g.autoBilled=true;
+   changes.push({id:g.id,before,after:billingSnapshot(g)});
+ }
+ clearTimeout(billingTimer);
+ billingTimer=setTimeout(refreshBillingViews,Math.max(20,nextBoundary-Date.now()+15));
+ previousDay=localIsoDate();
+ if(rescheduled||changes.length){
+   if(changes.length)recordBilling(changes,changes.length===1?'1 Spiel automatisch abgerechnet':changes.length+' Spiele automatisch abgerechnet');
+   save();
+   if($('gameActions').open)$('gameActions').close();
+ }
+}
+function refreshBillingViews(){
+ syncAllImportReviews();reconcileBilling();
+ renderDash();renderGames();renderReport();renderStatistics();renderTax();
+}
+function resumeBilling(){
+ if(document.hidden||!billingReady)return;
+ if(Date.now()>=nextBoundary||localIsoDate()!==previousDay)refreshBillingViews();
+}
+document.addEventListener('visibilitychange',resumeBilling);
+window.addEventListener('pageshow',resumeBilling);
+window.addEventListener('focus',resumeBilling);
+function updateBillingInfo(){
+ const draft=gameDraft(),old=state.games.find(g=>g.id===draft.id);
+ const status=draft.billingStatus;
+ const info=$('billingInfo');
+ info.classList.toggle('bill-text',status==='abgerechnet');
+ if(draft.cancelled){info.textContent='Abgesagte Spiele werden nicht automatisch abgerechnet.';return}
+ if(status==='bezahlt'){info.textContent='Zahlung erfasst';return}
+ if(status==='abgerechnet'){info.textContent='Zahlung ausstehend · '+ageText(draft);return}
+ const end=gameEndMs(draft);
+ if(!Number.isFinite(end)){info.textContent='';return}
+ if(end<billingStart()||old?.keepOpen||(old&&old.billingStatus!=='offen'&&hasEnded(draft))){
+   info.textContent='Bleibt offen, bis du es selbst abrechnest.';return;
+ }
+ const date=new Date(end);
+ info.textContent=hasEnded(draft)?'Wird beim Speichern automatisch abgerechnet.':
+   'Automatische Abrechnung am '+deDate(localIsoDate(date))+' um '+date.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr';
+}
+for(const id of ['gStart','gDate','gCancelled','gBilledDate'])$(id).addEventListener('change',updateBillingInfo);
+
+function renderPayments(games){
+ const root=$('paymentRows'),n=games.length;
+ $('paymentCount').textContent=n+(n===1?' Spiel':' Spiele');
+ $('paymentTotal').textContent=money(sumInvoices(games));
+ $('paymentEmpty').hidden=!!n;$('paymentTools').hidden=!n;
+ root.replaceChildren();
+ $('paymentDate').value=$('paymentDate').max=localIsoDate();
+ let extras=false;
+ const sorted=[...games].sort((a,b)=>(a.billedDate||'9999').localeCompare(b.billedDate||'9999')||a.date.localeCompare(b.date));
+ for(const g of sorted){
+   const row=document.createElement('label');row.className='pay-row';
+   row.innerHTML='<input type="checkbox"><span><strong></strong><small></small></span><span class="pay-when"></span><b></b>';
+   const check=row.querySelector('input');check.value=String(g.id);
+   row.querySelector('strong').textContent=(g.home||'Heimteam')+' – '+(g.away||'Gastteam');
+   row.querySelector('small').textContent=[deDate(g.date),g.assoc,g.league,g.needsReview?'Import prüfen':''].filter(Boolean).join(' · ');
+   const when=row.querySelector('.pay-when');when.textContent=ageText(g);
+   const detail=document.createElement('small');detail.textContent=g.billedDate?'Abgerechnet am '+deDate(g.billedDate):'Abrechnungsdatum unbekannt';
+   when.append(detail);
+   const amount=row.querySelector('b');amount.textContent=money(invoiceAmount(g));
+   if(Math.abs(invoiceAmount(g)-effectiveAmount(g))>0.004){
+     extras=true;
+     const extra=document.createElement('small');extra.textContent='davon '+money(effectiveAmount(g))+' Gebühr';amount.append(extra);
+   }
+   root.append(row);
+ }
+ $('paymentNote').hidden=!extras;
+ $('paymentNote').textContent='Die Rechnungsbeträge enthalten auch separat berechnete Kosten. In der Verdienstübersicht zählen nur die Spielgebühren.';
+ updatePaymentSelection();
+}
+function selectedPayments(){
+ const ids=new Set(Array.from($('paymentRows').querySelectorAll('input:checked'),el=>el.value));
+ return reportGames().filter(g=>ids.has(String(g.id))&&!g.cancelled&&hasEnded(g)&&g.billingStatus==='abgerechnet');
+}
+function updatePaymentSelection(){
+ const all=$('allPayments'),chosen=selectedPayments(),total=$('paymentRows').childElementCount;
+ all.checked=total>0&&chosen.length===total;all.indeterminate=chosen.length>0&&chosen.length<total;
+ $('selectionSum').textContent=chosen.length+' ausgewählt · '+money(sumInvoices(chosen));
+ $('markPaid').disabled=!chosen.length;
+}
+$('paymentRows').onchange=updatePaymentSelection;
+$('allPayments').onchange=()=>{
+ for(const box of $('paymentRows').querySelectorAll('input'))box.checked=$('allPayments').checked;
+ updatePaymentSelection();
+};
+$('markPaid').onclick=()=>{
+ const games=selectedPayments(),count=games.length,field=$('paymentDate');
+ if(!count||!field.reportValidity())return;
+ const date=field.value,desc=count===1?'1 Spiel':count+' Spiele';
+ const question=desc+' über '+money(sumInvoices(games))+' am '+deDate(date)+' als bezahlt markieren?';
+ const warning=(games.some(g=>g.needsReview)?'Die Auswahl enthält noch ungeprüfte Importe.\n\n':'')+
+   (games.some(g=>g.billedDate>date)?'Das Zahlungsdatum liegt vor einer Abrechnung.\n\n':'');
+ if(!confirm(warning+question))return;
+ recordBilling(games.map(g=>changeStatus(g,'bezahlt',date)),desc+' als bezahlt markiert');
+ save();refreshBillingViews();
+};
+
 function showHashView(){
  const raw=(location.hash||'#dashboard').slice(1);
  const id=['dashboard','games','report','statistics','tax','settings'].includes(raw)?raw:'dashboard';
@@ -1394,26 +1766,25 @@ function filteredGames(forDash=false){
    if(!base)return false;
    if(st==='all')return true;
    if(st==='abgesagt')return !!g.cancelled;
-   if(st==='pruefen')return !!g.needsReview;
-   const today=localIsoDate();
-   if(st==='bevorstehend')return !g.cancelled&&!g.needsReview&&(g.billingStatus||'offen')==='offen'&&String(g.date||'')>=today;
-   if(st==='offen')return !g.cancelled&&!g.needsReview&&(g.billingStatus||'offen')==='offen'&&String(g.date||'')<today;
+   if(st==='pruefen')return !g.cancelled&&!!g.needsReview;
+   if(st==='bevorstehend')return !g.cancelled&&!g.needsReview&&(g.billingStatus||'offen')==='offen'&&!hasEnded(g);
+   if(st==='offen')return !g.cancelled&&!g.needsReview&&(g.billingStatus||'offen')==='offen'&&hasEnded(g);
    return !g.cancelled&&(g.billingStatus||'offen')===st;
  });
 }
 function renderDash(){
  const a=filteredGames(true).filter(g=>!g.cancelled);
- const today=localIsoDate(),past=a.filter(g=>String(g.date||'')<today),upcoming=a.filter(g=>String(g.date||'')>=today);
+ const past=a.filter(g=>hasEnded(g)),upcoming=a.filter(g=>!hasEnded(g));
  const earned=past.reduce((s,g)=>s+effectiveAmount(g),0),paid=past.filter(g=>g.billingStatus==='bezahlt').reduce((s,g)=>s+effectiveAmount(g),0),upcomingMoney=upcoming.reduce((s,g)=>s+effectiveAmount(g),0);
  const km=past.reduce((s,g)=>s+Number(g.km||0),0),meal=mealTotal(past),lev=past.reduce((s,g)=>s+bevLevy(g),0);
  $('statPlayed').textContent=past.length;$('statPlayedSub').textContent=`von ${a.length} Spielen im Zeitraum`;$('statEarned').textContent=money(earned);$('statPaid').textContent=money(paid);$('statPaidSub').textContent=`${past.filter(g=>g.billingStatus==='bezahlt').length} Spiele bezahlt`;$('statUpcoming').textContent=upcoming.length;$('statUpcomingMoney').textContent=`${money(upcomingMoney)} geplant`;
  const pct=a.length?Math.round(past.length/a.length*100):0;
- $('dashDetails').innerHTML=`<div class="mini-list"><div class="mini-row"><span>Vergangene · noch offen</span><strong>${past.filter(g=>(g.billingStatus||'offen')==='offen').length}</strong></div><div class="mini-row"><span>Abgerechnet, noch nicht bezahlt</span><strong>${past.filter(g=>g.billingStatus==='abgerechnet').length}</strong></div><div class="mini-row"><span>Gefahrene Kilometer bisher</span><strong>${km1(km)} km</strong></div><div class="mini-row"><span>Verpflegungspauschalen bisher</span><strong>${money(meal)}</strong></div><div class="mini-row"><span>BEV-Spielabgaben bisher</span><strong>${money(lev)}</strong></div></div><div class="progress-wrap"><div class="progress-head"><span>Saisonfortschritt nach Spielen</span><strong>${pct} %</strong></div><div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div></div>`;
- $('dashMonthlyBody').innerHTML=monthlyRows(a);
+ $('dashDetails').innerHTML=`<div class="mini-list"><div class="mini-row"><span>Vergangene · noch offen</span><strong>${past.filter(g=>(g.billingStatus||'offen')==='offen').length}</strong></div><div class="mini-row"><span>Abgerechnet, noch nicht bezahlt</span><strong class="bill-text">${past.filter(g=>g.billingStatus==='abgerechnet').length}</strong></div><div class="mini-row"><span>Gefahrene Kilometer bisher</span><strong>${km1(km)} km</strong></div><div class="mini-row"><span>Verpflegungspauschalen bisher</span><strong>${money(meal)}</strong></div><div class="mini-row"><span>BEV-Spielabgaben bisher</span><strong>${money(lev)}</strong></div></div><div class="progress-wrap"><div class="progress-head"><span>Saisonfortschritt nach Spielen</span><strong>${pct} %</strong></div><div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div></div>`;
+ $('dashMonthlyBody').innerHTML=monthlyRows(past);
  // Die nächsten Einsätze werden unabhängig von Saison-/Jahresfiltern angezeigt,
  // damit ein bevorstehendes Spiel beim Saisonwechsel nicht verborgen bleibt.
  const nextBox=$('dashNextGames'),todoBox=$('dashTodo');
- const nextAll=state.games.filter(g=>!g.cancelled&&String(g.date||'')>=today).slice().sort((x,y)=>String(x.date||'').localeCompare(String(y.date||''))||String(x.start||x.time||'').localeCompare(String(y.start||y.time||''))).slice(0,5);
+ const nextAll=state.games.filter(g=>!g.cancelled&&!hasEnded(g)).slice().sort((x,y)=>String(x.date||'').localeCompare(String(y.date||''))||String(x.start||x.time||'').localeCompare(String(y.start||y.time||''))).slice(0,5);
  const featured=$('dashFeaturedGame'),badge=$('dashNextBadge');
  const gameHall=g=>(state.halls.find(h=>String(h.id)===String(g.hallId))||{}).name||'Eishalle noch nicht hinterlegt';
  const gameDate=g=>{const d=new Date(String(g.date||'')+'T12:00:00');return Number.isNaN(d.getTime())?String(g.date||''):d.toLocaleDateString('de-DE',{weekday:'long',day:'2-digit',month:'long',year:'numeric'})};
@@ -1425,7 +1796,7 @@ function renderDash(){
    const facts=document.createElement('div');facts.className='dash-feature-facts';
    [['📅',gameDate(g)],['🕒',(g.start||g.time||'Uhrzeit offen')+' Uhr'],['📍',gameHall(g)],['🏒',g.role||'Funktion noch offen']].forEach(([ico,value])=>{const e=document.createElement('div');e.className='dash-feature-fact';const ic=document.createElement('span');ic.textContent=ico;const t=document.createElement('span');t.textContent=value;e.append(ic,t);facts.append(e)});
    const actions=document.createElement('div');actions.className='dash-feature-actions';const btn=document.createElement('button');btn.className='btn primary';btn.type='button';btn.textContent=g.needsReview?'Jetzt prüfen':'Spiel öffnen';btn.onclick=()=>openDashGame(g);actions.append(btn);
-   featured.append(league,teams,facts,actions);
+   featured.append(league,teams,facts,actions,prepControls(g));
    // Nur hinterlegte Routenwerte verwenden: keine geschätzte Fahrzeit vortäuschen.
    const hall=state.halls.find(h=>String(h.id)===String(g.hallId));
    const travel=hall?Number(hall.minutes):NaN;
@@ -1452,15 +1823,24 @@ function renderDash(){
  const copy=document.createElement('span');copy.className='dash-game-copy';const head=document.createElement('strong');head.textContent=(g.home||'Heimteam')+' – '+(g.away||'Gastteam');const meta=document.createElement('small');meta.textContent=[g.start||g.time||'',g.assoc,g.league,gameHall(g)].filter(Boolean).join(' · ');copy.append(head,meta);if(g.needsReview){const review=document.createElement('span');review.className='dash-review-dot';review.textContent='Import prüfen';copy.append(review)}item.append(tile,copy);nextBox.append(item)})}
  if(todoBox){
    todoBox.replaceChildren();
+   const unbilled=past.filter(g=>!g.needsReview&&(g.billingStatus||'offen')==='offen');
+   const billed=past.filter(g=>g.billingStatus==='abgerechnet');
+   const reviews=a.filter(g=>g.needsReview);
    const entries=[
-     {count:past.filter(g=>g.needsReview).length,label:'vergangene Spiele mit Importprüfung'},
-     {count:past.filter(g=>!g.needsReview&&(g.billingStatus||'offen')==='offen').length,label:'vergangene Spiele noch offen'},
-     {count:past.filter(g=>g.billingStatus==='abgerechnet').length,label:'abgerechnet, aber noch nicht bezahlt'},
-     {count:upcoming.filter(g=>g.needsReview).length,label:'bevorstehende Spiele mit Importprüfung'}
-   ].filter(x=>x.count);
-   const todoCard=$('dashTodoCard');if(todoCard)todoCard.classList.toggle('dash-todo-empty',!entries.length);
-   if(!entries.length){const p=document.createElement('p');p.className='muted';p.textContent='Aktuell keine offenen Aufgaben im gewählten Zeitraum.';todoBox.append(p)}
-   entries.forEach(x=>{const item=document.createElement('div');item.className='dash-task';const n=document.createElement('b');n.textContent=x.count;const t=document.createElement('span');t.textContent=x.label;item.append(n,t);todoBox.append(item)});
+     {kind:'due',list:unbilled,title:'Noch abzurechnen',detail:money(sumFees(unbilled)),action:openDueGames},
+     {kind:'billed',list:billed,title:'Zahlung ausstehend',detail:money(sumInvoices(billed)),action:openPayments},
+     {kind:'review',list:reviews,title:'Import prüfen',detail:'Jetzt prüfen',action:()=>startImportReview(reviews)}
+   ].filter(x=>x.list.length);
+   $('dashTodoCard').classList.toggle('dash-todo-empty',!entries.length);
+   if(!entries.length)todoBox.textContent='Aktuell keine offenen Aufgaben im gewählten Zeitraum.';
+   entries.forEach(x=>{
+     const item=document.createElement('button');item.type='button';item.className='dash-task';item.dataset.kind=x.kind;
+     item.innerHTML='<b></b><span></span><strong></strong><i aria-hidden="true">›</i>';
+     item.querySelector('b').textContent=x.list.length;
+     item.querySelector('span').textContent=x.title;
+     item.querySelector('strong').textContent=x.detail;
+     item.onclick=x.action;todoBox.append(item);
+   });
  }
 
 }
@@ -1470,19 +1850,19 @@ function monthlyRows(games){
  const fmt=k=>{const [y,m]=k.split('-');return new Date(Number(y),Number(m)-1,1).toLocaleDateString('de-DE',{month:'long',year:'numeric'})};
  return Object.keys(months).sort().reverse().map(k=>`<tr><td>${fmt(k)}</td><td class="right">${months[k].games}</td><td class="right">${money(months[k].money)}</td><td class="right">${km1(months[k].km)}</td></tr>`).join('')||'<tr><td colspan="4" class="muted">Noch keine Spiele im gewählten Zeitraum.</td></tr>';
 }
-function localIsoDate(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function localIsoDate(d=new Date()){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 function visualGameStatus(g){
  if(g.cancelled)return {key:'cancelled',label:'Abgesagt'};
- if(g.needsReview)return {key:'review',label:'Import prüfen'};
  if(g.billingStatus==='bezahlt')return {key:'paid',label:'Bezahlt'};
  if(g.billingStatus==='abgerechnet')return {key:'billed',label:'Abgerechnet'};
- if(String(g.date||'')<localIsoDate())return {key:'due',label:'Vergangen · offen'};
+ if(g.needsReview)return {key:'review',label:'Import prüfen'};
+ if(hasEnded(g))return {key:'due',label:'Vergangen · offen'};
  return {key:'upcoming',label:'Bevorstehend'};
 }
 function renderGameStatusSummary(){
  const sf=$('gameSeasonFilter').value,yf=$('gameYearFilter').value,af=$('gameAssocFilter').value;
  const base=state.games.filter(g=>(sf==='all'||seasonFromDate(g.date)===sf)&&(yf==='all'||(g.date||'').slice(0,4)===yf)&&(af==='all'||g.assoc===af));
- const c={upcoming:0,due:0,billed:0,paid:0,review:0};base.forEach(g=>{const k=visualGameStatus(g).key;if(c[k]!=null)c[k]++});
+ const c={upcoming:0,due:0,billed:0,paid:0,review:0};base.forEach(g=>{const k=visualGameStatus(g).key;if(c[k]!=null)c[k]++;if(g.needsReview&&!g.cancelled&&k!=='review')c.review++});
  const el=$('gameStatusSummary');if(!el)return;
  el.innerHTML=`<button class="status-chip" data-kind="upcoming" data-filter="bevorstehend">Bevorstehend <strong>${c.upcoming}</strong></button><button class="status-chip" data-kind="due" data-filter="offen">Vergangen · offen <strong>${c.due}</strong></button><button class="status-chip" data-kind="billed" data-filter="abgerechnet">Abgerechnet <strong>${c.billed}</strong></button><button class="status-chip" data-kind="paid" data-filter="bezahlt">Bezahlt <strong>${c.paid}</strong></button><button class="status-chip" data-kind="review" data-filter="pruefen">Import prüfen <strong>${c.review}</strong></button>`;
  el.querySelectorAll('[data-filter]').forEach(b=>{b.setAttribute('aria-pressed',String($('gameStatusFilter').value===b.dataset.filter));b.onclick=()=>{$('gameStatusFilter').value=$('gameStatusFilter').value===b.dataset.filter?'all':b.dataset.filter;renderGames()}});
@@ -1504,14 +1884,16 @@ function renderGameCards(list){
   const top=document.createElement('div');top.className='game-card-top';
   const date=document.createElement('span');date.className='game-card-date';date.textContent=[(g.date||'').split('-').reverse().join('.'),g.start||''].filter(Boolean).join(' · ');
   const badge=document.createElement('span');badge.className='status-badge '+vs.key;badge.textContent=vs.label;top.append(date,badge);
+  if(g.needsReview&&vs.key!=='review'&&!g.cancelled){const review=document.createElement('span');review.className='status-badge review';review.textContent='Import prüfen';top.append(review)}
   const title=document.createElement('div');title.className='game-card-title';title.textContent=(g.home||'Heimteam')+' – '+(g.away||'Gastteam');
   const meta=document.createElement('div');meta.className='game-card-meta';meta.textContent=[g.assoc,g.league,g.role,g.system&&g.system!=='*'?g.system+'-Mann':null,h?.name].filter(Boolean).join(' · ');
   const moneyRow=document.createElement('div');moneyRow.className='game-card-money';const fee=document.createElement('strong');fee.textContent=money(effectiveAmount(g));const km=document.createElement('span');km.className='game-card-meta';km.textContent=km1(g.km)+' km';moneyRow.append(fee,km);
   const actions=document.createElement('div');actions.className='game-card-actions';
   const primary=document.createElement('button');primary.type='button';primary.className='btn'+(g.needsReview?' review-action':'');primary.textContent=g.needsReview?'Jetzt prüfen':'Bearbeiten';primary.addEventListener('click',()=>openGame(g.id));actions.append(primary);
   const invoice=document.createElement('button');invoice.type='button';invoice.className='btn';invoice.textContent='Rechnung';invoice.addEventListener('click',()=>printInvoice(g.id));actions.append(invoice);
-  const more=document.createElement('details');more.className='game-more';const summary=document.createElement('summary');summary.textContent='⋯';summary.setAttribute('aria-label','Weitere Aktionen');more.append(summary);
-  const panel=document.createElement('div');panel.className='game-more-panel';[[g.billingStatus==='bezahlt'?'Bezahlt ✓':g.billingStatus==='abgerechnet'?'Als bezahlt':'Als abgerechnet',()=>cycleStatus(g.id)],['Löschen',()=>deleteGame(g.id)]].forEach(([label,fn],i)=>{const b=document.createElement('button');b.type='button';b.className='btn'+(i===1?' danger':'');b.textContent=label;b.addEventListener('click',()=>{more.open=false;fn()});panel.append(b)});more.append(panel);actions.append(more);
+  const more=document.createElement('button');more.className='btn more-action';more.type='button';more.textContent='⋯';more.setAttribute('aria-label','Weitere Aktionen');more.onclick=()=>openActions(g.id);actions.append(more);
+  const hint=gameHint(g);
+  if(hint){const info=document.createElement('small');info.className='game-hint'+(g.billingStatus==='abgerechnet'?' bill-text':'');info.textContent=hint;moneyRow.insertBefore(info,km)}
   card.append(top,title,meta,moneyRow,actions);el.append(card);
  });
 }
@@ -1519,10 +1901,10 @@ function renderGames(){
  const q=($('gameSearch')?.value||'').toLocaleLowerCase('de').trim();
  const list=filteredGames(false).filter(g=>!q||[g.home,g.away,g.league,g.assoc,g.date,state.halls.find(h=>h.id===g.hallId)?.name].some(v=>String(v||'').toLocaleLowerCase('de').includes(q))).sort((a,b)=>b.date.localeCompare(a.date)||(b.start||'').localeCompare(a.start||''));
  $('gamesBody').innerHTML=list.map(g=>{const h=state.halls.find(x=>x.id===g.hallId),vs=visualGameStatus(g);return `<tr data-game-id="${g.id}" class="game-row-${vs.key}">
- <td>${g.date.split('-').reverse().join('.')}</td><td>${g.start||'–'}</td><td>${g.assoc}</td><td><strong>${g.home} – ${g.away}</strong>${g.cancelled?'<div class="muted">abgesagt</div>':''}</td>
- <td>${g.league}<div class="muted">${g.role} · ${g.system==='*'?'beliebig':g.system+'-Mann'}${g.tournament?' · Turnier '+(g.tournamentNo||1)+'. Spiel':''}</div></td><td><span class="status-badge ${vs.key}">${vs.label}</span></td><td>${h?h.name:'–'}</td>
+ <td>${g.date.split('-').reverse().join('.')}</td><td>${g.start||'–'}</td><td>${g.assoc}</td><td><strong>${escapeHtml(g.home)} – ${escapeHtml(g.away)}</strong>${gameHint(g)?`<small class="game-hint${g.billingStatus==='abgerechnet'?' bill-text':''}">${escapeHtml(gameHint(g))}</small>`:''}${g.cancelled?'<div class="muted">abgesagt</div>':''}</td>
+ <td>${g.league}<div class="muted">${g.role} · ${g.system==='*'?'beliebig':g.system+'-Mann'}${g.tournament?' · Turnier '+(g.tournamentNo||1)+'. Spiel':''}</div></td><td><span class="status-badge ${vs.key}">${vs.label}</span>${g.needsReview&&vs.key!=='review'&&!g.cancelled?'<br><span class="status-badge review">Import prüfen</span>':''}</td><td>${h?h.name:'–'}</td>
  <td class="right">${money(feeRule(g))}</td><td class="right"><strong>${money(effectiveAmount(g))}</strong></td><td class="right">${km1(g.km)}</td>
- <td class="rowactions"><div class="game-actions-main"><button class="btn ${g.needsReview?'review-action':''}" onclick="openGame(${g.id})">${g.needsReview?'Jetzt prüfen':'Bearbeiten'}</button><button class="btn" onclick="printInvoice(${g.id})">Rechnung</button><details class="game-more"><summary aria-label="Weitere Aktionen">⋯</summary><div class="game-more-panel"><button class="btn" onclick="this.closest('details').open=false;cycleStatus(${g.id})">${g.billingStatus==='bezahlt'?'Bezahlt ✓':g.billingStatus==='abgerechnet'?'Als bezahlt':'Als abgerechnet'}</button><button class="btn danger" onclick="this.closest('details').open=false;deleteGame(${g.id})">Löschen</button></div></details></div></td></tr>`}).join('');
+ <td class="rowactions"><div class="game-actions-main"><button class="btn ${g.needsReview?'review-action':''}" onclick="openGame(${g.id})">${g.needsReview?'Jetzt prüfen':'Bearbeiten'}</button><button class="btn" onclick="printInvoice(${g.id})">Rechnung</button><button type="button" class="btn more-action" aria-label="Weitere Aktionen" onclick="openActions(${g.id})">⋯</button></div></td></tr>`}).join('');
  renderGameStatusSummary();
  renderGameCards(list);
  const count=$('gamesResultCount');if(count)count.textContent=list.length+' '+(list.length===1?'Spiel':'Spiele')+' angezeigt';
@@ -1530,7 +1912,7 @@ function renderGames(){
  renderDays();
 }
 function renderDays(){
- const list=filteredGames(false),groups=dayGroups(list),absence=dayAbsence(list);
+ const list=filteredGames(true),groups=dayGroups(list),absence=dayAbsence(list);
  $('daysBody').innerHTML=Object.keys(groups).sort().reverse().map(date=>{
    const arr=groups[date],d=absence[date],km=Math.round(arr.reduce((s,g)=>s+Number(g.km||0),0)*10)/10;
    const mins=d?d.max-d.min:0, meal=mins>480?14:0;
@@ -1977,12 +2359,10 @@ async function synchronizeEasyRef(automatic=false){
 $('syncEasyRef').onclick=()=>synchronizeEasyRef(false);
 window.printInvoice=function(id){
  const g=state.games.find(x=>x.id===id);if(!g)return;
- try{sessionStorage.setItem('sr_invoice_return',JSON.stringify({gameId:id,scrollY:window.scrollY,ts:Date.now()}));}catch(e){}
+ try{sessionStorage.setItem('sr_invoice_return',JSON.stringify({gameId:id,scrollY:window.scrollY,ts:Date.now(),
+   filters:Object.fromEntries(['gameSeasonFilter','gameYearFilter','gameAssocFilter','gameStatusFilter','gameSearch'].map(key=>[key,$(key).value]))}));}catch(e){}
  const p=state.personal||{},h=state.halls.find(x=>x.id===g.hallId);
- const invKm=g.invoiceTravel?Number(g.km||0):0;
- const travel=g.invoiceTravel?invKm*0.25:0;
- const fee=g.cancelled?cancellationAmount(g):Number(g.actual||feeRule(g)||0);
- const hotel=Number(g.hotel||0),other=Number(g.other||0),total=fee+travel+hotel+other;
+ const {invKm,travel,fee,hotel,other,total}=invoiceParts(g);
  const gameDate=String(g.date||'').split('-').reverse().join('.');
  const city=(String(p.city||'').replace(/^\s*\d{5}\s*/,'').trim()||'');
  const payload={
@@ -2000,35 +2380,40 @@ function reportGames(){
 }
 function renderReport(){
  if(!$('repPlayed'))return;
- const a=reportGames().filter(g=>!g.cancelled),today=localIsoDate(),past=a.filter(g=>String(g.date||'')<today),upcoming=a.filter(g=>String(g.date||'')>=today);
+ const a=reportGames().filter(g=>!g.cancelled),past=a.filter(g=>hasEnded(g)),upcoming=a.filter(g=>!hasEnded(g));
  const earned=past.reduce((s,g)=>s+effectiveAmount(g),0),paidGames=past.filter(g=>g.billingStatus==='bezahlt'),paid=paidGames.reduce((s,g)=>s+effectiveAmount(g),0),open=earned-paid;
  const billed=past.filter(g=>g.billingStatus==='abgerechnet'),due=past.filter(g=>(g.billingStatus||'offen')==='offen'),rule=past.reduce((s,g)=>s+feeRule(g),0),levy=past.reduce((s,g)=>s+bevLevy(g),0),km=past.reduce((s,g)=>s+Number(g.km||0),0);
+ const billedTotal=sumFees(billed);
+ $('unpaidKpi').style.setProperty('--kpi-color',billed.length?'var(--bill)':'var(--due)');
+ renderPayments(billed);
  $('repPlayed').textContent=past.length;$('repPlayedSub').textContent=`von ${a.length} Spielen im Zeitraum`;$('repEarned').textContent=money(earned);$('repPaid').textContent=money(paid);$('repPaidSub').textContent=`${paidGames.length} Spiele bezahlt`;$('repOpen').textContent=money(open);$('repOpenSub').textContent=`${due.length+billed.length} vergangene Spiele nicht bezahlt`;
- $('repStatusSummary').innerHTML=`<div class="status-stat"><div class="muted">Bevorstehend</div><div class="n">${upcoming.length}</div><div class="small">${money(upcoming.reduce((s,g)=>s+effectiveAmount(g),0))} geplant</div></div><div class="status-stat"><div class="muted">Vergangen · offen</div><div class="n">${due.length}</div><div class="small">noch nicht abgerechnet</div></div><div class="status-stat"><div class="muted">Abgerechnet</div><div class="n">${billed.length}</div><div class="small">noch nicht bezahlt</div></div><div class="status-stat"><div class="muted">Bezahlt</div><div class="n">${paidGames.length}</div><div class="small">${money(paid)}</div></div>`;
+ $('repStatusSummary').innerHTML=`<div class="status-stat"><div class="muted">Bevorstehend</div><div class="n">${upcoming.length}</div><div class="small">${money(upcoming.reduce((s,g)=>s+effectiveAmount(g),0))} geplant</div></div><div class="status-stat"><div class="muted">Vergangen · offen</div><div class="n">${due.length}</div><div class="small">noch nicht abgerechnet</div></div><div class="status-stat"><div class="muted">Abgerechnet</div><div class="n">${billed.length}</div><div class="small bill-text">${money(billedTotal)} ausstehend</div></div><div class="status-stat"><div class="muted">Bezahlt</div><div class="n">${paidGames.length}</div><div class="small">${money(paid)}</div></div>`;
  const monthly={};for(const g of past){const key=String(g.date||'').slice(0,7);if(!/^\d{4}-\d{2}$/.test(key))continue;monthly[key]=(monthly[key]||0)+effectiveAmount(g)}
  const monthKeys=Object.keys(monthly).sort().reverse().slice(0,8);const maxMonth=Math.max(1,...monthKeys.map(k=>monthly[k]));
  const monthBox=$('repMonthlyChart');if(monthBox){monthBox.replaceChildren();if(!monthKeys.length){monthBox.textContent='Noch keine abgeschlossenen Spiele im ausgewählten Zeitraum.'}else{for(const key of monthKeys){const row=document.createElement('div');row.className='finance-month-row';const label=document.createElement('span');label.className='finance-label';const parts=key.split('-');label.textContent=parts[1]+'.'+parts[0];const track=document.createElement('div');track.className='finance-track';const fill=document.createElement('div');fill.className='finance-fill';fill.style.width=Math.max(0,Math.min(100,100*monthly[key]/maxMonth))+'%';track.append(fill);const val=document.createElement('strong');val.textContent=money(monthly[key]);row.append(label,track,val);monthBox.append(row)}}}
  const payBox=$('repPaymentVisual');if(payBox){
   payBox.replaceChildren();
-  const base=Math.max(0,earned),paidShown=Math.max(0,Math.min(base,paid)),openShown=Math.max(0,base-paidShown),pct=base>0?100*paidShown/base:0;
+  const base=Math.max(0,earned),paidShown=Math.max(0,Math.min(base,paid)),pct=base>0?100*paidShown/base:0;
   const visual=document.createElement('div');visual.className='finance-payment-visual';
-  const donut=document.createElement('div');donut.className='finance-payment-donut';donut.style.setProperty('--paid-percent',pct.toFixed(3)+'%');donut.setAttribute('role','img');donut.setAttribute('aria-label',pct.toLocaleString('de-DE',{maximumFractionDigits:1})+' Prozent der verdienten Gebühren bezahlt');
+  const donut=document.createElement('div');donut.className='finance-payment-donut';donut.style.setProperty('--paid-percent',pct.toFixed(3)+'%');
+  donut.style.setProperty('--invoiced-end',(base?Math.min(100,pct+100*billedTotal/base):0).toFixed(3)+'%');
+  if(!base)donut.style.background='var(--tablehead)';donut.setAttribute('role','img');donut.setAttribute('aria-label',pct.toLocaleString('de-DE',{maximumFractionDigits:1})+' Prozent der verdienten Gebühren bezahlt');
   const center=document.createElement('div');center.className='finance-payment-center';const percent=document.createElement('strong');percent.textContent=pct.toLocaleString('de-DE',{maximumFractionDigits:1})+' %';const caption=document.createElement('small');caption.textContent='bezahlt';center.append(percent,caption);donut.append(center);
   const legend=document.createElement('div');legend.className='finance-payment-legend';
-  for(const [color,name,value] of [['#0d9488','Bezahlt',paid],['#f59e0b','Noch offen',Math.max(0,open)]]){const row=document.createElement('div');row.className='finance-payment-legend-row';const label=document.createElement('span');const dot=document.createElement('i');dot.style.background=color;label.append(dot,document.createTextNode(name));const amount=document.createElement('strong');amount.textContent=money(value);row.append(label,amount);legend.append(row)}
+  for(const [color,name,value] of [['#16a34a','Bezahlt',paid],['var(--bill)','Abgerechnet',billedTotal],['#ea8b23','Noch offen',sumFees(due)]]){const row=document.createElement('div');row.className='finance-payment-legend-row';const label=document.createElement('span');const dot=document.createElement('i');dot.style.background=color;label.append(dot,document.createTextNode(name));const amount=document.createElement('strong');amount.textContent=money(value);row.append(label,amount);legend.append(row)}
   visual.append(donut,legend);payBox.append(visual);
  }
  if($('repPaymentNote'))$('repPaymentNote').textContent=upcoming.length+' bevorstehende Spiele · '+money(upcoming.reduce((n,g)=>n+effectiveAmount(g),0))+' geplant (nicht als verdient gezählt)';
- const assocBox=$('repAssocBreakdown');if(assocBox){assocBox.replaceChildren();for(const assoc of ['DEB','BEV']){const games=a.filter(g=>g.assoc===assoc),done=games.filter(g=>String(g.date||'')<today),paidDone=done.filter(g=>g.billingStatus==='bezahlt');const card=document.createElement('div');card.className='association-card';const heading=document.createElement('strong');heading.textContent=assoc;const count=document.createElement('span');count.textContent=done.length+' absolviert · '+games.filter(g=>String(g.date||'')>=today).length+' bevorstehend';const value=document.createElement('b');value.textContent=money(done.reduce((n,g)=>n+effectiveAmount(g),0));const sub=document.createElement('small');sub.textContent=money(paidDone.reduce((n,g)=>n+effectiveAmount(g),0))+' bezahlt';card.append(heading,count,value,sub);assocBox.append(card)}}
+ const assocBox=$('repAssocBreakdown');if(assocBox){assocBox.replaceChildren();for(const assoc of ['DEB','BEV']){const games=a.filter(g=>g.assoc===assoc),done=games.filter(g=>hasEnded(g)),paidDone=done.filter(g=>g.billingStatus==='bezahlt');const card=document.createElement('div');card.className='association-card';const heading=document.createElement('strong');heading.textContent=assoc;const count=document.createElement('span');count.textContent=done.length+' absolviert · '+games.filter(g=>!hasEnded(g)).length+' bevorstehend';const value=document.createElement('b');value.textContent=money(done.reduce((n,g)=>n+effectiveAmount(g),0));const sub=document.createElement('small');sub.textContent=money(paidDone.reduce((n,g)=>n+effectiveAmount(g),0))+' bezahlt';card.append(heading,count,value,sub);assocBox.append(card)}}
  $('repFinanceDetails').innerHTML=`<div class="mini-list"><div class="mini-row"><span>Regelgebühren vergangener Spiele</span><strong>${money(rule)}</strong></div><div class="mini-row"><span>Abweichung tatsächlich / Regel</span><strong>${money(earned-rule)}</strong></div><div class="mini-row"><span>BEV-Spielabgaben</span><strong>${money(levy)}</strong></div><div class="mini-row"><span>Gefahrene Kilometer</span><strong>${km1(km)} km</strong></div></div>`;
- const lg={};for(const g of a){const k=g.assoc+'|'+g.league;lg[k]??={assoc:g.assoc,league:g.league,n:0,rule:0,actual:0,km:0};lg[k].n++;lg[k].rule+=feeRule(g);lg[k].actual+=effectiveAmount(g);lg[k].km+=Number(g.km||0)}
+ const lg={};for(const g of past){const k=g.assoc+'|'+g.league;lg[k]??={assoc:g.assoc,league:g.league,n:0,rule:0,actual:0,km:0};lg[k].n++;lg[k].rule+=feeRule(g);lg[k].actual+=effectiveAmount(g);lg[k].km+=Number(g.km||0)}
  $('repLeagueBody').innerHTML=Object.values(lg).sort((x,y)=>x.assoc.localeCompare(y.assoc)||x.league.localeCompare(y.league,'de',{numeric:true})).map(x=>`<tr><td>${x.assoc}</td><td>${x.league}</td><td class="right">${x.n}</td><td class="right">${money(x.rule)}</td><td class="right">${money(x.actual)}</td><td class="right">${km1(x.km)}</td></tr>`).join('')||'<tr><td colspan="6" class="muted">Keine Spiele im gewählten Zeitraum.</td></tr>';
- const rg={};for(const g of a){const k=g.role||'–';rg[k]??={role:k,n:0,actual:0,km:0};rg[k].n++;rg[k].actual+=effectiveAmount(g);rg[k].km+=Number(g.km||0)}
+ const rg={};for(const g of past){const k=g.role||'–';rg[k]??={role:k,n:0,actual:0,km:0};rg[k].n++;rg[k].actual+=effectiveAmount(g);rg[k].km+=Number(g.km||0)}
  $('repRoleBody').innerHTML=Object.values(rg).sort((x,y)=>x.role.localeCompare(y.role)).map(x=>`<tr><td>${x.role}</td><td class="right">${x.n}</td><td class="right">${money(x.actual)}</td><td class="right">${km1(x.km)}</td></tr>`).join('')||'<tr><td colspan="4" class="muted">Keine Daten.</td></tr>';
 }
 function statisticsGames(){
- const season=$('statsSeasonFilter')?.value||'all',year=$('statsYearFilter')?.value||'all',assoc=$('statsAssocFilter')?.value||'all',period=$('statsPeriodFilter')?.value||'past',today=localIsoDate();
- return state.games.filter(g=>!g.cancelled&&(season==='all'||seasonFromDate(g.date)===season)&&(year==='all'||String(g.date||'').slice(0,4)===year)&&(assoc==='all'||g.assoc===assoc)&&(period==='all'||(period==='past'?String(g.date||'')<today:String(g.date||'')>=today)));
+ const season=$('statsSeasonFilter')?.value||'all',year=$('statsYearFilter')?.value||'all',assoc=$('statsAssocFilter')?.value||'all',period=$('statsPeriodFilter')?.value||'past';
+ return state.games.filter(g=>!g.cancelled&&(season==='all'||seasonFromDate(g.date)===season)&&(year==='all'||String(g.date||'').slice(0,4)===year)&&(assoc==='all'||g.assoc===assoc)&&(period==='all'||(period==='past'?hasEnded(g):!hasEnded(g))));
 }
 function updateStatisticsFilters(){
  const seasons=[...new Set(state.games.map(g=>seasonFromDate(g.date)).filter(Boolean))].sort((a,b)=>seasonRank(b)-seasonRank(a));
@@ -2072,12 +2457,12 @@ function statsSeasonChart(items){const root=$('statsSeason');if(!root)return;roo
 function statsVenueRanking(items){const root=$('statsVenues'),btn=$('statsVenuesToggle');if(!root)return;root.replaceChildren();if(btn){btn.hidden=items.length<=5;btn.textContent=statsShowAllVenues?'Weniger anzeigen':'Alle '+items.length+' anzeigen'}if(!items.length){root.textContent='Keine Spielorte im gewählten Zeitraum.';return}const max=Math.max(1,...items.map(x=>x.n));for(const [i,x] of (statsShowAllVenues?items:items.slice(0,5)).entries()){const row=document.createElement('div');row.className='stats-venue-row';const rank=document.createElement('span');rank.className='stats-venue-rank';rank.textContent=i+1;const main=document.createElement('div');main.className='stats-venue-main';const name=document.createElement('div');name.className='stats-venue-name';name.textContent=x.label;const track=document.createElement('div');track.className='stats-venue-track';const fill=document.createElement('div');fill.className='stats-venue-fill';fill.style.width=x.n/max*100+'%';track.append(fill);main.append(name,track);const meta=document.createElement('div');meta.className='stats-venue-meta';meta.textContent=x.n+' Spiele';const detail=document.createElement('div');detail.className='stats-venue-detail';detail.textContent=money(x.fees)+' · '+km1(x.km)+' km';meta.append(detail);row.append(rank,main,meta);root.append(row)}}
 function renderStatistics(){
  if(!$('statsAge'))return;
- const games=statisticsGames(),today=localIsoDate(),completed=games.filter(g=>String(g.date||'')<today),total=games.length;
+ const games=statisticsGames(),completed=games.filter(g=>hasEnded(g)),total=games.length;
  const verified=completed.filter(g=>!g.needsReview&&!importRequiredMissing(g)),incomplete=completed.filter(g=>g.needsReview||importRequiredMissing(g));
  const earned=verified.reduce((n,g)=>n+effectiveAmount(g),0),withKm=verified.filter(g=>Number.isFinite(Number(g.km))&&Number(g.km)>0),km=withKm.reduce((n,g)=>n+Number(g.km),0);
  const notice=$('statsIncompleteNotice');if(notice){notice.hidden=!incomplete.length;notice.textContent=incomplete.length+' vergangene '+(incomplete.length===1?'Ansetzung benötigt':'Ansetzungen benötigen')+' noch eine Importprüfung. Diese Einsätze zählen zur Anzahl, fehlende Gebühren und Strecken werden aber nicht als 0 in Durchschnitte eingerechnet.'}
  $('statsTotal').textContent=String(total);$('statsEarned').textContent=money(earned);$('statsAvgFee').textContent=verified.length?money(earned/verified.length):'–';$('statsAvgKm').textContent=withKm.length?km1(km/withKm.length)+' km':'–';
- const group=(keyFn)=>{const map=new Map();for(const g of games){const label=keyFn(g),v=map.get(label)||{label,n:0,fees:0,km:0};v.n++;if(String(g.date||'')<today&&!g.needsReview&&!importRequiredMissing(g)){v.fees+=effectiveAmount(g);v.km+=Number(g.km||0)}map.set(label,v)}return [...map.values()].sort((a,b)=>b.n-a.n||a.label.localeCompare(b.label,'de'))};
+ const group=(keyFn)=>{const map=new Map();for(const g of games){const label=keyFn(g),v=map.get(label)||{label,n:0,fees:0,km:0};v.n++;if(hasEnded(g)&&!g.needsReview&&!importRequiredMissing(g)){v.fees+=effectiveAmount(g);v.km+=Number(g.km||0)}map.set(label,v)}return [...map.values()].sort((a,b)=>b.n-a.n||a.label.localeCompare(b.label,'de'))};
  statsDonutGroup('statsAge',group(statsAgeName),total,['#0d9488','#39c5b2','#84e1d0','#a7b9b8','#d5e6e3','#138b78']);
  statsDonutGroup('statsRole',group(g=>String(g.role||'Unbekannt')),total,['#7c3aed','#a78bfa','#d2bcff','#b0a3c6']);
  statsSeasonChart(group(g=>seasonFromDate(g.date)||'Unbekannt'));
@@ -2103,9 +2488,8 @@ function taxGames(){
 function renderTax(){
  if(!$('taxIncome'))return;
  const games=taxGames();
- const today=localIsoDate();
- const completed=games.filter(g=>String(g.date||'')<today);
- const future=games.filter(g=>String(g.date||'')>=today);
+ const completed=games.filter(g=>hasEnded(g));
+ const future=games.filter(g=>!hasEnded(g));
  const income=completed.reduce((s,g)=>s+effectiveAmount(g),0);
  const planned=future.reduce((s,g)=>s+effectiveAmount(g),0);
  const km=completed.reduce((s,g)=>s+Number(g.km||0),0);
@@ -2172,7 +2556,8 @@ function updateStorageStatus(){
  else{el.textContent='Dieser Browser/Chat-Bereich erlaubt keine dauerhafte lokale Speicherung. Die App funktioniert trotzdem in dieser Sitzung. Nutze bitte regelmäßig „Backup herunterladen“. '}
 }
 function downloadBackup(){
- const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+ const backup={...state,_meta:{...state._meta,billingStartV750:billingStart()}};
+ const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='schiedsrichter-backup.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
 function toMinutes(t){if(!t)return null;const [h,m]=t.split(':').map(Number);return h*60+m}
@@ -2209,11 +2594,18 @@ if($('mergeDefaultFees'))$('mergeDefaultFees').onclick=()=>{
  const n=mergeMissingStandardFees();save();renderFees();
  alert(n?`${n} fehlende Standardgebühr(en) ergänzt.`:'Alle hinterlegten Standardgebühren sind bereits vorhanden.');
 };
-function renderAll(){syncAllImportReviews();refreshSeasonOptions();updateStatisticsFilters();renderDash();renderGames();renderHalls();renderRoutes();renderFees();renderPersonal();renderReport();renderStatistics();renderTax();renderTeamAliases();updateStorageStatus()}
+function renderAll(){syncAllImportReviews();reconcileBilling();refreshSeasonOptions();updateStatisticsFilters();renderDash();renderGames();renderHalls();renderRoutes();renderFees();renderPersonal();renderReport();renderStatistics();renderTax();renderTeamAliases();updateStorageStatus()}
 function restoreInvoiceReturn(){
  if(location.hash!=='#games')return;let r=null;try{r=JSON.parse(sessionStorage.getItem('sr_invoice_return')||'null')}catch(e){};if(!r)return;
  try{sessionStorage.removeItem('sr_invoice_return')}catch(e){}
- requestAnimationFrame(()=>requestAnimationFrame(()=>{const row=document.querySelector(`[data-game-id="${r.gameId}"]`);if(row)row.scrollIntoView({block:'center'});else if(Number.isFinite(r.scrollY))window.scrollTo(0,r.scrollY)}));
+ if(r.filters){
+   for(const id of ['gameSeasonFilter','gameYearFilter','gameAssocFilter','gameStatusFilter','gameSearch']){
+     const el=$(id),value=r.filters[id];
+     if(typeof value==='string'&&(id==='gameSearch'||[...el.options].some(o=>o.value===value)))el.value=value;
+   }
+   renderGames();
+ }
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{const row=[...document.querySelectorAll('[data-game-id]')].find(el=>el.dataset.gameId===String(r.gameId)&&el.getClientRects().length);if(row)row.scrollIntoView({block:'center'});else if(Number.isFinite(r.scrollY))window.scrollTo(0,r.scrollY)}));
 }
 
 const appearanceKey='sr_tool_appearance_v1';
@@ -2235,10 +2627,10 @@ $('statsVenuesToggle')?.addEventListener('click',()=>{statsShowAllVenues=!statsS
 $('reportSeason').onchange=()=>{renderReport();renderStatistics()};$('reportYear').onchange=()=>{renderReport();renderStatistics()};$('reportAssoc').onchange=()=>{renderReport();renderStatistics()};$('exportGamesCsv').onclick=exportGamesCsv;
 $('taxYear').onchange=renderTax;$('taxKmRate').oninput=renderTax;$('exportTaxCsv').onclick=exportTaxCsv;
 $('gamesTableView').onclick=()=>setGameView('table');$('gamesCardView').onclick=()=>setGameView('cards');
-$('dashSeason').onchange=renderDash;$('dashYear').onchange=renderDash;$('dashAssoc').onchange=renderDash;$('gameSeasonFilter').onchange=renderGames;$('gameYearFilter').onchange=renderGames;$('gameAssocFilter').onchange=renderGames;$('gameStatusFilter').onchange=renderGames;$('gameSearch').oninput=renderGames;
+for(const id of ['dashSeason','dashYear','dashAssoc'])$(id).onchange=()=>{renderDash();renderDays()};$('gameSeasonFilter').onchange=renderGames;$('gameYearFilter').onchange=renderGames;$('gameAssocFilter').onchange=renderGames;$('gameStatusFilter').onchange=renderGames;$('gameSearch').oninput=renderGames;
 $('savePersonal').onclick=()=>{state.personal={...state.personal,name:$('pName').value,street:$('pStreet').value.trim(),city:$('pCity').value.trim(),iban:$('pIban').value,bic:$('pBic').value,vatEnabled:$('pVatEnabled').checked,vatRate:Number($('pVatRate').value)||0};syncHomeStartAddress();state.personal.homeLat=null;state.personal.homeLon=null;save();renderPersonal();alert('Gespeichert – deine Heimadresse wird automatisch als Start- und Zieladresse verwendet.')};
 ['pStreet','pCity'].forEach(id=>$(id).addEventListener('input',()=>{$('pStart').value=[ $('pStreet').value.trim(), $('pCity').value.trim() ].filter(Boolean).join(', ')}));
-$('saveTimeSettings').onclick=()=>{state.personal={...state.personal,prepYouth:Number($('pPrepYouth').value)||60,prepDnl:Number($('pPrepDnl').value)||75,prepSenior:Number($('pPrepSenior').value)||90,gameMinutes:Number($('pGameMin').value)||135,postYouth:Number($('pPostYouth').value)||45,postDnl:Number($('pPostDnl').value)||45,postSenior:Number($('pPostSenior').value)||60};save();alert('Zeitregeln gespeichert')};
+$('saveTimeSettings').onclick=()=>{state.personal={...state.personal,prepYouth:Number($('pPrepYouth').value)||60,prepDnl:Number($('pPrepDnl').value)||75,prepSenior:Number($('pPrepSenior').value)||90,gameMinutes:Number($('pGameMin').value)||135,postYouth:Number($('pPostYouth').value)||45,postDnl:Number($('pPostDnl').value)||45,postSenior:Number($('pPostSenior').value)||60};save();refreshBillingViews();alert('Zeitregeln gespeichert')};
 
 $('syncSaveConfig').onclick=()=>{persistSyncConfig();setCloudStatus('Cloud-Zugangsdaten wurden auf diesem Gerät gespeichert.','ok')};
 $('syncSignup').onclick=async()=>{try{setCloudStatus('Konto wird erstellt …');const d=await cloudSignUp();setCloudStatus(d?.access_token?'Konto erstellt und angemeldet.':'Konto erstellt. Falls E-Mail-Bestätigung aktiviert ist, bitte zuerst den Link in der E-Mail öffnen.','ok');if(d?.access_token)await syncCloudBidirectional(true)}catch(e){setCloudStatus('Konto konnte nicht erstellt werden: '+e.message,'error')}};
@@ -2248,13 +2640,14 @@ $('syncLogout').onclick=()=>{syncSession=null;safeSet(SYNC_SESSION_KEY,'null');s
 $('syncAuto').onchange=()=>{persistSyncConfig();if(syncCfg.auto)scheduleCloudPush()};
 
 $('exportBackup').onclick=downloadBackup;
-$('importBackup').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text());if(!obj||!Array.isArray(obj.games)||!Array.isArray(obj.fees)||!Array.isArray(obj.halls))throw new Error('Format');state=obj;save();renderAll();alert('Backup importiert')}catch(err){alert('Das Backup konnte nicht importiert werden.')}e.target.value=''};
+$('importBackup').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text());if(!obj||!Array.isArray(obj.games)||!Array.isArray(obj.fees)||!Array.isArray(obj.halls))throw new Error('Format');resetBillingUI();state=obj;save();renderAll();alert('Backup importiert')}catch(err){alert('Das Backup konnte nicht importiert werden.')}e.target.value=''};
 $('autoTimes').onclick=calculateTimes;
-$('gBillingStatus').onchange=()=>{const t=new Date().toISOString().slice(0,10),s=$('gBillingStatus').value;
+$('gBillingStatus').onchange=()=>{const t=localIsoDate(),s=$('gBillingStatus').value;
  if((s==='abgerechnet'||s==='bezahlt')&&!$('gBilledDate').value)$('gBilledDate').value=t;
  if(s==='bezahlt'&&!$('gPaidDate').value)$('gPaidDate').value=t;
  if(s==='offen'){$('gBilledDate').value='';$('gPaidDate').value=''}
  if(s==='abgerechnet')$('gPaidDate').value='';
+ updateBillingInfo();
 };
 function refreshCancelPreview(){
  const g=gameDraft();
@@ -2269,23 +2662,26 @@ function refreshCancelPreview(){
 
 
 
+window.openActions=function(id){
+ const g=state.games.find(x=>x.id===id);if(!g)return;
+ const dlg=$('gameActions'),change=$('changeBilling');
+ $('actionTeams').textContent=deDate(g.date)+' · '+g.home+' – '+g.away;
+ $('actionPrep').replaceChildren(prepControls(g));
+ change.hidden=!!g.cancelled;
+ change.textContent=g.billingStatus==='bezahlt'?'Wieder auf „Offen“ setzen':g.billingStatus==='abgerechnet'?'Als bezahlt markieren':'Als abgerechnet markieren';
+ change.onclick=()=>{dlg.close();cycleStatus(id)};
+ $('removeGame').onclick=()=>{dlg.close();deleteGame(id)};
+ $('closeActions').onclick=()=>dlg.close();
+ dlg.showModal();
+};
 window.cycleStatus=function(id){
  const g=state.games.find(x=>x.id===id);if(!g||g.cancelled)return;
- const today=new Date().toISOString().slice(0,10);
- if((g.billingStatus||'offen')==='offen'){
-   g.billingStatus='abgerechnet';
-   if('billedDate' in g)g.billedDate=g.billedDate||today;
- }else if(g.billingStatus==='abgerechnet'){
-   g.billingStatus='bezahlt';
-   if('billedDate' in g)g.billedDate=g.billedDate||today;
-   g.paidDate=g.paidDate||today;
- }else{
-   g.billingStatus='offen';
-   if('billedDate' in g)g.billedDate='';
-   g.paidDate='';
- }
- save();renderAll();
-}
+ const status=g.billingStatus==='abgerechnet'?'bezahlt':g.billingStatus==='bezahlt'?'offen':'abgerechnet';
+ if(status==='offen'&&!confirm('Spiel wieder öffnen? Abrechnungs- und Zahlungsdatum werden entfernt.'))return;
+ const message={abgerechnet:'Spiel abgerechnet',bezahlt:'Spiel als bezahlt markiert',offen:'Spiel wieder geöffnet'};
+ recordBilling([changeStatus(g,status,localIsoDate())],message[status]);
+ save();refreshBillingViews();
+};
 
 window.deleteGame=function(id){
  const g=state.games.find(x=>x.id===id);if(!g)return;
@@ -2311,7 +2707,7 @@ window.deleteFee=function(id){
 function updateGameLeagueOptions(preferred='',resetInvalid=false){
  const assoc=$('gAssoc').value;
  const date=$('gDate').value;
- const season=date?seasonFromDate(date):seasonFromDate(new Date().toISOString().slice(0,10));
+ const season=date?seasonFromDate(date):seasonFromDate(localIsoDate());
  const current=preferred||$('gLeague').value||'';
  const leagues=[...new Set(state.fees.filter(f=>f.assoc===assoc&&f.season===season).map(f=>f.league).filter(Boolean))]
    .sort((a,b)=>a.localeCompare(b,'de',{numeric:true}));
@@ -2346,19 +2742,27 @@ function openNextReview(currentId){
  if(!reviewQueue)return;
  const i=reviewQueue.ids.indexOf(currentId);
  const next=reviewQueue.ids.slice(i+1).find(id=>state.games.some(g=>g.id===id&&(g.needsReview||importRequiredMissing(g))));
- if(next){openGame(next);return}
- reviewQueue=null;$('saveGameButton').textContent='Speichern';
+ if(next!=null){openGame(next);return}
+ reviewQueue=null;$('saveGameButton').textContent='Speichern';$('gameDlg').close();
 }
-window.startImportReview=function(){
- const ids=pendingEasyReviews();if(!ids.length){alert('Keine importierten Spiele zur Prüfung vorhanden.');return}
+window.startImportReview=function(scope){
+ const ids=Array.isArray(scope)?scope.filter(g=>g.needsReview&&!g.cancelled)
+   .sort((a,b)=>a.date.localeCompare(b.date)||(a.start||'').localeCompare(b.start||'')).map(g=>g.id):pendingEasyReviews();
+ if(!ids.length){alert('Keine importierten Spiele zur Prüfung vorhanden.');return}
  reviewQueue={ids};openGame(ids[0]);
 };
-$('reviewQueueSkip').onclick=()=>{const id=Number($('gId').value),queued=reviewQueue;$('gameDlg').close();reviewQueue=queued;openNextReview(id)};
-$('gameDlg').addEventListener('close',()=>{reviewQueue=null;$('saveGameButton').textContent='Speichern';});
+$('reviewQueueSkip').onclick=()=>openNextReview(Number($('gId').value));
+$('gameDlg').addEventListener('close',()=>{
+ if($('gameDlg').open)return;
+ reviewQueue=null;$('saveGameButton').textContent='Speichern';
+ const g=state.games.find(x=>String(x.id)===$('gId').value);
+ if(g&&hasEnded(g)&&gameEndMs(g)>=billingStart()&&!g.keepOpen&&!g.cancelled&&g.billingStatus==='offen')refreshBillingViews();
+});
 window.openGame=function(id){
- $('gameForm').reset();$('gActual').dataset.manual='0';$('gId').value='';$('gSource').value='manual';$('gSourceKey').value='';$('gDate').value=new Date().toISOString().slice(0,10);$('gStart').value='';$('gRole').value='';$('gSystem').value='';$('gNote').value='';$('gTournamentNo').value='1';$('gHotel').value='0';$('gOther').value='0';$('gBillingStatus').value='offen';$('gBilledDate').value='';$('gPaidDate').value='';$('gCancelTravel').checked=false;$('gExtraCosts').checked=false;$('gInvoiceTravel').checked=false;$('gNeedsReview').checked=false;$('gNeedsReview').dataset.touched='0';$('gCancelAmount').value='0';$('gCancelMode').value='auto';fillHallSelect();
+ $('gameForm').reset();$('gActual').dataset.manual='0';$('gId').value='';$('gSource').value='manual';$('gSourceKey').value='';$('gDate').value=localIsoDate();$('gStart').value='';$('gRole').value='';$('gSystem').value='';$('gNote').value='';$('gTournamentNo').value='1';$('gHotel').value='0';$('gOther').value='0';$('gBillingStatus').value='offen';$('gBilledDate').value='';$('gPaidDate').value='';$('gCancelTravel').checked=false;$('gExtraCosts').checked=false;$('gInvoiceTravel').checked=false;$('gNeedsReview').checked=false;$('gNeedsReview').dataset.touched='0';$('gCancelAmount').value='0';$('gCancelMode').value='auto';fillHallSelect();
  if(id){
    const g=state.games.find(x=>x.id===id);
+   $('gInvoicePrepared').checked=!!g.invoicePrepared;$('gInvoicePrinted').checked=!!g.invoicePrinted;
    $('gAssoc').value=g.assoc||'DEB';$('gDate').value=g.date||'';updateGameLeagueOptions(g.league||'',false);
    for(const k of ['Home','Away','Role','System','Start','Km','Depart','Return','Actual','Hotel','Other','BillingStatus','BilledDate','PaidDate','CancelAmount','CancelMode','Note']){const map={Home:'home',Away:'away',Role:'role',System:'system',Start:'start',Km:'km',Depart:'depart',Return:'return',Actual:'actual',Hotel:'hotel',Other:'other',BillingStatus:'billingStatus',BilledDate:'billedDate',PaidDate:'paidDate',CancelAmount:'cancelAmount',CancelMode:'cancelMode',Note:'note'};$('g'+k).value=g[map[k]]??''}
    if(g.source==='easyRef'&&g.system&&isBlankCrewTemplate($('gNote').value))updateCrewNoteTemplate(false);
@@ -2366,9 +2770,11 @@ window.openGame=function(id){
  } else {
    updateGameLeagueOptions('',true);$('gameTitle').textContent='Spiel hinzufügen';
  }
- refreshGameConditionalFields();updateGameRule(!id);$('gameDlg').showModal();updateReviewQueueBar()
+ refreshGameConditionalFields();updateGameRule(!id);updateBillingInfo();
+ if(!$('gameDlg').open)$('gameDlg').showModal();
+ $('gameDlg').scrollTop=0;updateReviewQueueBar()
 }
-function gameDraft(){return{id:Number($('gId').value)||Date.now(),source:$('gSource').value||'manual',sourceKey:$('gSourceKey').value||'',assoc:$('gAssoc').value,date:$('gDate').value,home:$('gHome').value,away:$('gAway').value,league:$('gLeague').value,role:$('gRole').value,system:$('gSystem').value,start:$('gStart').value,hallId:Number($('gHall').value)||null,km:Number($('gKm').value)||0,depart:$('gDepart').value,return:$('gReturn').value,actual:Number($('gActual').value)||0,actualManual:$('gActual').dataset.manual==='1',hotel:Number($('gHotel').value)||0,other:Number($('gOther').value)||0,billingStatus:$('gBillingStatus').value||'offen',billedDate:$('gBilledDate').value||'',paidDate:$('gPaidDate').value||'',cancelAmount:Number($('gCancelAmount').value)||0,cancelMode:$('gCancelMode').value||'auto',note:$('gNote').value,tournament:$('gTournament').checked,tournamentNo:Number($('gTournamentNo').value)||1,cancelled:$('gCancelled').checked,cancelTravel:$('gCancelTravel').checked,invoiceTravel:$('gInvoiceTravel').checked,needsReview:$('gNeedsReview').checked}}
+function gameDraft(){return{id:Number($('gId').value)||Date.now(),source:$('gSource').value||'manual',sourceKey:$('gSourceKey').value||'',assoc:$('gAssoc').value,date:$('gDate').value,home:$('gHome').value,away:$('gAway').value,league:$('gLeague').value,role:$('gRole').value,system:$('gSystem').value,start:$('gStart').value,hallId:Number($('gHall').value)||null,km:Number($('gKm').value)||0,depart:$('gDepart').value,return:$('gReturn').value,actual:Number($('gActual').value)||0,actualManual:$('gActual').dataset.manual==='1',hotel:Number($('gHotel').value)||0,other:Number($('gOther').value)||0,invoicePrepared:$('gInvoicePrepared').checked,invoicePrinted:$('gInvoicePrinted').checked,billingStatus:$('gBillingStatus').value||'offen',billedDate:$('gBilledDate').value||'',paidDate:$('gPaidDate').value||'',cancelAmount:Number($('gCancelAmount').value)||0,cancelMode:$('gCancelMode').value||'auto',note:$('gNote').value,tournament:$('gTournament').checked,tournamentNo:Number($('gTournamentNo').value)||1,cancelled:$('gCancelled').checked,cancelTravel:$('gCancelTravel').checked,invoiceTravel:$('gInvoiceTravel').checked,needsReview:$('gNeedsReview').checked}}
 function updateGameRule(force=false){const draft=gameDraft(),a=feeRule(draft);$('gRule').value=a.toFixed(2);if(force||$('gActual').dataset.manual!=='1'){if(force)$('gActual').dataset.manual='0';draft.actualManual=false;draft.actual=a;const shown=draft.cancelled?cancellationAmount(draft):a;$('gActual').value=shown.toFixed(2)}}
 $('gAssoc').onchange=()=>{updateGameLeagueOptions('',true);updateGameRule(true);refreshGameConditionalFields()};$('gDate').onchange=()=>{updateGameLeagueOptions('',true);updateGameRule(true);refreshGameConditionalFields()};['gLeague','gRole','gStart','gTournament','gTournamentNo'].forEach(id=>$(id).onchange=()=>{updateGameRule(false);refreshGameConditionalFields()});$('gSystem').onchange=()=>{updateCrewNoteTemplate(false);updateGameRule(false);refreshGameConditionalFields()};
 $('gActual').addEventListener('input',()=>{$('gActual').dataset.manual='1'});
@@ -2405,11 +2811,15 @@ $('gameForm').onsubmit=async e=>{
        }
      }
    }
+   keepBillingIntent(old,g);
    state.games[i]=g;
+   recordBilling([{id:g.id,before:billingSnapshot(old),after:billingSnapshot(g)}],'Abrechnung geändert');
  }else state.games.push(g);
  updateUneditedImportedTeams();
- const queued=reviewQueue;const continueReview=!!queued&&queued.ids.includes(g.id);
- save();$('gameDlg').close();if(continueReview)reviewQueue=queued;renderAll();
+ const continueReview=reviewQueue?.ids.includes(g.id);
+ save();
+ if(continueReview)openNextReview(g.id);else $('gameDlg').close();
+ renderAll();
 
  if(g.date&&g.hallId&&state.personal?.start){
    const st=$('routeServiceStatus');
@@ -2423,7 +2833,6 @@ $('gameForm').onsubmit=async e=>{
      alert('Spiel wurde gespeichert, aber die automatische Routenberechnung ist fehlgeschlagen:\n\n'+err.message+'\n\nDie Werte können weiterhin manuell eingetragen werden.');
    }
  }
- if(continueReview)openNextReview(g.id);
 };
 
 window.openHall=function(id){$('hallForm').reset();$('hId').value='';if(id){const h=state.halls.find(x=>x.id===id);$('hId').value=id;$('hName').value=h.name;$('hAddress').value=h.address;$('hKm').value=h.km;$('hMin').value=h.minutes;$('hLat').value=h.lat??'';$('hLon').value=h.lon??''}$('hallDlg').showModal()}
@@ -2481,7 +2890,7 @@ $('addFee').onclick=()=>openFee();$('closeFee').onclick=()=>$('feeDlg').close();
 renderSyncConfig();
 const startupCleanup=reconcileImportedHalls();const repairedTeams=repairExistingEasyRefTeams()+updateUneditedImportedTeams();if(startupCleanup.merged||repairedTeams)save();
 renderAll();renderHallCleanupReview();restoreInvoiceReturn();
-setTimeout(async()=>{await cloudStartupSync();if(state.personal.easyUrl&&state.personal.easyAutoSync!==false)await synchronizeEasyRef(true)},500);
+setTimeout(async()=>{await cloudStartupSync();if(!billingReady){billingReady=true;refreshBillingViews()}if(state.personal.easyUrl&&state.personal.easyAutoSync!==false)await synchronizeEasyRef(true)},500);
 }catch(err){
  console.error(err);
  const n=document.getElementById('runtimeNotice');
@@ -2503,7 +2912,7 @@ setTimeout(async()=>{await cloudStartupSync();if(state.personal.easyUrl&&state.p
 <script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=7.2.0', {updateViaCache:'none'}).then(reg => reg.update()).catch(err => console.warn('Service Worker:', err));
+    navigator.serviceWorker.register('./sw.js?v=7.5.0', {updateViaCache:'none'}).then(reg => reg.update()).catch(err => console.warn('Service Worker:', err));
   });
 }
 window.addEventListener('beforeinstallprompt', (event) => {
