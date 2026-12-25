@@ -120,25 +120,7 @@ dialog{background:var(--card);color:var(--text);max-height:94dvh;overflow:auto}d
 </style><style id="finance-details">
 #report .finance-table-details{padding:0;overflow:hidden}#report .finance-table-details>summary{display:flex;align-items:center;gap:12px;cursor:pointer;padding:20px 18px;font-weight:750;font-size:18px;list-style:none}#report .finance-table-details>summary::-webkit-details-marker{display:none}#report .finance-table-details>summary:after{content:"⌄";margin-left:auto;font-size:24px;font-weight:400;color:var(--muted);transition:transform .15s}#report .finance-table-details[open]>summary:after{transform:rotate(180deg)}#report .finance-table-details>summary small{font-size:12px;font-weight:400;color:var(--muted)}#report .finance-table-details>.tablewrap{margin:0 18px 18px}#report .finance-table-details[open]>summary{border-bottom:1px solid var(--border);margin-bottom:14px}
 </style>
-<style id="settings-v728">
-.settings-layout{display:grid;grid-template-columns:minmax(220px,285px) minmax(0,1fr);gap:16px;align-items:start}
-.settings-sidebar{display:grid;gap:6px;position:sticky;top:12px;background:var(--card,#fff);border:1px solid var(--line,#e2e8f0);border-radius:17px;padding:10px}
-.settings-tab{width:100%;display:flex;align-items:center;text-align:left;gap:11px;padding:12px;border:1px solid transparent;border-radius:12px;background:transparent;color:inherit;cursor:pointer;font:inherit}
-.settings-tab:hover,.settings-tab:focus-visible{background:rgba(85,115,165,.09)}
-.settings-tab.active{background:rgba(37,99,235,.1);border-color:rgba(37,99,235,.25)}
-.settings-tab-icon{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:10px;background:rgba(37,99,235,.09);color:#2563eb;font-size:21px;font-weight:700}
-.settings-tab[data-settings-tab="backup"] .settings-tab-icon{color:#0d9488;background:rgba(13,148,136,.1)}
-.settings-tab[data-settings-tab="rides"] .settings-tab-icon{color:#ea580c;background:rgba(234,88,12,.1)}
-.settings-tab[data-settings-tab="time"] .settings-tab-icon{color:#8b5cf6;background:rgba(139,92,246,.1)}
-.settings-tab[data-settings-tab="fees"] .settings-tab-icon{color:#16a34a;background:rgba(22,163,74,.1)}
-.settings-tab strong{display:block;font-size:13px;line-height:1.3}.settings-tab small{display:block;font-size:11px;color:var(--muted,#64748b);margin-top:3px}
-.settings-tax-link{padding:12px;color:inherit;text-decoration:none;font-weight:650;font-size:13px;border-top:1px solid var(--line,#e2e8f0)}
-.settings-main{min-width:0}.settings-panel[hidden]{display:none!important}.settings-panel-head{margin:4px 0 14px}.settings-panel-head h3{font-size:22px;letter-spacing:-.03em;margin:0 0 4px}.settings-panel-head p{color:var(--muted,#64748b);margin:0;font-size:13px}
-.settings-subcard{margin:0 0 12px!important;min-width:0}.settings-quick-status{display:flex;align-items:center;gap:9px;padding:12px 14px;margin-bottom:12px;border:1px solid rgba(22,163,74,.2);border-radius:12px;background:rgba(22,163,74,.06);font-size:13px}
-.settings-status-dot{width:9px;height:9px;border-radius:50%;background:#16a34a;flex:none}
-.settings-advanced{margin:12px 0;border:1px solid var(--line,#e2e8f0);border-radius:12px;padding:12px}.settings-advanced summary{cursor:pointer;font-weight:650}.settings-advanced .formgrid{margin-top:14px!important}
-@media(max-width:760px){.settings-layout{grid-template-columns:1fr}.settings-sidebar{position:static;display:flex;overflow-x:auto;gap:6px}.settings-tab{flex:0 0 auto;width:auto;min-width:130px;padding:9px}.settings-tab small{display:none}.settings-tax-link{flex:0 0 auto;border:0;white-space:nowrap}.settings-panel-head h3{font-size:20px}}
-</style><style id="v740-next-games">
+<style id="v740-next-games">
 .dash-next-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:14px;align-items:start}
 .dash-tasks-layout{grid-template-columns:minmax(0,1fr)}
 </style>
@@ -1045,12 +1027,207 @@ html:has(#gameDlg[open]){overflow:hidden}
  .ios-app body:has(#statusUndo:not([hidden])) #appScroll>.wrap{padding-bottom:calc(118px + env(safe-area-inset-bottom,0px))}
  .ios-app body:has(dialog[open]) #appScroll{overflow:hidden}
 }
-</style></head>
+</style><style id="settings-v790">
+/* Mehr und Einstellungen */
+#settings [hidden]{display:none!important}
+.settings-layout{display:grid;grid-template-columns:clamp(244px,21vw,280px) minmax(0,1fr);align-items:start;gap:14px}
+#settings .settings-sidebar{display:grid;gap:4px;padding:10px;position:sticky;top:calc(var(--nav-height,66px) + 12px);max-height:calc(100vh - var(--nav-height,66px) - 65px);max-height:calc(100dvh - var(--nav-height,66px) - 65px);overflow-y:auto;overscroll-behavior:contain}
+.st-group{padding:9px 10px 6px;font-size:12px;line-height:1.35;font-weight:650;color:var(--muted);letter-spacing:.025em}
+.st-group:not(:first-child){border-top:1px solid var(--border);margin-top:5px;padding-top:15px}
+.settings-tab,.st-switch button,#lookChoices button{border:1px solid transparent;border-radius:10px;background:transparent;color:var(--text);font:inherit;font-weight:600;cursor:pointer}
+.settings-tab{padding:8px 9px;display:grid;grid-template-columns:32px 1fr 16px;align-items:center;text-align:left;gap:10px;font-size:14px;min-height:50px}
+#settings .settings-tab>svg{color:var(--muted);width:16px;opacity:.65}
+#settings .settings-tab.active{background:var(--accent2);color:var(--accent);border-color:var(--accent2)}
+#settings .settings-tab.active>svg{opacity:1;color:inherit}
+#settings .st-mobile{display:none}
+.settings-main,.settings-panel,.st-trip-pane,.st-card,.st-search,.st-card .field,.st-card .formgrid,.st-card input,.st-card select,.st-dialog .field{min-width:0}
+.settings-panel,.st-trip-pane,#feeGroups,.st-fold>div,.insights .st-card{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-content:start}
+.insights .st-card{padding:18px;margin:0}
+.insights .st-card .muted{line-height:1.5;font-size:14px;overflow-wrap:anywhere}
+.st-card div:empty{display:none}
+.st-card .field,.st-dialog .field{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:13px;font-weight:550;margin:0}
+.st-card .field input,.st-min input,.st-dialog .field input,.st-dialog .field select,#settings select.btn,.st-search input{border:1px solid var(--border);border-radius:10px;background:var(--field);color:var(--text);min-height:44px;width:100%;font-size:15px;font-weight:400;padding:9px 11px;margin:0;box-sizing:border-box}
+#settings select.btn{width:auto;max-width:100%;font-size:14px}
+#settings #feeSeasonSelect,#settings #settingsArea{width:100%}
+.st-check{display:flex;align-items:center;gap:10px;font-size:14px;min-height:42px;cursor:pointer}
+.st-check input[type=checkbox]{width:20px;height:20px;flex-shrink:0;margin:0;accent-color:var(--accent)}
+.st-head,.st-tools,.st-caption,.st-actions,.st-row-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.st-head,.st-tools,.st-caption{justify-content:space-between}
+.st-actions,.st-row-actions{justify-content:flex-end}
+#settings button.btn,#settings .st-upload,#settings a.btn,#tax a.btn,#tax button.btn,.st-dialog .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;font-size:14px;font-weight:600;line-height:1.3;text-decoration:none;padding:9px 13px}
+#settings .btn.st-link,#tax .btn.st-link{color:var(--accent)}
+#settings .btn.primary,#tax .btn.primary,.st-dialog .btn.primary,#settings .st-switch button.active{background:#155eef;border-color:var(--accent);color:white;box-shadow:0 2px 6px #155eef20}
+#settings .btn.primary:disabled{background:var(--tablehead);color:var(--muted);box-shadow:none;border-color:var(--border)}
+.st-divider{border-top:1px solid var(--border);margin:4px 0}
+.st-fold{background:var(--bg);border:1px solid var(--border);border-radius:11px;font-size:14px}
+.st-fold summary{display:flex;align-items:center;gap:8px;font-weight:600;padding:11px 12px;min-height:44px;list-style:none;cursor:pointer}
+.st-fold summary::-webkit-details-marker{display:none}
+.st-fold summary svg{color:var(--muted)}
+.st-fold[open] summary svg{transform:rotate(90deg)}
+.st-fold>div{padding:0 14px 14px;gap:10px}
+.st-upload{position:relative;cursor:pointer;overflow:hidden}
+.st-upload input[type=file]{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;margin:0}
+.st-upload:focus-within,#settings button:focus-visible,#settings summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.st-origin{display:grid;align-items:center;grid-template-columns:auto minmax(0,1fr) auto;gap:12px}
+.st-origin label{font-size:13px;color:var(--muted);display:block}
+.st-origin #pStart{display:block;width:100%;color:var(--text);font:inherit;font-size:16px;font-weight:600;background:none;border:0;border-radius:0;text-overflow:ellipsis;margin:5px 0 0;padding:0;min-height:0}
+.st-origin #pStart::placeholder{color:var(--muted);opacity:1;font-weight:500}
+.st-switch{display:grid;grid-template-columns:1fr 1.15fr .85fr;gap:4px;padding:3px;border-radius:13px;border:1px solid var(--border);background:var(--tablehead)}
+.st-switch button{display:flex;gap:8px;align-items:center;justify-content:center;min-height:44px;padding:6px;font-size:14px}
+.st-switch b{background:var(--card);border-radius:6px;padding:2px 6px;font-size:13px}
+.st-switch .active b{background:#ffffff30}
+.st-search{display:block;position:relative;flex:1 1 200px}
+#settings .st-search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+#settings .st-search input{appearance:none;-webkit-appearance:none;padding-left:39px;background:var(--bg);line-height:1.4}
+#settings .st-search input::placeholder{color:var(--muted);opacity:1}
+.st-caption{font-size:12.5px;line-height:1.4;color:var(--muted);row-gap:4px}
+.st-trip-pane{gap:12px}
+.st-feefilters{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:center;gap:10px}
+.st-assoc h4{display:flex;gap:10px;align-items:baseline;color:var(--tone);font-weight:700;font-size:17px;margin:3px 0 10px}
+.st-assoc h4 small{font-weight:400;font-size:13px;color:var(--muted)}
+.st-list{border-radius:12px;border:1px solid var(--border)}
+#settings .st-list table{min-width:0;width:100%;border:0;border-collapse:separate;border-spacing:0;font-size:14px;background:none}
+#settings .st-list th,#settings .st-list td{padding:8px 13px;vertical-align:middle;border:0;border-bottom:1px solid var(--border);background:transparent;font-size:14px;line-height:1.4}
+#settings .st-list th{font-size:12.5px;font-weight:600;color:var(--muted);background:var(--tablehead);padding-block:11px;top:var(--nav-height,66px);position:sticky;z-index:2}
+#settings .st-list th:first-child{border-top-left-radius:11px}
+#settings .st-list th:last-child{border-top-right-radius:11px;text-align:center}
+#settings .st-list .right{white-space:nowrap;text-align:right}
+#settings .st-list .st-main{width:100%;overflow-wrap:anywhere}
+#settings .st-list .st-main small{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+#settings .st-list tr:last-child td{border-bottom:0}
+#settings .st-list tr:last-child td:first-child{border-bottom-left-radius:11px}
+#settings .st-list tr:last-child td:last-child{border-bottom-right-radius:11px}
+#settings .st-list .st-fees td:not(.st-main){white-space:nowrap}
+#settings .st-row-actions{flex-wrap:nowrap;gap:7px}
+#settings .st-row-actions .btn{padding:7px 10px;min-width:44px;font-size:13px;font-weight:500}
+#settings .st-row-actions .btn.danger{background:var(--field);border-color:var(--border);color:var(--danger)}
+#settings .st-row-actions .btn.st-link{border-color:var(--border)}
+#settings .st-empty{font-size:14px;text-align:center;color:var(--muted);padding:30px 14px}
+.st-times>div,.st-duration{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid var(--border);font-size:14px}
+.st-times>div:first-child{font-size:13px;color:var(--muted);font-weight:600;padding-top:5px}
+.st-times>div:last-child,.st-duration{border:0;padding-bottom:0}
+.st-duration{padding-top:0;grid-template-columns:2fr 1fr}
+.st-min{display:flex;align-items:center;position:relative;min-width:0}
+.st-min span{position:absolute;right:13px;pointer-events:none;font-size:13px;color:var(--muted)}
+.st-min input[type="number"]{padding-right:44px;font-weight:600;-moz-appearance:textfield}
+.st-min input::-webkit-inner-spin-button{-webkit-appearance:none}
+#teamAliasList>div{flex-wrap:wrap;overflow-wrap:anywhere}
+#settings #cloudSyncStatus{margin:0}
+.st-dialog .modal{padding:20px}
+.st-dialog .modaltop{padding-bottom:14px;border-bottom:1px solid var(--border);font-size:19px;margin-bottom:16px}
+.st-tax-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:start;gap:14px;margin-top:14px}
+#taxDetails>div{max-width:none!important}
+#taxDetails>div>div{gap:10px;align-items:baseline;font-size:14px}
+#taxDetails strong{white-space:nowrap}
+/* Farbschema mit getrennter heller und dunkler Vorschau */
+#lookChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#lookChoices button{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;background:var(--card);border-color:var(--border);padding:10px 10px 14px;font-size:14px;min-width:0}
+#lookChoices button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+#lookChoices button>span:not(.look-preview){display:inline-flex;align-items:center;justify-content:center;gap:6px}
+#lookChoices button[aria-pressed=false] span>svg{display:none}
+.look-preview{display:flex;position:relative;flex:0 0 100%;height:clamp(75px,9vw,135px);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.look-preview i{position:relative;width:50%;overflow:hidden;--paper:#f0f4fa;--nav:#fff;--line:#d5ddea;--blue:#155eef;background:var(--paper)}
+[data-look=auto] i+i,[data-look=dark] i{--paper:#101723;--nav:#1b2534;--line:#344357;--blue:#76a8ff}
+.look-preview i:before,.look-preview i:after{position:absolute;content:'';box-sizing:border-box}
+.look-preview i:before{left:10%;width:180%;height:21%;top:10%;background:linear-gradient(to right,transparent 4%,var(--blue) 4% 24%,transparent 24% 28%,var(--line) 28% 46%,transparent 46% 50%,var(--line) 50% 68%,transparent 68%) no-repeat center / 100% 52%,var(--nav);border:1px solid var(--line);border-radius:5px}
+.look-preview i:after{left:10%;width:180%;height:51%;top:39%;background:linear-gradient(90deg,transparent 0 30%,var(--paper) 30% 34%,transparent 34%),linear-gradient(to right,var(--blue) 20%,transparent 20% 39%,#1eac78 39% 85%,transparent 85%) no-repeat 50% 24% /90% 13%,linear-gradient(to right,var(--line) 20%,transparent 20% 39%,#1eac78 39% 72%,transparent 72%) no-repeat 50% 50% /90% 13%,linear-gradient(to right,var(--line) 20%,transparent 20% 39%,#1eac78 39% 95%,transparent 95%) no-repeat 50% 76% /90% 13%,var(--nav);border-radius:4px}
+.look-preview i+i:before,.look-preview i+i:after{left:-90%}
+@media (hover:hover){
+ #settings .settings-tab:hover,.st-switch button:hover,#lookChoices button:hover,#settings .st-list tbody tr:hover{background:var(--hover)}
+ #settings .st-row-actions .btn.danger:hover{background:var(--errorbg);border-color:var(--danger)}
+ #settings .btn.st-link:hover{border-color:var(--accent)}
+}
+@media(max-width:1110px){
+ #settings .st-row-actions .st-link span{display:none}
+ #settings .st-list th,#settings .st-list td{padding-left:9px;padding-right:9px}
+ .insights .st-card{padding:15px}
+ .settings-tab{padding:7px 6px;gap:8px}
+}
+@media(max-width:900px){
+ .settings-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+ #settings .settings-sidebar{display:none}
+ #settings .st-mobile{display:block}
+ #settings #settingsArea{color:var(--accent);font-weight:600;background-color:var(--card);font-size:16px}
+ .st-tax-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:760px){
+ #settings .pageheading{flex-direction:row;align-items:center;gap:6px}
+ #settings .pageheading h2{font-size:22px}
+ #settings .pageheading .btn{font-size:13px;padding:8px}
+ #settings .pageheading svg{width:16px}
+ #settings .st-card .field input,#settings .st-search input,#settings select.btn,#settings .st-min input,.st-dialog .field input,.st-dialog .field select{font-size:16px}
+ #settings .st-list th{position:static}
+ .st-check{min-height:36px}
+}
+@media(max-width:640px){
+ .settings-panel,.insights .st-card{gap:12px}
+ .insights .st-card{padding:13px}
+ .st-switch{grid-template-columns:1fr 1.32fr .95fr;gap:2px}
+ #settings .st-switch button{font-size:12px;padding:6px 2px;flex-direction:column;gap:4px;line-height:1.3}
+ #settings .st-switch b{display:none}
+ #settings .st-tools{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+ .st-origin{grid-template-columns:auto minmax(0,1fr);gap:10px}
+ .st-origin .btn{grid-column:1/-1}
+ .st-feefilters{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:8px}
+ .st-feefilters .st-search{grid-column:1/-1}
+ #settings .st-feefilters select.btn{width:100%;padding:7px 5px;font-size:14px}
+ .st-caption{flex-direction:column;align-items:flex-start}
+ #settings .st-list table,#settings .st-list tbody{display:block}
+ #settings .st-list thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ #settings .st-list tr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;gap:5px 10px;align-items:center;padding:11px 9px;border-bottom:1px solid var(--border)}
+ #settings .st-list tr:last-child{border-bottom:0}
+ #settings .st-list td{display:block;min-width:0;padding:0;border:0;color:var(--muted);font-size:13px;text-align:left}
+ #settings .st-list td.st-main{color:var(--text);font-size:14px;width:auto;grid-column:1/3;align-self:end}
+ #settings .st-list td.st-last{grid-column:3/4;grid-row:1/3}
+ #settings .st-list td.st-empty{grid-column:1/-1;text-align:center;padding:10px}
+ #settings .st-list .st-fees tr{grid-template-columns:auto minmax(0,1fr) auto auto}
+ #settings .st-list .st-fees td.st-main{grid-column:1/4}
+ #settings .st-list .st-fees td.st-last{grid-column:4/5}
+ #settings .st-list .st-fees td.right{color:var(--text);text-align:right}
+ #settings .st-row-actions{gap:4px}
+ #settings .st-row-actions .btn{min-width:40px;padding:5px}
+ .st-times>div{grid-template-columns:minmax(0,.95fr) minmax(0,1fr) minmax(0,1.08fr);gap:6px;font-size:13px}
+ .st-times>div:first-child{font-size:11.5px}
+ .st-min span{right:7px;font-size:12px}
+ #settings .st-min input[type="number"]{padding:7px 32px 7px 8px}
+ .st-duration{grid-template-columns:1fr 95px}
+ #lookChoices{gap:7px}
+ #lookChoices button{padding:6px 4px 10px;font-size:12px;gap:4px}
+ #lookChoices button span>svg{display:none}
+ .st-actions .btn{flex:1 0 auto;max-width:100%}
+ #tax .insight-filters{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;width:100%}
+ #tax #exportTaxCsv{grid-column:1/-1;justify-content:center}
+ #tax .metric-label{overflow-wrap:anywhere;align-content:flex-start;min-height:4.7em;line-height:1.3;row-gap:5px}
+}
+@media(max-width:420px){
+ #settings .pageheading svg,.st-times .st-min span{display:none}
+ #settings .pageheading h2{font-size:20px}
+ #settings .st-times .st-min input[type="number"]{padding:6px}
+ .st-times>div:first-child span:nth-child(n+2):after{content:" (Min.)";display:block;font-weight:400}
+ .st-times>div:first-child{font-size:11px}
+ #settings .st-list .st-fees tr{gap:5px 6px}
+ #settings .st-row-actions{flex-direction:column}
+ #settings .st-row-actions .btn{min-width:42px;min-height:40px}
+ #settings .st-list .st-fees td{white-space:normal;overflow-wrap:anywhere}
+ #settings .st-list .st-fees td.right{white-space:nowrap}
+}
+@media(max-width:365px){
+ .st-times>div{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .st-times>div strong{grid-column:1/-1}
+ .st-times>div:first-child span:first-child{display:none}
+ #lookChoices{grid-template-columns:1fr}
+ #lookChoices button{display:grid;grid-template-columns:minmax(75px,1fr) 1.15fr;font-size:13px;padding:5px}
+ #lookChoices button[aria-pressed=true] span>svg{display:block}
+ .look-preview{height:55px}
+}
+
+</style>
+</head>
 <body>
 <div id="appScroll">
 <div class="wrap">
   <h1 style="margin:0 0 4px">Schiedsrichter-Verwaltung</h1>
-  <div class="muted" style="margin-bottom:14px">Version 7.8.1 PWA · Einsätze & Abrechnung</div>
+  <div class="muted" style="margin-bottom:14px">Version 7.9.0 PWA · Einsätze & Abrechnung</div>
 
   <div id="navMarker" aria-hidden="true"></div>
   <div id="navDock"><div class="top">
@@ -1271,151 +1448,61 @@ html:has(#gameDlg[open]){overflow:hidden}
     </div>
   </section>
 
-  <section id="tax" class="view">
-    <div class="pageheading"><div><h2>Steuer</h2><p>Jahreswerte und interne Berechnungshilfen.</p></div></div>
-    <div class="toolbar filterbar">
-      <select id="taxYear" class="btn"><option value="all">Alle Kalenderjahre</option></select>
-      <button type="button" class="btn" id="exportTaxCsv">Steuerübersicht als CSV</button>
-    </div>
-    <div class="grid4">
-      <div class="card"><div class="muted">Gebühren aus absolvierten Spielen</div><div class="big" id="taxIncome">0,00 €</div></div>
-      <div class="card"><div class="muted">Gefahrene km (absolviert)</div><div class="big" id="taxKm">0 km</div></div>
-      <div class="card"><div class="muted">km-Pauschale intern</div><div class="big" id="taxKmValue">0,00 €</div></div>
-      <div class="card"><div class="muted">Verpflegungspauschalen</div><div class="big" id="taxMeal">0,00 €</div></div>
-    </div>
-    <div class="card" style="margin-top:12px">
-      <div class="sectiontitle">Jahresübersicht</div>
-      <div class="muted">Die Kilometerpauschale ist eine interne Rechenhilfe und standardmäßig mit 0,30 €/km angesetzt. Ob und in welcher Höhe sie steuerlich ansetzbar ist, hängt vom Einzelfall ab.</div>
-      <div class="formgrid" style="margin-top:12px">
-        <label class="field">Interner km-Satz €<input id="taxKmRate" type="number" min="0" step="0.01" value="0.30"></label>
-      </div>
-      <div id="taxDetails" style="margin-top:14px"></div>
-    </div>
-  </section>
-
-<section id="settings" class="view"><div class="pageheading"><div><h2>Mehr & Einstellungen</h2><p>Alles an einem Ort – ohne lange Scrollseite.</p></div></div><div class="settings-layout"><nav class="settings-sidebar" aria-label="Einstellungsbereiche" role="tablist"><button type="button" class="settings-tab active" data-settings-tab="rides" aria-controls="settings-panel-rides" aria-selected="true" role="tab"><span class="settings-tab-icon">↗</span><span><strong>Fahrten &amp; Routen</strong><small>Startadresse, Hallen und Tagesrouten</small></span></button><button type="button" class="settings-tab" data-settings-tab="fees" aria-controls="settings-panel-fees" aria-selected="false" role="tab"><span class="settings-tab-icon">€</span><span><strong>Gebührentabellen</strong><small>DEB, BEV und Saisongebühren</small></span></button><button type="button" class="settings-tab" data-settings-tab="personal" aria-controls="settings-panel-personal" aria-selected="false" role="tab"><span class="settings-tab-icon">♙</span><span><strong>Persönliche Daten</strong><small>Rechnungsdaten und Steuereinstellungen</small></span></button><button type="button" class="settings-tab" data-settings-tab="time" aria-controls="settings-panel-time" aria-selected="false" role="tab"><span class="settings-tab-icon">◷</span><span><strong>Zeitautomatik</strong><small>Vor- und Nachbereitung</small></span></button><button type="button" class="settings-tab" data-settings-tab="import" aria-controls="settings-panel-import" aria-selected="false" role="tab"><span class="settings-tab-icon">⇩</span><span><strong>easyRef-Import</strong><small>Kalender und Mannschaftsnamen</small></span></button><button type="button" class="settings-tab" data-settings-tab="cloud" aria-controls="settings-panel-cloud" aria-selected="false" role="tab"><span class="settings-tab-icon">☁</span><span><strong>Cloud &amp; Synchronisierung</strong><small>Verbindungsstatus und Supabase</small></span></button><button type="button" class="settings-tab" data-settings-tab="backup" aria-controls="settings-panel-backup" aria-selected="false" role="tab"><span class="settings-tab-icon">▣</span><span><strong>Datensicherung</strong><small>JSON-Backup und Wiederherstellung</small></span></button><button type="button" class="settings-tab" data-settings-tab="display" aria-controls="settings-panel-display" aria-selected="false" role="tab"><span class="settings-tab-icon">◐</span><span><strong>Darstellung</strong><small>Hell, Dunkel oder automatisch</small></span></button><a class="settings-tax-link" href="#tax">▤ &nbsp; Steuer & CSV-Export</a></nav><div class="settings-main"><div class="settings-panel" id="settings-panel-cloud" role="tabpanel" hidden><div class="settings-panel-head"><h3>Cloud &amp; Synchronisierung</h3><p>Verbindungsstatus und Supabase</p></div><div class="settings-quick-status"><span class="settings-status-dot"></span><span id="settingsSyncSummary">Verbindungsstatus wird angezeigt …</span></div><div class="card settings-subcard">
-<div class="sectiontitle">Cloud-Synchronisierung</div>
-<div class="muted">Damit Website und installierte App denselben Datenstand verwenden, kannst du beide mit demselben Supabase-Konto anmelden. Deine Spiele, Hallen, Gebühren und Einstellungen werden dann automatisch synchronisiert. Passwort und Sitzung werden nicht in den Schiedsrichterdaten gespeichert.</div>
-
-<details class="settings-advanced"><summary>Verbindung &amp; Zugangsdaten</summary><div class="formgrid" style="margin-top:12px">
-<label class="field">Supabase Projekt-URL<input id="syncProjectUrl" placeholder="https://xxxx.supabase.co"/></label>
-<label class="field">Supabase Anon/Public Key<input id="syncAnonKey" placeholder="eyJ..." type="password"/></label>
-<label class="field">E-Mail<input autocomplete="username" id="syncEmail" type="email"/></label>
-<label class="field">Passwort<input autocomplete="current-password" id="syncPassword" type="password"/></label>
-<label class="checkbox"><input checked="" id="syncAuto" type="checkbox"/> Änderungen automatisch synchronisieren</label>
-</div></details><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
-<button class="btn" id="syncSaveConfig" type="button">Zugangsdaten speichern</button>
-<button class="btn" id="syncSignup" type="button">Konto erstellen</button>
-<button class="btn primary" id="syncLogin" type="button">Anmelden &amp; synchronisieren</button>
-<button class="btn" id="syncNow" type="button">Jetzt synchronisieren</button>
-<button class="btn" id="syncLogout" type="button">Abmelden</button>
+  <section id="tax" class="view insights">
+<div class="pageheading"><h2>Steuerübersicht</h2><div class="insight-filters"><a href="#settings" class="btn st-link"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 6-6 6 6 6"/></svg>Einstellungen</a><select id="taxYear" aria-label="Kalenderjahr" class="btn"><option value="all">Alle Kalenderjahre</option></select><button type="button" class="btn st-link" id="exportTaxCsv"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 13v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6M12 3v12m-5-5 5 5 5-5"/></svg>Als CSV exportieren</button></div></div>
+<div class="hero-grid"><div class="card metric-card"><div class="metric-label"><span class="home-icon ink-green"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 5a7.8 7.8 0 0 0-5-1.5C9.8 3.5 7 7 7 12s2.8 8.5 7 8.5A7.8 7.8 0 0 0 19 19M4 10h11M4 14h10"/></svg></span>Gebühren verdient</div><div class="metric-value" id="taxIncome">–</div></div><div class="card metric-card"><div class="metric-label"><span class="home-icon ink-orange"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm0 0h9a3 3 0 1 1 0 6H7a3 3 0 1 0 0 6h9m5 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/></svg></span>Kilometer gefahren</div><div class="metric-value" id="taxKm">–</div></div><div class="card metric-card"><div class="metric-label"><span class="home-icon ink-blue"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 2h12a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Zm3 5h6m-6 5h.2m5.8 0h.2M9 17h.2m5.8 0h.2"/></svg></span>Kilometer&shy;pauschale</div><div class="metric-value" id="taxKmValue">–</div></div><div class="card metric-card"><div class="metric-label"><span class="home-icon ink-teal"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Verpflegungs&shy;pauschalen</div><div class="metric-value" id="taxMeal">–</div></div></div><div class="st-tax-grid"><div class="card st-card "><div class="st-head"><h3 class="home-title"><span class="home-icon ink-blue"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M7 14h2m3 0h2m-7 3h2"/></svg></span>Jahresübersicht</h3></div><div id="taxDetails"></div></div>
+<div class="card st-card "><div class="st-head"><h3 class="home-title"><span class="home-icon ink-teal"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 2h12a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Zm3 5h6m-6 5h.2m5.8 0h.2M9 17h.2m5.8 0h.2"/></svg></span>Berechnungsgrundlage</h3></div><label class="field">Interner Kilometersatz in €/km<input id="taxKmRate" type="number" min="0" step="0.01" value="0.30" inputmode="decimal"></label><div class="muted">Die Kennzahlen berücksichtigen nur abgeschlossene Spiele. Der Kilometersatz dient als interne Rechenhilfe. Ob und in welcher Höhe du Fahrten steuerlich ansetzen kannst, hängt vom Einzelfall ab.</div></div>
+</div></section>
+<section id="settings" class="view insights">
+<div class="pageheading"><h2>Einstellungen</h2><a href="#tax" class="btn st-link"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 2h12a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Zm3 5h6m-6 5h.2m5.8 0h.2M9 17h.2m5.8 0h.2"/></svg>Steuer &amp; Export</a></div>
+<div class="settings-layout">
+<div class="settings-sidebar card" role="tablist" aria-label="Einstellungen" aria-orientation="vertical"><div class="st-group" aria-hidden="true">Spielbetrieb</div><button type="button" role="tab" class="settings-tab" id="st-tab-rides" data-settings-tab="rides" aria-controls="settings-panel-rides"><span class="home-icon ink-orange"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10 6 5a2 2 0 0 1 2-1h8a2 2 0 0 1 2 1l2 5M4 10h16l2 3v5H2v-5l2-3Zm0 8v2m16-2v2M6 14h2m8 0h2"/></svg></span><span>Fahrten &amp; Routen</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button>
+<button type="button" role="tab" class="settings-tab" id="st-tab-fees" data-settings-tab="fees" aria-controls="settings-panel-fees"><span class="home-icon ink-green"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 5a7.8 7.8 0 0 0-5-1.5C9.8 3.5 7 7 7 12s2.8 8.5 7 8.5A7.8 7.8 0 0 0 19 19M4 10h11M4 14h10"/></svg></span><span>Gebühren</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button>
+<button type="button" role="tab" class="settings-tab" id="st-tab-personal" data-settings-tab="personal" aria-controls="settings-panel-personal"><span class="home-icon ink-blue"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></span><span>Persönliche Daten</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button>
+<button type="button" role="tab" class="settings-tab" id="st-tab-time" data-settings-tab="time" aria-controls="settings-panel-time"><span class="home-icon ink-violet"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span>Zeitautomatik</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button>
+<div class="st-group" aria-hidden="true">Daten &amp; App</div><button type="button" role="tab" class="settings-tab" id="st-tab-import" data-settings-tab="import" aria-controls="settings-panel-import"><span class="home-icon ink-violet"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M7 14h2m3 0h2m-7 3h2"/></svg></span><span>easyRef-Import</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button>
+<button type="button" role="tab" class="settings-tab" id="st-tab-cloud" data-settings-tab="cloud" aria-controls="settings-panel-cloud"><span class="home-icon ink-blue"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18a4.5 4.5 0 0 1-1-8.9A7 7 0 0 1 18.5 10 4 4 0 0 1 18 18H6Z"/></svg></span><span>Cloud &amp; Sync</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button>
+<button type="button" role="tab" class="settings-tab" id="st-tab-backup" data-settings-tab="backup" aria-controls="settings-panel-backup"><span class="home-icon ink-teal"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 13v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6M12 3v12m-5-5 5 5 5-5"/></svg></span><span>Datensicherung</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button>
+<button type="button" role="tab" class="settings-tab" id="st-tab-display" data-settings-tab="display" aria-controls="settings-panel-display"><span class="home-icon ink-orange"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18Zm0 0v18m0-14h6m-6 4h8m-8 4h7m-7 3h5"/></svg></span><span>Darstellung</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button>
 </div>
-<div class="muted" id="cloudSyncStatus" style="margin-top:10px">Cloud-Sync ist noch nicht eingerichtet. Die App funktioniert weiterhin vollständig lokal.</div>
-</div></div><div class="settings-panel" id="settings-panel-backup" role="tabpanel" hidden><div class="settings-panel-head"><h3>Datensicherung</h3><p>JSON-Backup und Wiederherstellung</p></div><div class="card settings-subcard">
-<div class="sectiontitle">Datenspeicherung</div>
-<div class="muted" id="storageStatus">Speicherstatus wird geprüft …</div>
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
-<button class="btn" id="exportBackup" type="button">Backup herunterladen</button>
-<label class="btn" style="display:inline-flex;align-items:center;cursor:pointer">Backup importieren<input accept=".json,application/json" id="importBackup" style="display:none" type="file"/></label>
+<label class="st-mobile"><select class="btn" aria-label="Einstellungsbereich" id="settingsArea"><option value="rides">Fahrten &amp; Routen</option><option value="fees">Gebühren</option><option value="personal">Persönliche Daten</option><option value="time">Zeitautomatik</option><option value="import">easyRef-Import</option><option value="cloud">Cloud &amp; Sync</option><option value="backup">Datensicherung</option><option value="display">Darstellung</option></select></label>
+<div class="settings-main"><div class="settings-panel" id="settings-panel-rides" role="tabpanel" aria-labelledby="st-tab-rides" >
+<div class="card st-card "><div class="st-origin"><span class="home-icon ink-blue"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 11 12 3l10 8M5 9v12h14V9M9 21v-7h6v7"/></svg></span><div><label for="pStart">Start- und Zieladresse</label>
+<input id="pStart" readonly placeholder="Noch keine Adresse hinterlegt"></div><button type="button" class="btn st-link" id="saveRideStart"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m4 15 11-11a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1 1-6Zm10-10 5 5M14 21h7"/></svg>Adresse ändern</button></div></div>
+<div class="card st-card st-tripcard"><div class="st-switch" role="tablist" aria-label="Fahrten &amp; Routen"><button type="button" id="trip-halls" role="tab" aria-controls="trip-pane-halls" data-trip-tab="halls"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21S4.5 14 4.5 10A7.5 7.5 0 1 1 19.5 10C19.5 14 12 21 12 21ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg><span>Eishallen</span><b id="stHallCount">0</b></button><button type="button" id="trip-routes" role="tab" aria-controls="trip-pane-routes" data-trip-tab="routes"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm0 0h9a3 3 0 1 1 0 6H7a3 3 0 1 0 0 6h9m5 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/></svg><span>Hallenstrecken</span><b id="stRouteCount">0</b></button><button type="button" id="trip-tools" role="tab" aria-controls="trip-pane-tools" data-trip-tab="tools"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7h3m5 0h10M3 17h10m5 0h3M11 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Zm7 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Z"/></svg><span>Optionen</span></button></div><div class="st-trip-pane" id="trip-pane-halls" role="tabpanel" aria-labelledby="trip-halls" ><div class="st-tools"><label class="st-search"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"/></svg><input type="search" id="hallQuery" placeholder="Halle oder Adresse suchen …" aria-label="Halle oder Adresse suchen"></label><button type="button" class="btn primary" id="addHall"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg>Halle hinzufügen</button></div><div class="st-caption"><span id="hallHits" role="status"></span><span>Entfernung und Fahrzeit je einfache Strecke</span></div><div class="st-list"><table class="st-trips"><thead><tr><th>Halle &amp; Adresse</th><th class="right">Strecke</th><th class="right">Fahrzeit</th><th>Aktionen</th></tr></thead><tbody id="hallsBody"></tbody></table></div></div><div class="st-trip-pane" id="trip-pane-routes" role="tabpanel" aria-labelledby="trip-routes" hidden><div class="st-tools"><label class="st-search"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"/></svg><input type="search" id="routeQuery" placeholder="Start- oder Zielhalle suchen …" aria-label="Start- oder Zielhalle suchen"></label><button type="button" class="btn primary" id="addRoute"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg>Strecke hinzufügen</button></div><div class="st-caption"><span id="routeHits" role="status"></span><span>Die Strecke gilt in beide Richtungen.</span></div><div class="st-list"><table class="st-trips"><thead><tr><th>Verbindung</th><th class="right">Strecke</th><th class="right">Fahrzeit</th><th>Aktionen</th></tr></thead><tbody id="routesBody"></tbody></table></div></div><div class="st-trip-pane" id="trip-pane-tools" role="tabpanel" aria-labelledby="trip-tools" hidden><div class="st-head"><h3 class="home-title"><span class="home-icon ink-orange"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm0 0h9a3 3 0 1 1 0 6H7a3 3 0 1 0 0 6h9m5 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/></svg></span>Routenberechnung</h3></div><div class="muted">Bei mehreren Einsätzen am selben Tag verbindet die App die Hallen in zeitlicher Reihenfolge. Die Route beginnt und endet an deiner Heimadresse. Für die Online-Berechnung werden Adressen oder Koordinaten an öffentliche Kartendienste übermittelt. Du kannst Strecke und Fahrzeit auch manuell eintragen.</div><div class="st-actions"><button type="button" class="btn " id="autoGeocodeHalls">Hallenadressen prüfen</button><button type="button" class="btn " id="resetGeoCache">Koordinaten neu ermitteln</button><button type="button" class="btn primary" id="autoRouteVisible"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm0 0h9a3 3 0 1 1 0 6H7a3 3 0 1 0 0 6h9m5 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/></svg>Sichtbare Tagesrouten berechnen</button></div><div class="muted" role="status" id="routeServiceStatus"></div><div class="st-divider"></div><div class="st-head"><h3 class="home-title"><span class="home-icon ink-violet"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21S4.5 14 4.5 10A7.5 7.5 0 1 1 19.5 10C19.5 14 12 21 12 21ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg></span>Doppelte Eishallen</h3></div><div class="muted">Eindeutige Duplikate aus Importen werden beim Bereinigen zusammengeführt. Bei mehreren möglichen Treffern entscheidest du selbst.</div><div class="st-actions"><button type="button" class="btn " id="cleanupImportedHalls">Import-Hallen prüfen und bereinigen</button></div><div class="muted" role="status" id="hallCleanupStatus"></div><div id="hallCleanupReview"></div></div></div>
 </div>
-</div></div><div class="settings-panel" id="settings-panel-rides" role="tabpanel" ><div class="settings-panel-head"><h3>Fahrten &amp; Routen</h3><p>Startadresse, Hallen und Tagesrouten</p></div><div class="card settings-subcard"><div class="sectiontitle">Startadresse</div><div class="formgrid"><label class="field">Startadresse für Fahrten<input id="pStart"/></label></div><div class="muted" style="margin-top:8px">Die Startadresse wird zusammen mit deinen persönlichen Daten gespeichert.</div><button type="button" class="btn primary" id="saveRideStart" style="margin-top:10px">Startadresse speichern</button></div><div class="card settings-subcard">
-<div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><div class="sectiontitle">Eishallen &amp; Fahrtdaten</div><button class="btn" id="addHall" type="button">+ Halle</button></div>
-<div style="margin:10px 0"><button class="btn" id="cleanupImportedHalls" type="button">Doppelte Import-Hallen prüfen und bereinigen</button><div class="muted" id="hallCleanupStatus" style="margin-top:6px"></div><div id="hallCleanupReview" style="margin-top:10px"></div></div>
-<div class="tablewrap"><table><thead><tr><th>Halle</th><th>Adresse</th><th class="right">km einfach</th><th class="right">Fahrzeit einfach</th><th></th></tr></thead><tbody id="hallsBody"></tbody></table></div>
-</div><div class="card settings-subcard">
-<div class="sectiontitle">Automatische Kilometerberechnung</div>
-<div class="muted">Das Tool berechnet beim Speichern einer Halle bzw. eines Spiels automatisch Fahrstrecke und Fahrzeit aus deiner Heimadresse. Bei mehreren Spielen am selben Tag wird automatisch die komplette Tagesroute in zeitlicher Reihenfolge gerechnet: Zuhause → Halle 1 → Halle 2 → Halle 3 → … → Zuhause.</div>
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
-<button class="btn primary" id="autoGeocodeHalls" type="button">Hallenadressen prüfen</button>
-<button class="btn" id="resetGeoCache" type="button">Koordinaten neu ermitteln</button>
-<button class="btn" id="autoRouteVisible" type="button">Sichtbare Tagesrouten automatisch berechnen</button>
+<div class="settings-panel" id="settings-panel-fees" role="tabpanel" aria-labelledby="st-tab-fees" hidden>
+<div class="card st-card "><div class="st-head"><h3 class="home-title"><span class="home-icon ink-green"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 5a7.8 7.8 0 0 0-5-1.5C9.8 3.5 7 7 7 12s2.8 8.5 7 8.5A7.8 7.8 0 0 0 19 19M4 10h11M4 14h10"/></svg></span>Gebührentabellen</h3><button type="button" class="btn primary" id="addFee"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg>Gebühr hinzufügen</button></div><div class="st-feefilters"><div id="feeSeasonPicker"></div><select class="btn" aria-label="Verband" id="feeFilterAssoc"><option value="">DEB + BEV</option><option>DEB</option><option>BEV</option></select><label class="st-search"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"/></svg><input type="search" id="feeQuery" placeholder="Liga oder Funktion suchen …" aria-label="Liga oder Funktion suchen"></label></div><details class="st-fold"><summary><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg>Standardgebühren &amp; Zuschläge</summary><div><div class="muted">Du kannst Gebühren pro Saison bearbeiten und fehlende Standards ergänzen. Vorhandene Beträge bleiben erhalten. Bei BEV-Spielen vor 09:00 Uhr oder ab 20:30 Uhr berechnet die App einen Zuschlag von 25 %. Turnierspiele sind davon ausgenommen.</div><div class="st-actions"><button type="button" class="btn " id="mergeDefaultFees"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg>Fehlende Standardgebühren ergänzen</button></div></div></details><div id="feeGroups"></div></div>
 </div>
-<div class="muted" id="routeServiceStatus" style="margin-top:10px">Online-Routenberechnung nutzt öffentliche Geocoding-/Routing-Dienste. Pro Kalendertag werden alle Spiele chronologisch zu einer einzigen Route verbunden – unabhängig davon, ob es 1, 2, 3 oder noch mehr Spiele sind. Falls der Browser dies blockiert, bleiben die manuellen km-/Fahrzeit-Felder verfügbar.</div>
-</div><div class="card settings-subcard">
-<div style="display:flex;justify-content:space-between;gap:10px;align-items:center">
-<div><div class="sectiontitle">Strecken zwischen Hallen</div><div class="muted">Diese Strecken werden bei mehreren Spielen am selben Tag automatisch per Straßenrouting berechnet und gespeichert. Manuelle Einträge/Korrekturen sind weiterhin möglich; die Strecke gilt in beide Richtungen.</div></div>
-<button class="btn" id="addRoute" type="button">+ Strecke</button>
+<div class="settings-panel" id="settings-panel-personal" role="tabpanel" aria-labelledby="st-tab-personal" hidden>
+<div class="card st-card "><div class="st-head"><h3 class="home-title"><span class="home-icon ink-blue"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></span>Persönliche Daten</h3></div><label class="field">Vor- und Nachname<input id="pName" autocomplete="name"></label><div class="formgrid"><label class="field">Straße und Hausnummer<input id="pStreet" autocomplete="address-line1"></label><label class="field">PLZ und Ort<input id="pCity" ></label></div><div class="muted">Diese Adresse steht auf deinen Rechnungen und dient als Start und Ziel für deine Fahrten.</div></div>
+<div class="card st-card "><div class="st-head"><h3 class="home-title"><span class="home-icon ink-teal"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9 12 3l9 6H3ZM6 12v5m6-5v5m6-5v5M3 21h18"/></svg></span>Bankverbindung</h3></div><div class="formgrid"><label class="field">IBAN<input id="pIban" autocapitalize="characters" spellcheck="false"></label><label class="field">BIC<input id="pBic" autocapitalize="characters" spellcheck="false"></label></div></div>
+<div class="card st-card "><div class="st-head"><h3 class="home-title"><span class="home-icon ink-green"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 2h12a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Zm3 5h6m-6 5h.2m5.8 0h.2M9 17h.2m5.8 0h.2"/></svg></span>Umsatzsteuer</h3></div><div class="formgrid"><label class="st-check"><input id="pVatEnabled" type="checkbox" >Umsatzsteuerpflichtig</label><label class="field">Steuersatz in %<input id="pVatRate" type="number" min="0" step="0.1" value="19" inputmode="decimal"></label></div></div>
+<div class="st-actions"><button type="button" class="btn primary" id="savePersonal"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg>Persönliche Daten speichern</button></div></div>
+<div class="settings-panel" id="settings-panel-time" role="tabpanel" aria-labelledby="st-tab-time" hidden>
+<div class="card st-card "><div class="st-head"><h3 class="home-title"><span class="home-icon ink-violet"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Zeitautomatik</h3></div><div class="muted">Aus Spielbeginn, Liga und Fahrzeit berechnet die App deine Abfahrt und Rückkehr.</div><div class="st-times"><div><span>Kategorie</span><span>Vorbereitung</span><span>Nachbereitung</span></div><div><strong>Nachwuchs</strong><label class="st-min"><input aria-label="Nachwuchs Vorbereitung in Minuten" id="pPrepYouth" type="number" min="0" step="1" inputmode="numeric" value="60"><span>Min.</span></label><label class="st-min"><input aria-label="Nachwuchs Nachbereitung in Minuten" id="pPostYouth" type="number" min="0" step="1" inputmode="numeric" value="45"><span>Min.</span></label></div><div><strong>DNL</strong><label class="st-min"><input aria-label="DNL Vorbereitung in Minuten" id="pPrepDnl" type="number" min="0" step="1" inputmode="numeric" value="75"><span>Min.</span></label><label class="st-min"><input aria-label="DNL Nachbereitung in Minuten" id="pPostDnl" type="number" min="0" step="1" inputmode="numeric" value="45"><span>Min.</span></label></div><div><strong>Senioren</strong><label class="st-min"><input aria-label="Senioren Vorbereitung in Minuten" id="pPrepSenior" type="number" min="0" step="1" inputmode="numeric" value="90"><span>Min.</span></label><label class="st-min"><input aria-label="Senioren Nachbereitung in Minuten" id="pPostSenior" type="number" min="0" step="1" inputmode="numeric" value="60"><span>Min.</span></label></div></div><div class="muted">Für DEB U20 und DNL gelten die DNL-Zeiten. BEV U20 und die jüngeren Jahrgänge zählen zum Nachwuchs.</div></div>
+<div class="card st-card "><div class="st-head"><h3 class="home-title"><span class="home-icon ink-orange"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 0v4m6 2 2-2m-8 8 3-3"/></svg></span>Spieldauer</h3></div><div class="st-duration"><div class="muted">Die Spieldauer bestimmt das geplante Spielende für die automatische Abrechnung und die Berechnung der Rückkehr.</div><label class="st-min"><input aria-label="Spieldauer in Minuten" id="pGameMin" type="number" min="1" step="1" inputmode="numeric" value="135"><span>Min.</span></label></div></div>
+<div class="st-actions"><button type="button" class="btn primary" id="saveTimeSettings"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg>Zeitregeln speichern</button></div></div>
+<div class="settings-panel" id="settings-panel-import" role="tabpanel" aria-labelledby="st-tab-import" hidden>
+<div class="card st-card "><div class="st-head"><h3 class="home-title"><span class="home-icon ink-violet"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M7 14h2m3 0h2m-7 3h2"/></svg></span>easyRef-Kalender</h3><label class="btn st-upload"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 13v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6M12 15V3m-5 5 5-5 5 5"/></svg>ICS-Datei importieren<input id="icsFile" type="file" accept=".ics,text/calendar" aria-label="ICS-Datei importieren"></label></div><label class="field">Persönlicher Kalenderlink für DEB-Spiele<input id="easyUrl" type="password" placeholder="https://easyref.gamepitch.net/…" autocomplete="off" spellcheck="false"></label><label class="st-check"><input id="easyAutoSync" type="checkbox" checked>Beim Öffnen der App automatisch synchronisieren</label><div class="st-actions"><button type="button" class="btn " id="saveEasyUrl">Link speichern</button><button type="button" class="btn primary" id="syncEasyRef"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 5v5h-5m5 0A8 8 0 0 0 6 6M4 19v-5h5m-5 0a8 8 0 0 0 14 4"/></svg>Jetzt synchronisieren</button></div><div class="muted" role="status" id="easyStatus"></div><div class="muted" role="status" id="easyLastSuccess"></div><details class="st-fold"><summary><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg>Importdiagnose</summary><div><div class="muted" role="status" id="easyDiagnostics">Nach dem nächsten Abgleich siehst du hier das Ergebnis.</div></div></details></div>
+<div class="card st-card "><div class="st-head"><h3 class="home-title"><span class="home-icon ink-violet"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm7 0v6h6M8 12h7m-7 4h5"/></svg></span>Import prüfen</h3><button type="button" class="btn st-link" onclick="startImportReview()">Spiele prüfen <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button></div><div class="muted">Ergänze fehlende Angaben zu Liga, Funktion und System. Mit „Speichern &amp; weiter“ gelangst du zum nächsten Spiel.</div></div>
+<div class="card st-card "><div class="st-head"><h3 class="home-title"><span class="home-icon ink-teal"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1.6c0-3.1 2.4-4.9 6.5-4.9s6.5 1.8 6.5 4.9V20M15 5a3.3 3.3 0 0 1 0 6.4m3 2.7c2.2.7 3.5 2 3.5 4.3V20"/></svg></span>Gelernte Mannschaftsnamen</h3></div><div class="muted">Wenn du den Namen einer Mannschaft korrigierst, übernimmt die App die Schreibweise bei künftigen Importen. Hier kannst du Zuordnungen entfernen.</div><div id="teamAliasList"></div></div>
 </div>
-<div class="tablewrap" style="margin-top:10px"><table>
-<thead><tr><th>Von</th><th>Nach</th><th class="right">km</th><th class="right">Fahrzeit</th><th></th></tr></thead>
-<tbody id="routesBody"></tbody>
-</table></div>
-</div></div><div class="settings-panel" id="settings-panel-time" role="tabpanel" hidden><div class="settings-panel-head"><h3>Zeitautomatik</h3><p>Vor- und Nachbereitung</p></div><div class="card settings-subcard">
-<div class="sectiontitle">Zeitautomatik</div>
-<div class="muted">Aus Spielbeginn, Liga und Fahrzeit kann das Tool Abfahrt und Rückkehr vorschlagen. Die Vorlaufzeit wird automatisch nach Nachwuchs, DNL und Senioren gewählt. Standard-Spieldauer: 135 Min. Die Nachbereitungszeit kann je Kategorie getrennt eingestellt werden.</div>
-<div class="formgrid" style="margin-top:12px">
-<label class="field">Nachwuchs – vor Spielbeginn (Min.)<input id="pPrepYouth" min="0" type="number" value="60"/></label>
-<label class="field">DNL – vor Spielbeginn (Min.)<input id="pPrepDnl" min="0" type="number" value="75"/></label>
-<label class="field">Senioren – vor Spielbeginn (Min.)<input id="pPrepSenior" min="0" type="number" value="90"/></label>
-<label class="field">Standard-Spielzeit (Min.)<input id="pGameMin" min="0" type="number" value="135"/></label>
-<label class="field">Nachwuchs – nach Spielende (Min.)<input id="pPostYouth" min="0" type="number" value="45"/></label>
-<label class="field">DNL – nach Spielende (Min.)<input id="pPostDnl" min="0" type="number" value="45"/></label>
-<label class="field">Senioren – nach Spielende (Min.)<input id="pPostSenior" min="0" type="number" value="60"/></label>
+<div class="settings-panel" id="settings-panel-cloud" role="tabpanel" aria-labelledby="st-tab-cloud" hidden>
+<div class="card st-card "><div class="st-head"><h3 class="home-title"><span class="home-icon ink-blue"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18a4.5 4.5 0 0 1-1-8.9A7 7 0 0 1 18.5 10 4 4 0 0 1 18 18H6Z"/></svg></span>Cloud &amp; Sync</h3></div><div id="settingsSyncSummary"><div class="muted" role="status" id="cloudSyncStatus">Die Cloud ist noch nicht eingerichtet. Deine Daten bleiben auf diesem Gerät.</div></div><label class="st-check"><input id="syncAuto" type="checkbox" checked>Änderungen automatisch synchronisieren</label><div class="st-actions"><button type="button" class="btn " id="syncLogout">Abmelden</button><button type="button" class="btn primary" id="syncNow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 5v5h-5m5 0A8 8 0 0 0 6 6M4 19v-5h5m-5 0a8 8 0 0 0 14 4"/></svg>Jetzt synchronisieren</button></div></div>
+<div class="card st-card "><div class="st-head"><h3 class="home-title"><span class="home-icon ink-violet"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg></span>Konto verbinden</h3></div><div class="muted">Verwende in der installierten App und im Browser dasselbe Supabase-Konto, um Spiele, Hallen, Gebühren und Einstellungen abzugleichen.</div><details class="st-fold"><summary><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg>Verbindung &amp; Zugangsdaten</summary><div><div class="formgrid"><label class="field">Supabase-Projekt-URL<input id="syncProjectUrl" placeholder="https://xxxx.supabase.co" inputmode="url" autocomplete="off"></label><label class="field">Supabase Public Key (Anon)<input id="syncAnonKey" type="password" autocomplete="off"></label></div><div class="formgrid"><label class="field">E-Mail<input id="syncEmail" type="email" autocomplete="username"></label><label class="field">Passwort<input id="syncPassword" type="password" autocomplete="current-password"></label></div><div class="st-actions"><button type="button" class="btn " id="syncSaveConfig">Verbindung speichern</button><button type="button" class="btn " id="syncSignup">Konto erstellen</button><button type="button" class="btn primary" id="syncLogin"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 5v5h-5m5 0A8 8 0 0 0 6 6M4 19v-5h5m-5 0a8 8 0 0 0 14 4"/></svg>Anmelden &amp; synchronisieren</button></div></div></details></div>
 </div>
-<div class="notice" style="margin-top:10px">Automatische Zuordnung: DEB U20/DNL → DNL (75 Min.), U17/U15 sowie BEV-Nachwuchs → Nachwuchs (60 Min.), Senioren-/Frauenligen → Senioren (90 Min.).</div>
-<button class="btn primary" id="saveTimeSettings" style="margin-top:12px" type="button">Zeitregeln speichern</button>
-</div></div><div class="settings-panel" id="settings-panel-fees" role="tabpanel" hidden><div class="settings-panel-head"><h3>Gebührentabellen</h3><p>DEB, BEV und Saisongebühren</p></div><div class="card settings-subcard">
-<div class="fees-topline">
-  <div class="sectiontitle">Gebühren</div>
-  <div id="feeSeasonPicker" class="fees-picker"></div>
+<div class="settings-panel" id="settings-panel-backup" role="tabpanel" aria-labelledby="st-tab-backup" hidden>
+<div class="card st-card "><div class="st-head"><h3 class="home-title"><span class="home-icon ink-teal"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 13v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6M12 3v12m-5-5 5 5 5-5"/></svg></span>Datensicherung</h3></div><div class="muted" role="status" id="storageStatus">Speicherstatus wird geprüft …</div><div class="muted">Die JSON-Datei enthält auch persönliche Angaben und gegebenenfalls deinen Kalenderlink. Bewahre sie vertraulich auf.</div><div class="st-actions"><button type="button" class="btn primary" id="exportBackup"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 13v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6M12 3v12m-5-5 5 5 5-5"/></svg>Backup herunterladen</button></div></div>
+<div class="card st-card "><div class="st-head"><h3 class="home-title"><span class="home-icon ink-orange"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 13v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6M12 15V3m-5 5 5-5 5 5"/></svg></span>Backup wiederherstellen</h3></div><div class="muted">Beim Import ersetzt der Inhalt der JSON-Datei den aktuellen Datenbestand. Sichere vorher deine aktuellen Daten.</div><div class="st-actions"><label class="btn st-upload"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 13v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6M12 15V3m-5 5 5-5 5 5"/></svg>Backup importieren<input id="importBackup" type="file" accept=".json,application/json" aria-label="Backup importieren"></label></div></div>
 </div>
-<details class="fees-info">
-  <summary>Hinweise zu Gebühren &amp; Zuschlägen</summary>
-  <div class="notice" style="margin:10px 0 0">
-    Alle Gebühren bleiben frei bearbeitbar und löschbar. Hinterlegt: DEB 2026/27, BEV 2026/27 sowie BEV 2025/26. Für DEB 2025/26 ist die besprochene U17-2-Mann-Gebühr von 115 € enthalten.
-    BEV-Spiele vor 09:00 Uhr bzw. ab 20:30 Uhr erhalten automatisch +25 %, außer bei als Turnier markierten Spielen.
-  </div>
-</details>
-<div class="fees-actions">
-  <button class="btn" id="mergeDefaultFees" type="button">Fehlende Standardgebühren ergänzen</button>
-  <button class="btn" id="addFee" type="button">+ Gebühr</button>
+<div class="settings-panel" id="settings-panel-display" role="tabpanel" aria-labelledby="st-tab-display" hidden>
+<div class="card st-card "><div class="st-head"><h3 class="home-title"><span class="home-icon ink-violet"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18Zm0 0v18m0-14h6m-6 4h8m-8 4h7m-7 3h5"/></svg></span>Darstellung</h3></div><select id="appearanceMode" class="btn" aria-label="Farbschema"><option value="auto">Automatisch</option><option value="light">Hell</option><option value="dark">Dunkel</option></select>
+<div id="lookChoices" role="group" aria-label="Farbschema" hidden><button type="button" data-look="auto" aria-pressed="false"><span class="look-preview" aria-hidden="true"><i></i><i></i></span><span>Automatisch<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg></span></button><button type="button" data-look="light" aria-pressed="false"><span class="look-preview" aria-hidden="true"><i></i><i></i></span><span>Hell<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg></span></button><button type="button" data-look="dark" aria-pressed="false"><span class="look-preview" aria-hidden="true"><i></i><i></i></span><span>Dunkel<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg></span></button></div><div class="muted">„Automatisch“ übernimmt das Farbschema deines Geräts. Änderungen werden sofort auf diesem Gerät gespeichert.</div></div>
+<div class="card st-card "><div class="st-head"><h3 class="home-title"><span class="home-icon ink-teal"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2c2 2 5 3 8 3v6c0 5-3 9-8 11-5-2-8-6-8-11V5c3 0 6-1 8-3ZM8.5 12l2.5 2.5 4.5-5"/></svg></span>Systemprüfung</h3><button type="button" class="btn st-link" id="runSelfCheck"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg>Prüfung starten</button></div><div class="muted">Prüft die Datenstruktur, die Gebührentabellen und wichtige Bedienelemente.</div><div id="selfCheckResult" role="status"></div></div>
 </div>
-<div id="feeGroups"></div>
-</div></div><div class="settings-panel" id="settings-panel-display" role="tabpanel" hidden><div class="settings-panel-head"><h3>Darstellung</h3><p>Hell, Dunkel oder automatisch</p></div><div class="card settings-subcard">
-<div class="sectiontitle">Darstellung</div>
-<div class="formgrid"><label class="field">Farbschema<select id="appearanceMode"><option value="auto">Automatisch (Geräteeinstellung)</option><option value="light">Immer hell</option><option value="dark">Immer dunkel</option></select></label></div>
-<div class="muted" style="margin-top:10px">Automatisch folgt dem Hell-/Dunkelmodus deines iPads oder iPhones und wechselt mit dessen Systemeinstellung.</div>
-</div><div class="card settings-subcard">
-<div class="sectiontitle">Systemprüfung</div>
-<div class="muted">Prüft Datenstruktur, Gebühren und wichtige Bedienelemente.</div>
-<button class="btn primary" id="runSelfCheck" style="margin-top:10px" type="button">System jetzt prüfen</button>
-<div id="selfCheckResult" style="margin-top:10px"></div>
-</div></div><div class="settings-panel" id="settings-panel-personal" role="tabpanel" hidden><div class="settings-panel-head"><h3>Persönliche Daten</h3><p>Rechnungsdaten und Steuereinstellungen</p></div><div class="card settings-subcard">
-<div class="sectiontitle">Persönliche Daten</div>
-<div class="formgrid">
-<label class="field">Vorname, Name<input id="pName"/></label>
-<label class="field">Straße<input id="pStreet"/></label>
-<label class="field">PLZ / Ort<input id="pCity"/></label>
-
-<label class="field">IBAN<input id="pIban"/></label>
-<label class="field">BIC<input id="pBic"/></label>
-<label class="checkbox"><input id="pVatEnabled" type="checkbox"/> Umsatzsteuerpflichtig</label>
-<label class="field">Umsatzsteuer %<input id="pVatRate" min="0" step="0.1" type="number" value="19"/></label>
-</div>
-<button class="btn primary" id="savePersonal" style="margin-top:12px" type="button">Speichern</button>
-</div></div><div class="settings-panel" id="settings-panel-import" role="tabpanel" hidden><div class="settings-panel-head"><h3>easyRef-Import</h3><p>Kalender und Mannschaftsnamen</p></div><div class="card settings-subcard">
-<div class="sectiontitle">DEB / easyRef Import</div>
-<div class="muted">Deine persönliche Kalender-URL wird ausschließlich lokal in diesem Browser gespeichert. Bitte teile sie nicht im Chat.</div>
-<div class="formgrid" style="margin-top:12px">
-<label class="field">Persönliche easyRef-Kalender-URL<input id="easyUrl" placeholder="https://easyref.gamepitch.net/data/api/..." type="password"/></label>
-<label class="field">ICS-Datei importieren<input accept=".ics,text/calendar" id="icsFile" type="file"/></label>
-</div>
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
-<button class="btn" id="saveEasyUrl">URL lokal speichern</button>
-<button class="btn primary" id="syncEasyRef">easyRef synchronisieren</button>
-</div>
-<label style="display:flex;align-items:center;gap:8px;margin-top:12px"><input checked="" id="easyAutoSync" type="checkbox"/> Beim Öffnen automatisch synchronisieren</label>
-<div class="muted" id="easyStatus" style="margin-top:10px" aria-live="polite"></div>
-<div style="margin:12px 0"><button type="button" class="btn primary" onclick="startImportReview()">Importierte Spiele nacheinander prüfen →</button><div class="muted" style="margin-top:6px">Öffnet nur Spiele mit ausstehender Importprüfung. Speichern & weiter führt zum nächsten Spiel.</div></div>
-<div id="easyDiagnostics" class="muted" style="margin-top:10px;padding:10px 12px;border:1px solid var(--border,#dbe2ee);border-radius:10px" aria-live="polite">Diagnose erscheint nach dem nächsten Abgleich.</div>
-<div class="muted" id="easyLastSuccess" style="margin-top:6px" aria-live="polite"></div>
-<div style="margin-top:16px;border-top:1px solid var(--line,#ddd);padding-top:12px">
-<strong>Gelernte Mannschaftsnamen</strong>
-<div class="muted">Korrigiere einen Namen bei einem importierten Spiel und speichere es. Die Zuordnung wird für künftige Importe gemerkt. Hier kannst du fehlerhafte Zuordnungen wieder entfernen.</div>
-<div id="teamAliasList" style="margin-top:8px"></div>
-</div>
-</div></div></div></div></section>
-  <div class="muted" style="text-align:center;margin:22px 0 8px">Schiedsrichter-Verwaltung 7.8.1 PWA · lokal + optional verschlüsselte Konto-Anmeldung für Cloud-Sync</div>
+</div></div></section>
+  <div class="muted" style="text-align:center;margin:22px 0 8px">Schiedsrichter-Verwaltung 7.9.0 PWA · lokal + optional verschlüsselte Konto-Anmeldung für Cloud-Sync</div>
 </div>
 </div>
 
@@ -1559,8 +1646,8 @@ html:has(#gameDlg[open]){overflow:hidden}
  </form>
 </dialog>
 
-<dialog id="hallDlg"><form method="dialog" id="hallForm" class="modal">
-<div class="modaltop"><strong>Halle bearbeiten</strong><button type="button" class="btn" id="closeHall">Schließen</button></div>
+<dialog id="hallDlg" class="st-dialog" aria-labelledby="hallTitle"><form method="dialog" id="hallForm" class="modal">
+<div class="modaltop"><strong id="hallTitle">Halle bearbeiten</strong><button type="button" class="btn" id="closeHall">Schließen</button></div>
 <input type="hidden" id="hId"><div class="formgrid">
 <label class="field">Name<input id="hName" required></label><label class="field">Adresse<input id="hAddress"></label>
 <label class="field">km einfach<input type="number" min="0" step="0.1" id="hKm"></label>
@@ -1571,8 +1658,8 @@ html:has(#gameDlg[open]){overflow:hidden}
 </form></dialog>
 
 
-<dialog id="routeDlg"><form method="dialog" id="routeForm" class="modal">
-<div class="modaltop"><strong>Strecke zwischen Hallen</strong><button type="button" class="btn" id="closeRoute">Schließen</button></div>
+<dialog id="routeDlg" class="st-dialog" aria-labelledby="routeTitle"><form method="dialog" id="routeForm" class="modal">
+<div class="modaltop"><strong id="routeTitle">Strecke zwischen Hallen</strong><button type="button" class="btn" id="closeRoute">Schließen</button></div>
 <input type="hidden" id="rId"><div class="formgrid">
 <label class="field">Von Halle<select id="rFrom" required></select></label>
 <label class="field">Nach Halle<select id="rTo" required></select></label>
@@ -1583,8 +1670,8 @@ html:has(#gameDlg[open]){overflow:hidden}
 <button class="btn primary" style="margin-top:12px">Speichern</button>
 </form></dialog>
 
-<dialog id="feeDlg"><form method="dialog" id="feeForm" class="modal">
-<div class="modaltop"><strong>Gebühr bearbeiten</strong><button type="button" class="btn" id="closeFee">Schließen</button></div>
+<dialog id="feeDlg" class="st-dialog" aria-labelledby="feeTitle"><form method="dialog" id="feeForm" class="modal">
+<div class="modaltop"><strong id="feeTitle">Gebühr bearbeiten</strong><button type="button" class="btn" id="closeFee">Schließen</button></div>
 <input type="hidden" id="fId"><div class="formgrid">
 <label class="field">Saison<input id="fSeason" placeholder="2026/27" required></label>
 <label class="field">Verband<select id="fAssoc"><option>DEB</option><option>BEV</option></select></label>
@@ -3016,33 +3103,76 @@ function renderDays(){
    return `<tr><td>${date.split('-').reverse().join('.')}</td><td>${arr.length}</td><td>${route}</td><td>${dep}</td><td>${ret}</td><td class="right">${d?Math.floor(mins/60)+':'+String(mins%60).padStart(2,'0')+' h':'–'}</td><td class="right">${km1(km)}</td><td class="right">${money(meal)}</td></tr>`
  }).join('')||'<tr><td colspan="8" class="muted">Noch keine Spiele im gewählten Zeitraum.</td></tr>';
 }
-function renderHalls(){
+// Einstellungen: Die Suche filtert nur die angezeigten Zeilen, nie die gespeicherten Listen.
+function matchesSetting(query, ...parts){
+ const norm=s=>String(s||'').toLocaleLowerCase('de-DE').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss');
+ const text=norm(parts.join(' '));
+ return norm(query).trim().split(/\s+/).every(word=>text.includes(word));
+}
+function settingActions(type,id,label){
+ const ref=escapeHtml(JSON.stringify(id)),title=escapeHtml(label);
+ return `<td class="st-last"><div class="st-row-actions">
+   <button type="button" class="btn st-link" aria-label="${title} bearbeiten" onclick="open${type}(${ref})"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m4 15 11-11a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1 1-6Zm10-10 5 5M14 21h7"/></svg><span>Bearbeiten</span></button>
+   <button type="button" class="btn danger" aria-label="${title} löschen" title="Löschen" onclick="delete${type}(${ref})"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M9 6V3h6v3M5 6l1 14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1l1-14m-9 4v7m4-7v7"/></svg></button>
+ </div></td>`;
+}
+function settingTrips(entries,routes){
+ const base=routes?'route':'hall',term=$(base+'Query').value;
+ const halls=new Map(state.halls.map(h=>[String(h.id),h.name]));
+ const name=id=>halls.get(String(id))||'Unbekannte Halle';
+ const rows=[];
+ for(const item of entries){
+   const label=routes?name(item.from)+' ↔ '+name(item.to):item.name;
+   const address=routes?'':(item.address||'');
+   if(!matchesSetting(term,label,address))continue;
+   const km=item.km!=null&&item.km!==''?km1(item.km)+' km':'–';
+   const minutes=item.minutes!=null&&item.minutes!==''?escapeHtml(item.minutes)+' Min.':'–';
+   rows.push(`<tr><td class="st-main"><strong>${escapeHtml(label)}</strong>${routes?'':'<small>'+escapeHtml(address||'Keine Adresse hinterlegt')+'</small>'}</td>
+     <td class="right">${km}</td><td class="right">${minutes}</td>${settingActions(routes?'Route':'Hall',item.id,label)}</tr>`);
+ }
+ $(routes?'stRouteCount':'stHallCount').textContent=entries.length;
+ $(base+'Hits').textContent=rows.length===entries.length?'Nach Entfernung sortiert':rows.length+' von '+entries.length+' angezeigt';
+ const empty=entries.length?'Keine Treffer. Versuche einen anderen Suchbegriff.':routes?'Noch keine Strecken zwischen Eishallen hinterlegt.':'Noch keine Eishallen hinterlegt.';
+ $(base+'sBody').innerHTML=rows.join('')||`<tr><td class="st-empty" colspan="4">${empty}</td></tr>`;
+}
+function renderHalls(filterOnly=false){
  const sortedHalls=[...state.halls].sort((a,b)=>Number(a.km||0)-Number(b.km||0)||a.name.localeCompare(b.name,'de',{sensitivity:'base'}));
- $('hallsBody').innerHTML=sortedHalls.map(h=>`<tr><td><strong>${h.name}</strong></td><td>${h.address||'–'}</td><td class="right">${km1(h.km)}</td><td class="right">${h.minutes} Min.</td><td><button class="btn" onclick="openHall(${h.id})">Bearbeiten</button> <button class="btn danger" onclick="deleteHall(${h.id})">Löschen</button></td></tr>`).join('');
- fillHallSelect();
+ settingTrips(sortedHalls,false);
+ if(!filterOnly)fillHallSelect();
 }
 function fillRouteHallSelects(){
  const opts='<option value="">Bitte wählen</option>'+state.halls.map(h=>`<option value="${h.id}">${h.name}</option>`).join('');
  $('rFrom').innerHTML=opts;$('rTo').innerHTML=opts;
 }
-function renderRoutes(){
+
+function renderRoutes(filterOnly=false){
  const sortedRoutes=[...state.routes].sort((a,b)=>Number(a.km||0)-Number(b.km||0)||String(a.from).localeCompare(String(b.from))||String(a.to).localeCompare(String(b.to)));
- $('routesBody').innerHTML=sortedRoutes.map(r=>{const a=state.halls.find(h=>h.id===Number(r.from)),b=state.halls.find(h=>h.id===Number(r.to));return `<tr><td>${a?a.name:'?'}</td><td>${b?b.name:'?'}</td><td class="right">${km1(r.km)}</td><td class="right">${r.minutes} Min.</td><td><button class="btn" onclick="openRoute(${r.id})">Bearbeiten</button> <button class="btn danger" onclick="deleteRoute(${r.id})">Löschen</button></td></tr>`}).join('')||'<tr><td colspan="5" class="muted">Noch keine Hallenstrecken hinterlegt.</td></tr>';
- fillRouteHallSelects();
+ settingTrips(sortedRoutes,true);
+ if(!filterOnly)fillRouteHallSelects();
 }
 function sortedFees(){return [...state.fees].sort((a,b)=>seasonRank(b.season)-seasonRank(a.season)||assocRank(a.assoc)-assocRank(b.assoc)||a.league.localeCompare(b.league,'de',{numeric:true})||a.role.localeCompare(b.role,'de')||(Number(b.system)||0)-(Number(a.system)||0))}
 let selectedFeeSeason=null;
-function renderFees(){
+
+function renderFees(filterOnly=false){
  const sorted=sortedFees(),seasons=[...new Set(sorted.map(f=>f.season))];
- // Preserve the chosen season across fee edits and re-renders; default to the newest.
- if(!seasons.includes(selectedFeeSeason)) selectedFeeSeason=seasons[0]||null;
- const seasonSelect=seasons.length?`<label class="field fee-season-field">Spielzeit<select id="feeSeasonSelect" aria-label="Spielzeit auswählen">${seasons.map(s=>`<option value="${s}" ${s===selectedFeeSeason?'selected':''}>Saison ${s}${s===seasons[0]?' · Aktuell':''}</option>`).join('')}</select></label>`:'';
- const activeFees=sorted.filter(f=>f.season===selectedFeeSeason);
- $('feeSeasonPicker').innerHTML=seasonSelect;
- $('feeGroups').innerHTML=(selectedFeeSeason?`<div class="seasonhead">Saison ${selectedFeeSeason}</div>`+['DEB','BEV'].map(a=>{const items=activeFees.filter(f=>f.assoc===a);if(!items.length)return'';return `<div class="subhead">${a}</div><div class="tablewrap"><table><thead><tr><th>Liga</th><th>Funktion</th><th>System</th><th class="right">Betrag</th><th></th></tr></thead><tbody>${items.map(f=>`<tr><td>${f.league}</td><td>${f.role}</td><td>${f.system==='*'?'beliebig':f.system+'-Mann'}</td><td class="right"><strong>${money(f.amount)}</strong></td><td><button class="btn" onclick="openFee(${f.id})">Bearbeiten</button> <button class="btn danger" onclick="deleteFee(${f.id})">Löschen</button></td></tr>`).join('')}</tbody></table></div>`}).join(''):'<p class="muted">Noch keine Gebühren hinterlegt.</p>');
- const picker=$('feeSeasonSelect');if(picker)picker.addEventListener('change',e=>{selectedFeeSeason=e.target.value;renderFees()});
- 
+ if(!seasons.includes(selectedFeeSeason))selectedFeeSeason=seasons[0]||null;
+ if(!filterOnly){
+   $('feeSeasonPicker').innerHTML=seasons.length?`<select class="btn" id="feeSeasonSelect" aria-label="Saison auswählen">${seasons.map(s=>`<option value="${escapeHtml(s)}" ${s===selectedFeeSeason?'selected':''}>${escapeHtml(s)}${s===seasons[0]?' · Aktuell':''}</option>`).join('')}</select>`:'';
+   const picker=$('feeSeasonSelect');
+   if(picker)picker.addEventListener('change',e=>{selectedFeeSeason=e.target.value;renderFees(true)});
+ }
+ const assoc=$('feeFilterAssoc').value, term=$('feeQuery').value;
+ const system=f=>f.system==='*'?'beliebig':f.system+'-Mann';
+ const active=sorted.filter(f=>f.season===selectedFeeSeason&&(!assoc||f.assoc===assoc)&&matchesSetting(term,f.league,f.role,system(f),f.assoc));
+ $('feeGroups').innerHTML=['DEB','BEV'].map(a=>{
+   const items=active.filter(f=>f.assoc===a);
+   if(!items.length)return '';
+   return `<div class="st-assoc"><h4 class="ink-${a==='BEV'?'teal':'blue'}">${a}<small>${items.length} ${items.length===1?'Gebühr':'Gebühren'}</small></h4>
+    <div class="st-list"><table class="st-fees" aria-label="Gebühren ${a}"><thead><tr><th>Liga</th><th>Funktion</th><th>System</th><th class="right">Betrag</th><th>Aktionen</th></tr></thead><tbody>${items.map(f=>`<tr>
+      <td class="st-main"><strong>${escapeHtml(f.league)}</strong></td><td>${escapeHtml(f.role)}</td><td>${escapeHtml(system(f))}</td><td class="right"><strong>${money(f.amount)}</strong></td>${settingActions('Fee',f.id,[f.league,f.role,system(f)].join(' '))}</tr>`).join('')}</tbody></table></div></div>`
+ }).join('')||'<div class="st-empty">'+(sorted.length?'Keine Gebühren für diese Auswahl.':'Noch keine Gebühren hinterlegt.')+'</div>';
 }
+
 function fillHallSelect(){$('gHall').innerHTML='<option value="">Keine Halle</option>'+state.halls.map(h=>`<option value="${h.id}">${h.name}</option>`).join('')}
 
 function homeAddressFromProfile(p=state.personal||{}){
@@ -3781,9 +3911,9 @@ $('reportSeason').onchange=()=>{renderReport();renderStatistics()};$('reportYear
 $('taxYear').onchange=renderTax;$('taxKmRate').oninput=renderTax;$('exportTaxCsv').onclick=exportTaxCsv;
 $('gamesTableView').onclick=()=>setGameView('table');$('gamesCardView').onclick=()=>setGameView('cards');
 for(const id of ['dashSeason','dashYear','dashAssoc'])$(id).onchange=()=>{renderDash();renderDays()};$('gameSeasonFilter').onchange=renderGames;$('gameYearFilter').onchange=renderGames;$('gameAssocFilter').onchange=renderGames;$('gameStatusFilter').onchange=renderGames;$('gameSearch').oninput=renderGames;
-$('savePersonal').onclick=()=>{state.personal={...state.personal,name:$('pName').value,street:$('pStreet').value.trim(),city:$('pCity').value.trim(),iban:$('pIban').value,bic:$('pBic').value,vatEnabled:$('pVatEnabled').checked,vatRate:Number($('pVatRate').value)||0};syncHomeStartAddress();state.personal.homeLat=null;state.personal.homeLon=null;save();renderPersonal();alert('Gespeichert – deine Heimadresse wird automatisch als Start- und Zieladresse verwendet.')};
-['pStreet','pCity'].forEach(id=>$(id).addEventListener('input',()=>{$('pStart').value=[ $('pStreet').value.trim(), $('pCity').value.trim() ].filter(Boolean).join(', ')}));
-$('saveTimeSettings').onclick=()=>{state.personal={...state.personal,prepYouth:Number($('pPrepYouth').value)||60,prepDnl:Number($('pPrepDnl').value)||75,prepSenior:Number($('pPrepSenior').value)||90,gameMinutes:Number($('pGameMin').value)||135,postYouth:Number($('pPostYouth').value)||45,postDnl:Number($('pPostDnl').value)||45,postSenior:Number($('pPostSenior').value)||60};save();refreshBillingViews();alert('Zeitregeln gespeichert')};
+$('savePersonal').onclick=()=>{if(!$('pVatRate').reportValidity())return;state.personal={...state.personal,name:$('pName').value,street:$('pStreet').value.trim(),city:$('pCity').value.trim(),iban:$('pIban').value,bic:$('pBic').value,vatEnabled:$('pVatEnabled').checked,vatRate:Number($('pVatRate').value)||0};syncHomeStartAddress();state.personal.homeLat=null;state.personal.homeLon=null;save();renderPersonal();alert('Gespeichert – deine Heimadresse wird automatisch als Start- und Zieladresse verwendet.')};
+
+$('saveTimeSettings').onclick=()=>{for(const field of document.querySelectorAll('#settings-panel-time input'))if(!field.reportValidity())return;state.personal={...state.personal,prepYouth:Number($('pPrepYouth').value||60),prepDnl:Number($('pPrepDnl').value||75),prepSenior:Number($('pPrepSenior').value||90),gameMinutes:Number($('pGameMin').value)||135,postYouth:Number($('pPostYouth').value||45),postDnl:Number($('pPostDnl').value||45),postSenior:Number($('pPostSenior').value||60)};save();refreshBillingViews();alert('Zeitregeln gespeichert')};
 
 $('syncSaveConfig').onclick=()=>{persistSyncConfig();setCloudStatus('Cloud-Zugangsdaten wurden auf diesem Gerät gespeichert.','ok')};
 $('syncSignup').onclick=async()=>{try{setCloudStatus('Konto wird erstellt …');const d=await cloudSignUp();setCloudStatus(d?.access_token?'Konto erstellt und angemeldet.':'Konto erstellt. Falls E-Mail-Bestätigung aktiviert ist, bitte zuerst den Link in der E-Mail öffnen.','ok');if(d?.access_token)await syncCloudBidirectional(true)}catch(e){setCloudStatus('Konto konnte nicht erstellt werden: '+e.message,'error')}};
@@ -3793,7 +3923,7 @@ $('syncLogout').onclick=()=>{syncSession=null;safeSet(SYNC_SESSION_KEY,'null');s
 $('syncAuto').onchange=()=>{persistSyncConfig();if(syncCfg.auto)scheduleCloudPush()};
 
 $('exportBackup').onclick=downloadBackup;
-$('importBackup').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text());if(!obj||!Array.isArray(obj.games)||!Array.isArray(obj.fees)||!Array.isArray(obj.halls))throw new Error('Format');resetBillingUI();state=obj;repairExistingEasyRefTeams();save();renderAll();alert('Backup importiert')}catch(err){alert('Das Backup konnte nicht importiert werden.')}e.target.value=''};
+$('importBackup').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text());if(!obj||!Array.isArray(obj.games)||!Array.isArray(obj.fees)||!Array.isArray(obj.halls))throw new Error('Format');if(!confirm('Das Backup ersetzt die aktuellen Daten. Backup wirklich wiederherstellen?')){e.target.value='';return}resetBillingUI();state=obj;repairExistingEasyRefTeams();save();renderAll();alert('Backup importiert')}catch(err){alert('Das Backup konnte nicht importiert werden.')}e.target.value=''};
 $('autoTimes').onclick=calculateTimes;
 $('gBillingStatus').onchange=()=>{const t=localIsoDate(),s=$('gBillingStatus').value;
  if((s==='abgerechnet'||s==='bezahlt')&&!$('gBilledDate').value)$('gBilledDate').value=t;
@@ -4160,7 +4290,7 @@ $('gameForm').onsubmit=async e=>{
  }finally{if(forInvoice)setEditorBusy(false)}
 };
 
-window.openHall=function(id){$('hallForm').reset();$('hId').value='';if(id){const h=state.halls.find(x=>x.id===id);$('hId').value=id;$('hName').value=h.name;$('hAddress').value=h.address;$('hKm').value=h.km;$('hMin').value=h.minutes;$('hLat').value=h.lat??'';$('hLon').value=h.lon??''}$('hallDlg').showModal()}
+window.openHall=function(id){$('hallTitle').textContent=id?'Halle bearbeiten':'Halle hinzufügen';$('hallForm').reset();$('hId').value='';if(id){const h=state.halls.find(x=>x.id===id);$('hId').value=id;$('hName').value=h.name;$('hAddress').value=h.address;$('hKm').value=h.km;$('hMin').value=h.minutes;$('hLat').value=h.lat??'';$('hLon').value=h.lon??''}$('hallDlg').showModal()}
 $('addHall').onclick=()=>openHall();$('closeHall').onclick=()=>$('hallDlg').close();$('hallForm').onsubmit=async e=>{
  e.preventDefault();
  const id=Number($('hId').value)||Date.now(),i=state.halls.findIndex(x=>x.id===id),old=i>=0?state.halls[i]:null;
@@ -4186,7 +4316,7 @@ $('addHall').onclick=()=>openHall();$('closeHall').onclick=()=>$('hallDlg').clos
  }
 };
 
-window.openRoute=function(id){
+window.openRoute=function(id){$('routeTitle').textContent=id?'Strecke bearbeiten':'Strecke hinzufügen';
  $('routeForm').reset();$('rId').value='';fillRouteHallSelects();
  if(id){const r=state.routes.find(x=>x.id===id);$('rId').value=id;$('rFrom').value=r.from;$('rTo').value=r.to;$('rKm').value=r.km;$('rMin').value=r.minutes}
  $('routeDlg').showModal()
@@ -4202,7 +4332,7 @@ $('routeForm').onsubmit=e=>{
  save();$('routeDlg').close();renderAll()
 };
 
-window.openFee=function(id){$('feeForm').reset();$('fId').value='';$('fSeason').value='2026/27';$('fAssoc').value='DEB';$('fRole').value='LSR';$('fSystem').value='4';if(id){const f=state.fees.find(x=>x.id===id);$('fId').value=id;$('fSeason').value=f.season;$('fAssoc').value=f.assoc;$('fLeague').value=f.league;$('fRole').value=f.role;$('fSystem').value=f.system;$('fAmount').value=f.amount}$('feeDlg').showModal()}
+window.openFee=function(id){$('feeTitle').textContent=id?'Gebühr bearbeiten':'Gebühr hinzufügen';$('feeForm').reset();$('fId').value='';$('fSeason').value=selectedFeeSeason||'2026/27';$('fAssoc').value=$('feeFilterAssoc').value||'DEB';$('fRole').value='LSR';$('fSystem').value='4';if(id){const f=state.fees.find(x=>x.id===id);$('fId').value=id;$('fSeason').value=f.season;$('fAssoc').value=f.assoc;$('fLeague').value=f.league;$('fRole').value=f.role;$('fSystem').value=f.system;$('fAmount').value=f.amount}$('feeDlg').showModal()}
 $('addFee').onclick=()=>openFee();$('closeFee').onclick=()=>$('feeDlg').close();$('feeForm').onsubmit=e=>{e.preventDefault();
  const id=Number($('fId').value)||Date.now(),f={id,season:$('fSeason').value.trim(),assoc:$('fAssoc').value,league:$('fLeague').value.trim(),role:$('fRole').value,system:$('fSystem').value,amount:Number($('fAmount').value)||0,source:'custom'};
  if(!f.season||!f.league){alert('Bitte Saison und Liga angeben.');return}
@@ -4237,7 +4367,7 @@ setTimeout(async()=>{await cloudStartupSync();if(!billingReady){billingReady=tru
 <script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=7.8.1', {updateViaCache:'none'}).then(reg => reg.update()).catch(err => console.warn('Service Worker:', err));
+    navigator.serviceWorker.register('./sw.js?v=7.9.0', {updateViaCache:'none'}).then(reg => reg.update()).catch(err => console.warn('Service Worker:', err));
   });
 }
 (() => {
@@ -4271,22 +4401,68 @@ window.installPWA = async function(){
 };
 </script>
 
-<script id="settings-v728-script">
+<script id="settings-v790-script">
 (function(){
- function showSettingsPanel(key){
-  document.querySelectorAll('[data-settings-tab]').forEach(btn=>{const selected=btn.dataset.settingsTab===key;btn.classList.toggle('active',selected);btn.setAttribute('aria-selected',String(selected))});
-  document.querySelectorAll('.settings-panel').forEach(panel=>{panel.hidden=panel.id!=='settings-panel-'+key});
-  try{sessionStorage.setItem('sr-settings-panel',key)}catch(e){}
+ const area=document.getElementById('settingsArea');
+ function positionPanel(){
+   const heading=document.querySelector('#settings .pageheading');
+   if(!heading.getClientRects().length)return;
+   const offset=heading.getBoundingClientRect().top-document.getElementById('navDock').getBoundingClientRect().bottom-14;
+   if(offset<0)scrollAppTo(Math.max(0,appScrollY()+offset));
  }
- document.addEventListener('DOMContentLoaded',()=>{
-  document.querySelectorAll('[data-settings-tab]').forEach(btn=>btn.addEventListener('click',()=>showSettingsPanel(btn.dataset.settingsTab)));
-  showSettingsPanel('rides');
-  document.querySelectorAll('a.nav-settings').forEach(link=>link.addEventListener('click',()=>showSettingsPanel('rides')));
-  const saveRide=document.getElementById('saveRideStart'),savePersonal=document.getElementById('savePersonal');
-  if(saveRide&&savePersonal)saveRide.addEventListener('click',()=>savePersonal.click());
-  const syncStatus=document.getElementById('cloudSyncStatus'),summary=document.getElementById('settingsSyncSummary');
-  if(syncStatus&&summary){const update=()=>{summary.textContent=syncStatus.textContent||'Cloud-Status unbekannt'};update();new MutationObserver(update).observe(syncStatus,{childList:true,subtree:true,characterData:true})}
+ function setupTabs(selector,key,initial,onChange){
+   const tabs=Array.from(document.querySelectorAll(selector));
+   function show(value,move=false){
+     tabs.forEach(b=>{
+       const active=b.dataset[key]===value;
+       b.classList.toggle('active',active);
+       b.setAttribute('aria-selected',String(active));
+       b.tabIndex=active?0:-1;
+       document.getElementById(b.getAttribute('aria-controls')).hidden=!active;
+     });
+     if(onChange)onChange(value);
+     if(move)positionPanel();
+   }
+   tabs.forEach((b,i)=>{
+     b.addEventListener('click',()=>show(b.dataset[key],true));
+     b.addEventListener('keydown',e=>{
+       const n=tabs.length,vertical=key==='settingsTab';
+       const targets={Home:0,End:n-1,[vertical?'ArrowUp':'ArrowLeft']:(i+n-1)%n,[vertical?'ArrowDown':'ArrowRight']:(i+1)%n};
+       if(!Object.prototype.hasOwnProperty.call(targets,e.key))return;
+       e.preventDefault();
+       const next=tabs[targets[e.key]];
+       show(next.dataset[key],true);
+       next.focus();
+     });
+   });
+   show(initial);
+   return show;
+ }
+ const trip=setupTabs('[data-trip-tab]','tripTab','halls');
+ const show=setupTabs('[data-settings-tab]','settingsTab','rides',key=>{area.value=key});
+ area.addEventListener('change',()=>show(area.value,true));
+ document.querySelectorAll('a.nav-settings').forEach(a=>a.addEventListener('click',()=>{
+   trip('halls');show('rides');requestAnimationFrame(()=>scrollAppTo(0));
+ }));
+ document.querySelectorAll('a.st-link[href="#tax"],a.st-link[href="#settings"]').forEach(a=>a.addEventListener('click',()=>requestAnimationFrame(()=>scrollAppTo(0))));
+ $('saveRideStart').addEventListener('click',()=>{
+   show('personal',true);
+   $('pStreet').focus();
  });
+ $('hallQuery').addEventListener('input',()=>renderHalls(true));
+ $('routeQuery').addEventListener('input',()=>renderRoutes(true));
+ $('feeQuery').addEventListener('input',()=>renderFees(true));
+ $('feeFilterAssoc').addEventListener('change',()=>renderFees(true));
+ const looks=Array.from(document.querySelectorAll('[data-look]'));
+ const mode=$('appearanceMode');
+ const markLook=()=>looks.forEach(b=>b.setAttribute('aria-pressed',String(mode.value===b.dataset.look)));
+ looks.forEach(b=>b.addEventListener('click',()=>{
+   mode.value=b.dataset.look;
+   mode.dispatchEvent(new Event('change',{bubbles:true}));
+ }));
+ mode.addEventListener('change',markLook);
+ markLook();mode.hidden=true;$('lookChoices').hidden=false;
 })();
+
 </script></body>
 </html>
