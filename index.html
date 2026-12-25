@@ -48,15 +48,13 @@ body{background:var(--bg);color:var(--text);transition:background .15s,color .15
 .tablewrap{background:var(--card);border-color:var(--border)}th{background:var(--tablehead);color:var(--text);position:sticky;top:0}td{color:var(--text)}tr:hover td{background:var(--hover)}
 .subhead{background:var(--accent2)}.status{background:var(--accent2);color:var(--text)}.notice{background:var(--noticebg);border-color:var(--noticeborder);color:var(--text)}.okbox{background:var(--successbg);border-color:var(--successborder);color:var(--text)}.errbox,.danger{background:var(--errorbg);border-color:var(--errorborder);color:var(--text)}
 dialog{background:var(--card);color:var(--text);max-height:94dvh;overflow:auto}dialog::backdrop{background:rgba(0,0,0,.65)}
-#games .games-table{max-width:100%;}#games .games-table table{min-width:1060px}#games .games-table td{vertical-align:middle}
+
 #settings>.card,#report>.card,#tax>.card{margin-top:14px}
 #addGameTop{white-space:nowrap}#games .filterbar #addGame{display:none}
 .view[hidden]{display:none!important}
 @media(max-width:760px){.wrap{padding:12px}.top{overflow-x:auto;flex-wrap:nowrap;gap:7px;padding:9px 0}.top .navlink{white-space:nowrap;flex:none}.top>button{flex:none;white-space:nowrap}.pageheading h2{font-size:22px}.filterbar{padding:10px}.filterbar select{flex:1 1 145px;min-width:0}.filterbar button{flex:1 1 auto}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.big{font-size:22px}.card{padding:13px}.pageheading{align-items:flex-start}}
 @media(max-width:480px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.big{font-size:20px}.pageheading{flex-wrap:wrap}.pageheading #addGameTop{width:100%}.filterbar select{flex:1 1 100%}.filterbar button{flex:1 1 100%}.formgrid{grid-template-columns:minmax(0,1fr)}}
 
-/* v6.4.12 Spielstatus */
-.status-summary{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.status-chip{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:999px;padding:7px 11px;font-size:13px;font-weight:650;cursor:pointer}.status-chip strong{margin-left:5px}.status-chip[data-kind="upcoming"]{border-color:#8ab4ff;background:color-mix(in srgb,var(--accent2) 70%,var(--card))}.status-chip[data-kind="due"]{border-color:#f0a44b;background:color-mix(in srgb,#f59e0b 12%,var(--card))}.status-chip[data-kind="billed"]{border-color:var(--bill);background:color-mix(in srgb,var(--bill) 10%,var(--card))}.status-chip[data-kind="review"]{border-color:#d6a72d;background:color-mix(in srgb,#eab308 12%,var(--card))}.status-badge{display:inline-flex;align-items:center;white-space:nowrap;border-radius:999px;padding:5px 9px;font-size:12px;font-weight:750;border:1px solid var(--border)}.status-badge.upcoming{border-color:#8ab4ff;background:color-mix(in srgb,var(--accent2) 75%,var(--card))}.status-badge.due{border-color:#f0a44b;background:color-mix(in srgb,#f59e0b 14%,var(--card))}.status-badge.paid{border-color:#68b58a;background:color-mix(in srgb,#22c55e 11%,var(--card))}.status-badge.review{border-color:#d6a72d;background:color-mix(in srgb,#eab308 14%,var(--card))}.status-badge.cancelled{opacity:.75}.game-row-due td:first-child{box-shadow:inset 4px 0 0 #f0a44b}.game-row-review td:first-child{box-shadow:inset 4px 0 0 #d6a72d}.game-row-paid td:first-child{box-shadow:inset 4px 0 0 #68b58a}
 
 /* v6.4.13 – kompakte Saisonübersicht */
 .hero-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.metric-card{position:relative;overflow:hidden}.metric-card .metric-label{color:var(--muted);font-size:13px;font-weight:650}.metric-card .metric-value{font-size:28px;font-weight:800;letter-spacing:-.6px;margin-top:5px}.metric-card .metric-sub{color:var(--muted);font-size:12px;margin-top:5px}.metric-card.accent{border-color:color-mix(in srgb,var(--accent) 35%,var(--border));background:color-mix(in srgb,var(--accent2) 34%,var(--card))}.overview-split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:12px;margin-top:12px}.mini-list{display:grid;gap:2px}.mini-row{display:flex;justify-content:space-between;gap:18px;padding:9px 0;border-bottom:1px solid var(--border)}.mini-row:last-child{border-bottom:0}.mini-row span{color:var(--muted)}.progress-wrap{margin-top:14px}.progress-head{display:flex;justify-content:space-between;gap:12px;font-size:13px;margin-bottom:7px}.progress-track{height:9px;border-radius:999px;background:var(--tablehead);overflow:hidden}.progress-fill{height:100%;border-radius:999px;background:var(--accent)}.report-status-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}.status-stat{padding:13px;border:1px solid var(--border);border-radius:12px;background:var(--card)}.status-stat .n{font-size:22px;font-weight:800;margin-top:3px}.status-stat .small{font-size:12px;color:var(--muted);margin-top:3px}
@@ -117,17 +115,10 @@ dialog{background:var(--card);color:var(--text);max-height:94dvh;overflow:auto}d
 .dash-days summary:before{content:'▸';color:var(--muted);font-size:17px}
 .dash-days[open] summary:before{content:'▾'}
 .dash-days summary + .muted{margin-top:10px}
-.game-search{min-width:230px;flex:1 1 240px}
+
 @media(max-width:850px){.dash-action-grid{grid-template-columns:1fr}.dash-month-table{font-size:12px}}
 </style>
-<style id="v704-cards-style">
-.game-view-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0}
-.game-view-toggle{display:flex;gap:6px}.game-view-toggle .btn[aria-pressed="true"]{background:var(--accent,#6fa1f8);color:#091525;border-color:transparent;font-weight:700}
-.games-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.games-cards[hidden]{display:none!important}
-.game-card{background:var(--card,#1b2738);border:1px solid var(--border,#33445a);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
-.game-card-top,.game-card-money{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.game-card-date{color:var(--muted);font-size:13px}.game-card-title{font-weight:750;font-size:16px;line-height:1.45;overflow-wrap:anywhere}.game-card-meta{color:var(--muted);font-size:13px;line-height:1.5}.game-card-money strong{font-size:21px;font-variant-numeric:tabular-nums}.game-card-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto;padding-top:8px;border-top:1px solid var(--border,#33445a)}.game-card-actions .btn{font-size:13px}.game-card-empty{grid-column:1/-1;padding:28px;text-align:center;color:var(--muted)}
-@media(max-width:850px){.games-cards{grid-template-columns:1fr}}@media(max-width:540px){.game-card{padding:13px}.game-card-actions .btn{flex:1 1 auto}}
-</style>
+
 <style id="v705-finance">
 .finance-panels{display:grid;grid-template-columns:1.35fr 1fr;gap:12px;margin-top:12px;align-items:stretch}
 .finance-month-bars{display:grid;gap:12px}.finance-month-row{display:grid;grid-template-columns:94px minmax(0,1fr) 100px;align-items:center;gap:10px;font-size:13px}
@@ -184,77 +175,9 @@ dialog{background:var(--card);color:var(--text);max-height:94dvh;overflow:auto}d
 #report .finance-status-section .status-stat .n{font-size:19px}
 #report .finance-status-section .status-stat .small{font-size:11px}
 #report .finance-status-section .sectiontitle{margin-bottom:5px}
-/* Spiele: klare Hierarchie, Statusfarben, ruhigere Tabellenzeilen */
-#games .filterbar{border-radius:16px;gap:9px;box-shadow:var(--shadow)}
-#games .game-view-controls{margin:14px 0 12px}
-#games .game-view-toggle{padding:3px;background:var(--tablehead);border-radius:12px}
-#games .game-view-toggle .btn{min-height:38px;padding:8px 13px;border:0;background:transparent}
-#games .game-view-toggle .btn[aria-pressed="true"]{background:var(--accent);color:white;box-shadow:0 2px 8px rgba(37,99,235,.15)}
-#games .status-summary{gap:9px;margin:0 0 14px}
-#games .status-chip{border-radius:12px;padding:10px 13px;background:var(--card);border:1px solid var(--border);font-weight:650;box-shadow:var(--shadow);display:inline-flex;align-items:center;gap:8px}
-#games .status-chip strong{margin:0;min-width:24px;text-align:center;border-radius:7px;padding:3px 7px;background:var(--tablehead);font-size:14px}
-#games .status-chip[data-kind="upcoming"]{border-left:4px solid #2563eb}
-#games .status-chip[data-kind="due"]{border-left:4px solid #f59e0b}
-#games .status-chip[data-kind="billed"]{border-left:4px solid var(--bill)}
-#games .status-chip[data-kind="paid"]{border-left:4px solid #16a34a}
-#games .status-chip[data-kind="review"]{border-left:4px solid #d4a017}
-#games .status-chip[aria-pressed="true"]{outline:2px solid var(--accent);outline-offset:1px}
-#games .games-table{border-radius:15px;box-shadow:var(--shadow)}
-#games .games-table th{background:var(--tablehead);font-size:12px;letter-spacing:.015em;font-weight:750;white-space:nowrap;padding:13px 12px}
-#games .games-table td{padding:13px 12px;line-height:1.4;font-size:13px}
-#games .games-table tbody tr:nth-child(even){background:color-mix(in srgb,var(--tablehead) 23%,var(--card))}
-#games .games-table tbody td:nth-child(4) strong{font-size:13px;line-height:1.5;display:block;min-width:160px}
-#games .games-table tbody td:nth-child(9) strong{font-size:14px}
-#games .games-table .rowactions{white-space:normal;min-width:220px;width:250px}
-#games .games-table .rowactions .btn{min-height:34px;padding:7px 10px;font-size:12px;margin:2px 2px 2px 0}
-#games .games-table .rowactions .btn:first-child{border-color:color-mix(in srgb,#2563eb 32%,var(--border));color:var(--accent)}
-#games .games-table .rowactions .btn.danger{color:var(--danger)}
-#games .status-badge{border-radius:9px;padding:6px 9px}
-#games .status-badge.upcoming{border-color:#93b5ff;background:color-mix(in srgb,#2563eb 12%,var(--card));color:var(--text)}
-#games .status-badge.due{border-color:#f0b567;background:color-mix(in srgb,#f59e0b 14%,var(--card));color:var(--text)}
-#games .status-badge.billed{border-color:color-mix(in srgb,var(--bill) 65%,var(--border));background:color-mix(in srgb,var(--bill) 15%,var(--card));color:var(--text)}
-#games .status-badge.paid{border-color:#7dc99b;background:color-mix(in srgb,#16a34a 14%,var(--card));color:var(--text)}
-#games .status-badge.review{border-color:#e1c16b;background:color-mix(in srgb,#eab308 13%,var(--card));color:var(--text)}
-#games .game-row-upcoming td:first-child{box-shadow:inset 4px 0 0 #2563eb}
-#games .game-row-due td:first-child{box-shadow:inset 4px 0 0 #f59e0b}
-#games .game-row-billed td:first-child{box-shadow:inset 4px 0 0 var(--bill)}
-#games .game-row-paid td:first-child{box-shadow:inset 4px 0 0 #16a34a}
-#games .game-row-review td:first-child{box-shadow:inset 4px 0 0 #d4a017}
-#games .game-card{border-top:4px solid var(--border);box-shadow:var(--shadow)}
-#games .game-card[data-status="upcoming"]{border-top-color:#2563eb}
-#games .game-card[data-status="due"]{border-top-color:#f59e0b}
-#games .game-card[data-status="billed"]{border-top-color:var(--bill)}
-#games .game-card[data-status="paid"]{border-top-color:#16a34a}
-#games .game-card[data-status="review"]{border-top-color:#d4a017}
+
 @media(max-width:700px){#report .finance-payment-visual{grid-template-columns:120px minmax(0,1fr);gap:12px}#report .finance-payment-donut{width:118px;height:118px}#report .finance-payment-donut:before{inset:19px}#report .finance-payment-center strong{font-size:21px}#report .finance-status-section .report-status-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:390px){#report .finance-payment-visual{grid-template-columns:1fr;justify-items:center}#report .finance-payment-legend{width:100%}}
-</style><style id="v726-games-actions">
-/* Klar getrennte Statusfarben: offen = Orange, Importprüfung = Violett */
-#games .status-chip[data-kind="review"]{border-left-color:#7c3aed}
-#games .status-badge.review{border-color:#b99bf8;background:color-mix(in srgb,#8b5cf6 15%,var(--card));color:var(--text)}
-#games .game-row-review td:first-child{box-shadow:inset 4px 0 0 #7c3aed}
-#games .game-card[data-status="review"]{border-top-color:#7c3aed}
-#games .status-chip[data-kind="due"]{border-left-color:#ea8b23}
-#games .status-badge.due{border-color:#efb16c;background:color-mix(in srgb,#ea8b23 15%,var(--card));color:var(--text)}
-#games .game-row-due td:first-child{box-shadow:inset 4px 0 0 #ea8b23}
-#games .games-table th:nth-child(3),#games .games-table td:nth-child(3){padding-left:7px;padding-right:7px;width:52px}
-#games .games-table th:nth-child(4),#games .games-table td:nth-child(4){min-width:225px}
-#games .games-table tbody td:nth-child(4) strong{min-width:205px}
-#games .games-table .rowactions{min-width:195px;width:195px}
-#games .game-actions-main{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:6px}
-#games .game-actions-main>.btn:first-child{grid-column:1/-1}
-#games .games-table .rowactions .game-actions-main>.btn{min-height:40px;line-height:1.2;white-space:nowrap}
-#games .game-actions-main>.btn{margin:0!important}
-#games .game-actions-main>.review-action{background:#7c3aed;color:#fff!important;border-color:#7c3aed!important;font-weight:750}
-#games .game-actions-main>.review-action:hover{background:#6d28d9}
-#games .game-card-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;align-items:stretch}
-#games .game-card-actions>.btn{min-width:0;min-height:44px;padding-inline:8px}
-@media(max-width:390px){
- #games .game-card-actions{grid-template-columns:minmax(0,1fr) 44px}
- #games .game-card-actions>.btn:first-child{grid-column:1/-1}
-}
-#games .game-card-actions>.btn.review-action{background:#7c3aed;color:#fff;border-color:#7c3aed}
-@media(max-width:650px){#games .games-table th:nth-child(4),#games .games-table td:nth-child(4){min-width:180px}#games .games-table tbody td:nth-child(4) strong{min-width:160px}}
 </style>
 <style id="settings-v728">
 .settings-layout{display:grid;grid-template-columns:minmax(220px,285px) minmax(0,1fr);gap:16px;align-items:start}
@@ -280,12 +203,7 @@ dialog{background:var(--card);color:var(--text);max-height:94dvh;overflow:auto}d
 </style>
 <style id="v750">:root{--bill:#e24247;--review:#7c3aed;--due:#ea8b23}
 .bill-text,#report #paymentTotal,#report .status-stat:nth-child(3) .n{color:var(--danger)}
-#games .status-chip[data-kind="billed"][aria-pressed=true]{outline-color:var(--bill)}
-#games .status-chip[data-kind=billed] strong{background:var(--errorbg);color:var(--danger)}
-#games .game-hint{display:block;font-size:12px;line-height:1.45;margin-top:3px;font-weight:600}
-#games .game-hint:not(.bill-text){color:var(--muted)}
-#games .more-action{font-size:19px!important;line-height:1;min-width:40px;padding:5px 8px!important;margin:0}
-#games .games-table .rowactions .more-action{margin:0}
+
 #gameActions{max-width:415px}
 #actionTeams{font-weight:650;overflow-wrap:anywhere;line-height:1.5;margin:0 0 15px}
 #gameActions .modal>.btn{width:100%;margin-top:12px}
@@ -743,11 +661,236 @@ html:has(#gameDlg[open]){overflow:hidden}
  .only-next .dash-upcoming-card{justify-content:center}
  #dashTop.only-next:not(.tasks-beside) .dash-upcoming-card{align-self:stretch}
 }
+</style>
+<style id="games-v770">
+/* Spiele – Filter und Aktionen */
+#games{--tone:var(--accent);--control:44px}
+#games [hidden]{display:none!important}
+#games svg{width:18px;height:18px;display:block;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#games button,#games summary{touch-action:manipulation;cursor:pointer}
+#games button:focus-visible,#games input:focus-visible,#games select:focus-visible,#games summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#games .pageheading{margin:16px 0 12px;gap:12px}
+#games .games-heading,#games .game-view-toggle,#games button.btn,#games summary{display:flex;align-items:center;gap:7px;justify-content:center}
+#games .games-heading{justify-content:flex-start;gap:14px;flex-wrap:wrap;margin-right:auto}
+#games .games-heading h2{margin:0}
+#games .game-view-toggle{background:var(--tablehead);padding:3px;gap:3px;border-radius:13px;border:1px solid var(--border)}
+#games .game-view-toggle .btn{font-size:14px;min-height:40px;padding:7px 14px;border:0;background:transparent;font-weight:600}
+#games .game-view-toggle .btn[aria-pressed=true],#games #addGameTop{background:#155eef;color:#fff;box-shadow:0 2px 6px #155eef20}
+#games #addGameTop{font-size:15px;min-height:46px;font-weight:600;white-space:nowrap;width:auto}
+#games .filterbar{display:grid;grid-template-columns:max-content max-content max-content minmax(0,1fr) max-content max-content;gap:8px;align-items:stretch;padding:10px;border-radius:15px;margin-bottom:12px;box-shadow:var(--shadow)}
+#games .filterbar select,#games .filterbar input,#games .filterbar summary{width:100%;min-width:0;font-size:14px;padding:8px 11px;min-height:var(--control);line-height:1.25}
+#games .filterbar select{width:auto}
+#games #gameSearch{background:var(--bg);cursor:text}
+#gameTrips{position:relative}
+#gameTrips summary{list-style:none;font-weight:600}
+#gameTrips summary::-webkit-details-marker{display:none}
+#gameTrips summary svg:first-child{color:var(--accent)}
+#gameTrips summary svg:last-child{width:15px}
+#gameTrips[open] summary{background:var(--accent2);border-color:var(--accent)}
+#gameTrips[open] summary svg:last-child{transform:rotate(180deg)}
+#gameTrips .trip-options{position:absolute;z-index:10;right:0;top:calc(100% + 6px);width:min(326px,calc(100vw - 48px));border-radius:14px;border:1px solid var(--border);padding:6px;box-shadow:0 8px 28px #10182823;background:var(--card)}
+#gameTrips .trip-options .btn{width:100%;justify-content:flex-start;text-align:left;background:transparent;gap:10px;font-size:14px;font-weight:550;padding:10px;border:none;min-height:46px}
+#gameTrips .trip-options svg{color:var(--accent)}
+#gameTrips .trip-options .btn:hover{background:var(--hover)}
+#gameTrips small{display:block;color:var(--muted);font-size:12px;line-height:1.4;border-top:1px solid var(--border);padding:9px 10px 6px}
+/* Die Farbcodes gelten für Filter, Zeilen und Karten. */
+#games [data-kind=upcoming]{--tint:#2563eb1f;--tone:#2563eb}
+#games [data-kind=due]{--tint:#ea8b231f;--tone:var(--due)}
+#games [data-kind=billed]{--tint:#e242471f;--tone:var(--bill)}
+#games [data-kind=paid]{--tint:#15965c1f;--tone:#15965c}
+#games [data-kind=review]{--tint:#7c3aed1f;--tone:var(--review)}
+#games [data-kind=cancelled]{--tint:#8497ac1f;--tone:var(--muted)}
+#games .status-summary{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:14px}
+#games .status-chip{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:14px;background:var(--card);box-shadow:var(--shadow);color:var(--text);padding:10px 13px;font-size:14px;text-align:left;font-weight:620;line-height:1.25}
+#games .game-symbol{display:grid;place-items:center;flex:none;border-radius:10px;width:32px;height:32px;background:var(--tint);color:var(--tone)}
+#games .status-chip strong{margin-left:auto;font-size:19px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#games .status-chip[data-kind=billed] strong{color:var(--danger)}
+#games .status-chip:hover{border-color:var(--tone)}
+#games .status-chip[aria-pressed=true]{background:var(--tint);border-color:var(--tone);box-shadow:inset 0 0 0 1px var(--tone)}
+#games .game-badges{display:flex;gap:4px;flex-wrap:wrap;align-items:flex-start}
+#games .status-badge{display:inline-flex;align-items:center;gap:6px;background:var(--tint);border-radius:20px;padding:5px 9px;font-size:12px;font-weight:650;line-height:1.2;white-space:nowrap}
+#games .status-badge:before,#games .month-tasks>span:before{content:'';flex:none;width:7px;height:7px;border-radius:50%;background:var(--tone)}
+#games .game-hint{font-weight:600;font-size:12px}
+#games .game-hint:not(.bill-text){color:var(--muted)}
+@supports (color:color-mix(in srgb,red,blue)){
+ #games .game-symbol{color:color-mix(in srgb,var(--tone) 83%,var(--text))}
+}
+/* Der ganze Monatsbalken lässt sich antippen. */
+#games .month-toggle{display:flex;align-items:center;flex-wrap:wrap;gap:10px;text-align:left;font-size:14px;width:100%;min-height:var(--control);padding:8px 14px;color:var(--text);border:0;background:var(--bg)}
+#games .month-toggle svg{color:var(--muted);width:16px}
+#games .month-toggle[aria-expanded=true] svg{transform:rotate(90deg)}
+#games .month-count,#games .month-tasks{font-size:12px;font-weight:550;color:var(--muted)}
+#games .month-tasks,#games .month-tasks span{display:inline-flex;align-items:center;gap:6px}
+#games .month-tasks{gap:14px;flex-wrap:wrap;margin-left:auto}
+#games .month-tasks span[data-kind=billed]{color:var(--danger)}
+#games .month-toggle[aria-expanded=true] .month-tasks{display:none}
+#games .month-toggle:hover{background:var(--hover)}
+#games .month-toggle:focus-visible{outline-offset:-3px}
+#games .games-table .month-row td{padding:0}
+#games .game-empty{grid-column:1/-1;text-align:center;padding:24px;color:var(--muted)}
+/* Tabelle, große iPads im Querformat */
+#games .games-table{border-radius:16px;box-shadow:var(--shadow)}
+#games .games-table table{min-width:0;table-layout:fixed;width:100%}
+#games .g-when{width:108px}
+#games .g-league{width:16%}
+#games .g-state{width:149px}
+#games .g-standard{width:89px}
+#games .g-actual{width:105px}
+#games .g-distance{width:68px}
+#games .g-actions{width:303px}
+#games th{font-size:12px;font-weight:650;letter-spacing:.01em;color:var(--muted);padding:11px 9px;white-space:nowrap}
+#games th:first-child,#games .actions-heading{text-align:center}
+#games td{padding:9px;line-height:1.32;font-size:13px;vertical-align:middle;overflow-wrap:anywhere}
+#games tbody tr:last-child td{border-bottom:0}
+#games tr[data-kind] td:first-child{box-shadow:inset 3px 0 var(--tone);padding-left:13px}
+#games .games-table .dash-date-tile{min-width:0;width:100%;white-space:nowrap}
+#games .game-teams>strong{font-size:14px;line-height:1.33;font-weight:680}
+#games .game-venue{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:4px;color:var(--muted);font-size:12px}
+#games .game-venue svg{width:14px;height:14px}
+#games .game-venue .game-hint{margin-left:4px}
+#games .game-league .muted{margin-top:3px;font-size:12px}
+#games .game-league>span{font-weight:600}
+#games .games-table .game-badges{flex-direction:column}
+#games td.right{font-variant-numeric:tabular-nums;overflow-wrap:normal}
+#games td.right strong{font-size:14px}
+#games .game-actions-main,#games .game-card-actions{display:grid;grid-template-columns:1.1fr 1fr 44px;gap:6px}
+#games .rowactions{white-space:normal}
+#games .game-actions-main .btn,#games .game-card-actions .btn{min-width:0;min-height:var(--control);padding:7px 6px;gap:6px;font-size:13px;line-height:1.2;font-weight:550}
+#games .btn.edit-action{color:var(--accent);border-color:#5686ec80}
+#games .btn.review-action{background:#7135da;color:#fff;border-color:#7135da;font-weight:650}
+#games .btn.review-action:hover{background:#6223ce}
+#games .more-action svg{width:20px;height:20px}
+/* Karten */
+#gamesCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#gamesCards .month-row{grid-column:1/-1}
+#gamesCards .month-toggle{border:1px solid var(--border);border-radius:12px;background:var(--card)}
+#gamesCards .month-toggle:hover{background:var(--hover)}
+#games .game-card{padding:15px;background:var(--card);border-radius:16px;box-shadow:inset 3px 0 var(--tone),var(--shadow);border:1px solid var(--border);display:flex;flex-direction:column;gap:12px;min-width:0}
+#games .game-card-top,#games .game-card-details{display:flex;align-items:center;gap:12px}
+#games .game-card-copy{min-width:0;overflow-wrap:anywhere}
+#games .game-card-title{font-size:16px;font-weight:700;line-height:1.3}
+#games .game-card-meta{font-size:13px;color:var(--muted);line-height:1.4;margin-top:4px}
+#games .game-card-details{margin-top:auto;flex-wrap:wrap;gap:8px}
+#games .game-card-details>.game-card-meta{margin:0 0 0 auto}
+#games .game-card-details strong{font-size:18px;white-space:nowrap}
+#games .game-card-actions{border-top:1px solid var(--border);padding-top:10px}
+#games .game-card-actions .btn{font-size:14px}
+@media(max-width:1259px){
+ #games .g-when{width:100px}
+ #games .g-state{width:143px}
+ #games .g-actions{width:235px}
+ #games .game-actions-main{grid-template-columns:1fr 44px 44px}
+ #games .game-actions-main .btn:nth-child(2) span{display:none}
+}
+@media(max-width:1099px){
+ #games .games-table td, #games .games-table th{padding-inline:6px}
+ #games .g-when{width:96px}
+ #games tr[data-kind] td:first-child{padding-left:9px}
+ #games .g-state{width:130px}
+ #games .g-standard{width:79px}
+ #games .g-actual{width:90px}
+ #games .g-distance{width:59px}
+ #games .g-actions{width:160px}
+ #games .game-actions-main{grid-template-columns:repeat(3,44px);gap:5px}
+ #games .game-actions-main .btn span{display:none}
+ #games .status-badge{font-size:11.5px;gap:4px;padding:5px 7px}
+ #games .status-summary{gap:7px}
+ #games .status-chip{gap:6px;padding:10px 8px;font-size:13px}
+ #games .game-symbol{width:27px;height:27px;border-radius:8px}
+ #games .status-chip strong{font-size:17px}
+}
+@media(max-width:959px){
+ #games .filterbar{grid-template-columns:1fr 1.25fr 1fr max-content}
+ #games #gameSearch{grid-area:2/1/3/4;font-size:16px}
+ #games #gameTrips{grid-area:2/4}
+ #games .games-table table, #games .games-table tbody, #games .games-table .month-row, #games .games-table .month-row td, #games .games-table .game-empty{display:block;width:100%}
+ #games .games-table colgroup, #games .games-table thead{display:none}
+ #games .games-table tr[data-game-id]{display:grid;align-items:center;gap:6px 12px;grid-template-columns:84px repeat(3,minmax(0,1fr)) minmax(120px,1.5fr) 150px;grid-template-areas:"date teams teams teams league status" "date rule actual km actions actions";padding:10px 12px;border-bottom:1px solid var(--border);box-shadow:inset 3px 0 var(--tone)}
+ #games .games-table tr[data-game-id] td{display:block;box-shadow:none;padding:0;border-bottom:0;min-width:0;background:transparent}
+ #games td:first-child{grid-area:date}
+ #games .game-teams{grid-area:teams}
+ #games .game-league{grid-area:league}
+ #games .games-table td:nth-child(4){grid-area:status;justify-self:end}
+ #games .games-table .game-badges{align-items:flex-end}
+ #games .games-table td:nth-child(5){grid-area:rule}
+ #games .games-table td:nth-child(6){grid-area:actual}
+ #games .games-table td:nth-child(7){grid-area:km}
+ #games td.right{text-align:left}
+ #games td.right:before{display:block;font-size:11px;color:var(--muted);margin-bottom:2px}
+ #games td:nth-child(5):before{content:'Regel'}
+ #games td:nth-child(6):before{content:'Tatsächlich'}
+ #games td:nth-child(7):before{content:'km'}
+ #games td.rowactions{grid-area:actions;justify-self:end;width:min(100%,302px)}
+ #games .game-actions-main{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 44px}
+ #games .game-actions-main .btn span,#games .game-actions-main .btn:nth-child(2) span{display:inline}
+}
+@media(max-width:860px){
+ #games .status-chip{display:grid;grid-template-columns:auto 1fr;gap:5px 4px;align-content:start;padding:9px}
+ #games .status-chip span:nth-child(2){grid-column:1/-1;grid-row:2}
+ #games .status-chip strong{font-size:18px}
+ #gamesCards{grid-template-columns:1fr}
+ #games .game-actions-main .btn,#games .game-card-actions .btn{font-size:12px}
+ #games .games-heading{display:grid;gap:3px}
+ #gamesResultCount{font-size:12px}
+}
+@media(max-width:759px){
+ #games .pageheading{flex-wrap:wrap;gap:9px}
+ #games .game-view-toggle .btn{padding-inline:9px}
+ #games .games-table tr[data-game-id]{grid-template-columns:80px repeat(3,minmax(0,1fr)) 125px;grid-template-areas:"date teams teams teams status" "date league league league status" "rule actual km actions actions"}
+ #games .game-actions-main{grid-template-columns:minmax(0,1fr) 44px 44px}
+ #games .game-actions-main .btn:nth-child(2) span{display:none}
+ #games .filterbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr) max-content}
+ #games #gameSearch{grid-area:2/1/3/3}
+ #games #gameTrips{grid-area:2/3}
+ #games #gameAssocFilter{grid-area:1/3}
+ #games #gameStatusFilter{grid-area:3/1/4/-1}
+ #games .status-chip{font-size:12px}
+}
+@media(max-width:619px){
+ #games .game-view-toggle{order:3;width:100%}
+ #games .game-view-toggle .btn{flex:1}
+ #games .filterbar{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:6px;padding:8px}
+ #games .filterbar select, #games .filterbar summary{font-size:13px;padding:6px}
+ #games #gameSearch{grid-area:3/1/4/2;padding:6px 8px}
+ #games #gameTrips{grid-area:3/2}
+ #games #gameAssocFilter{grid-area:2/1}
+ #games #gameStatusFilter{grid-area:2/2}
+ #games .status-summary{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+ #games .status-chip{grid-column:span 2;display:flex;padding:7px 8px;font-size:12px;min-height:44px}
+ #games .status-chip:nth-child(-n+2){grid-column:span 3}
+ #games .game-symbol{width:20px;height:20px;background:none}
+ #games .status-chip strong{font-size:15px}
+ #games .month-tasks{flex-basis:100%;margin-left:26px;gap:8px}
+ #games .games-table tr[data-game-id]{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"date teams teams" "date league league" "status status status" "rule actual km" "actions actions actions";row-gap:8px}
+ #games .games-table td:nth-child(4){justify-self:start}
+ #games .games-table .game-badges{flex-direction:row}
+ #games td.rowactions{width:100%}
+ #games .game-actions-main{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 44px}
+ #games .game-actions-main .btn:nth-child(2) span{display:inline}
+ #games .game-card{padding:12px;gap:10px}
+ #games .game-card-title{font-size:14px}
+ #games .game-card-top{gap:9px}
+}
+@media(max-width:499px){
+ #games .status-chip{display:grid;grid-template-columns:auto 1fr;align-content:start}
+ #games .game-symbol{background:var(--tint);width:24px;height:24px}
+ #games .status-chip strong{font-size:17px}
+ #games .status-chip span:nth-child(2){overflow-wrap:anywhere}
+}
+@media(max-width:374px){
+ #games .game-actions-main,#games .game-card-actions{grid-template-columns:minmax(0,1fr) 44px 44px}
+ #games .game-actions-main .btn:nth-child(2) span{display:none}
+ #games .game-card-actions .btn:first-child{grid-column:1/-1}
+ #games .game-card-actions{grid-template-columns:1fr 44px}
+ #games .status-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #games .status-summary .status-chip{grid-column:span 1;display:flex}
+ #games .status-summary .status-chip:last-child{grid-column:1/-1}
+}
 </style></head>
 <body>
 <div class="wrap">
   <h1 style="margin:0 0 4px">Schiedsrichter-Verwaltung</h1>
-  <div class="muted" style="margin-bottom:14px">Version 7.6.1 PWA · Einsätze & Abrechnung</div>
+  <div class="muted" style="margin-bottom:14px">Version 7.7.0 PWA · Einsätze & Abrechnung</div>
 
   <div class="top">
     <a class="btn navlink nav-dashboard" href="#dashboard"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9"/><path d="M9 21v-7h6v7"/></svg><span>Start</span></a>
@@ -818,12 +961,19 @@ html:has(#gameDlg[open]){overflow:hidden}
   </section>
 
   <section id="games" class="view">
-    <div class="pageheading"><div><h2>Spiele</h2><p>Deine Ansetzungen verwalten und abrechnen.</p></div><button type="button" class="btn primary" id="addGameTop">+ Spiel hinzufügen</button></div>
+    <div class="pageheading">
+      <div class="games-heading"><h2>Spiele</h2><span class="muted" id="gamesResultCount" aria-live="polite"></span></div>
+      <div class="game-view-toggle" role="group" aria-label="Darstellung der Spiele">
+        <button type="button" class="btn" id="gamesTableView" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14.5h18M9 9v11"/></svg>Tabelle</button>
+        <button type="button" class="btn" id="gamesCardView" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Karten</button>
+      </div>
+      <button type="button" class="btn primary" id="addGameTop"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg>Spiel hinzufügen</button>
+    </div>
     <div class="toolbar filterbar">
-      <select id="gameSeasonFilter" class="btn"><option value="all">Alle Saisons</option></select>
-      <select id="gameYearFilter" class="btn"><option value="all">Alle Kalenderjahre</option></select>
-      <select id="gameAssocFilter" class="btn"><option value="all">DEB + BEV</option><option>DEB</option><option>BEV</option></select>
-      <input id="gameSearch" class="btn game-search" type="search" placeholder="Spiel, Mannschaft, Halle suchen …" aria-label="Spiele durchsuchen">
+      <select id="gameSeasonFilter" aria-label="Saison" class="btn"><option value="all">Alle Saisons</option></select>
+      <select id="gameYearFilter" aria-label="Kalenderjahr" class="btn"><option value="all">Alle Kalenderjahre</option></select>
+      <select id="gameAssocFilter" aria-label="Verband" class="btn"><option value="all">DEB + BEV</option><option>DEB</option><option>BEV</option></select>
+      <input id="gameSearch" class="btn game-search" type="search" placeholder="Spiele suchen …" aria-label="Spiele durchsuchen">
       <select id="gameStatusFilter" aria-label="Spielstatus" class="btn">
         <option value="all">Alle Status</option>
         <option value="bevorstehend">Bevorstehend</option>
@@ -833,16 +983,21 @@ html:has(#gameDlg[open]){overflow:hidden}
         <option value="pruefen">Import prüfen</option>
         <option value="abgesagt">Abgesagt</option>
       </select>
-      <button type="button" class="btn primary" id="addGame">+ Spiel hinzufügen</button>
-      <button type="button" class="btn" id="calcDayRoutes">Tagesrouten neu berechnen</button>
-      <button class="btn" onclick="autoCalculateVisibleRoutes()">km automatisch online berechnen</button>
-
+      <button type="button" class="btn primary" id="addGame" hidden>+ Spiel hinzufügen</button>
+      <details id="gameTrips">
+        <summary id="gameTripsToggle" class="btn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10 6 5a2 2 0 0 1 2-1h8a2 2 0 0 1 2 1l2 5M4 10h16l2 3v5H2v-5l2-3Zm0 8v2m16-2v2M6 14h2m8 0h2"/></svg>Fahrten<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="trip-options">
+          <button type="button" class="btn" id="calcDayRoutes"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5v6h6M3.3 10.5A9 9 0 1 1 5 18"/></svg>Tagesrouten neu berechnen</button>
+          <button type="button" class="btn" id="calcOnlineRoutes"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 6H18a3 3 0 0 1 0 6H6a3 3 0 0 0 0 6h10.5"/></svg>km automatisch online berechnen</button>
+          <small>Es gelten Saison, Jahr, Verband und Status. Die Suche und eingeklappte Monate schränken die Berechnung nicht ein.</small>
+        </div>
+      </details>
     </div>
-    <div class="game-view-controls"><div class="muted" id="gamesResultCount" aria-live="polite"></div><div class="game-view-toggle" role="group" aria-label="Darstellung der Spiele"><button type="button" class="btn" id="gamesTableView" aria-pressed="true">☷ Tabelle</button><button type="button" class="btn" id="gamesCardView" aria-pressed="false">▦ Karten</button></div></div>
-    <div id="gameStatusSummary" class="status-summary" aria-label="Spielstatus Übersicht"></div>
+    <div id="gameStatusSummary" class="status-summary" role="group" aria-label="Nach Spielstatus filtern"></div>
     <div id="gamesCards" class="games-cards" hidden></div>
-    <div class="tablewrap games-table"><table>
-      <thead><tr><th>Datum</th><th>Uhrzeit</th><th>Verband</th><th>Spiel</th><th>Liga / Funktion</th><th>Status</th><th>Halle</th><th class="right">Regel</th><th class="right">Tatsächlich</th><th class="right">km</th><th></th></tr></thead>
+    <div class="tablewrap games-table"><table aria-label="Spiele nach Monat">
+      <colgroup><col class="g-when"><col><col class="g-league"><col class="g-state"><col class="g-standard"><col class="g-actual"><col class="g-distance"><col class="g-actions"></colgroup>
+      <thead><tr><th>Termin</th><th>Spiel &amp; Halle</th><th>Liga &amp; Funktion</th><th>Status</th><th class="right">Regel</th><th class="right">Tatsächlich</th><th class="right">km</th><th class="actions-heading">Aktionen</th></tr></thead>
       <tbody id="gamesBody"></tbody>
     </table></div>
 
@@ -1067,7 +1222,7 @@ html:has(#gameDlg[open]){overflow:hidden}
 <div id="teamAliasList" style="margin-top:8px"></div>
 </div>
 </div></div></div></div></section>
-  <div class="muted" style="text-align:center;margin:22px 0 8px">Schiedsrichter-Verwaltung 7.6.1 PWA · lokal + optional verschlüsselte Konto-Anmeldung für Cloud-Sync</div>
+  <div class="muted" style="text-align:center;margin:22px 0 8px">Schiedsrichter-Verwaltung 7.7.0 PWA · lokal + optional verschlüsselte Konto-Anmeldung für Cloud-Sync</div>
 </div>
 
 <div id="statusUndo" hidden>
@@ -2224,19 +2379,24 @@ function refreshSeasonOptions(){
  const years=[...new Set(state.games.map(g=>(g.date||'').slice(0,4)).filter(Boolean))].sort((a,b)=>Number(b)-Number(a));
  ['dashYear','gameYearFilter','taxYear','reportYear'].forEach(id=>{const el=$(id),v=el.value||'all';el.innerHTML='<option value="all">Alle Kalenderjahre</option>'+years.map(y=>`<option>${y}</option>`).join('');if([...el.options].some(o=>o.value===v))el.value=v})
 }
-function filteredGames(forDash=false){
+// Der Zeitraum eines Spiels und seine Importprüfung können sich überschneiden.
+function gameMatchesStatus(g,status){
+ if(status==='all')return true;
+ if(g.cancelled)return status==='abgesagt';
+ if(status==='abgesagt')return false;
+ if(status==='pruefen')return !!g.needsReview;
+ if(status==='bevorstehend')return !hasEnded(g);
+ const billing=g.billingStatus||'offen';
+ if(status==='offen')return !g.needsReview&&billing==='offen'&&hasEnded(g);
+ return billing===status;
+}
+function filteredGames(forDash=false,status=forDash?'all':$('gameStatusFilter').value){
  const sf=$(forDash?'dashSeason':'gameSeasonFilter').value, yf=$(forDash?'dashYear':'gameYearFilter').value, af=$(forDash?'dashAssoc':'gameAssocFilter').value;
- const st=forDash?'all':($('gameStatusFilter')?$('gameStatusFilter').value:'all');
- return state.games.filter(g=>{
-   const base=(sf==='all'||seasonFromDate(g.date)===sf)&&(yf==='all'||(g.date||'').slice(0,4)===yf)&&(af==='all'||g.assoc===af);
-   if(!base)return false;
-   if(st==='all')return true;
-   if(st==='abgesagt')return !!g.cancelled;
-   if(st==='pruefen')return !g.cancelled&&!!g.needsReview;
-   if(st==='bevorstehend')return !g.cancelled&&!g.needsReview&&(g.billingStatus||'offen')==='offen'&&!hasEnded(g);
-   if(st==='offen')return !g.cancelled&&!g.needsReview&&(g.billingStatus||'offen')==='offen'&&hasEnded(g);
-   return !g.cancelled&&(g.billingStatus||'offen')===st;
- });
+ return state.games.filter(g=>
+   (sf==='all'||seasonFromDate(g.date)===sf)&&
+   (yf==='all'||(g.date||'').slice(0,4)===yf)&&
+   (af==='all'||g.assoc===af)&&gameMatchesStatus(g,status)
+ );
 }
 function gameCount(n,singular='Spiel',plural='Spiele'){
  return n+' '+(n===1?singular:plural);
@@ -2393,13 +2553,25 @@ function visualGameStatus(g){
  if(hasEnded(g))return {key:'due',label:'Vergangen · offen'};
  return {key:'upcoming',label:'Bevorstehend'};
 }
-function renderGameStatusSummary(){
- const sf=$('gameSeasonFilter').value,yf=$('gameYearFilter').value,af=$('gameAssocFilter').value;
- const base=state.games.filter(g=>(sf==='all'||seasonFromDate(g.date)===sf)&&(yf==='all'||(g.date||'').slice(0,4)===yf)&&(af==='all'||g.assoc===af));
- const c={upcoming:0,due:0,billed:0,paid:0,review:0};base.forEach(g=>{const k=visualGameStatus(g).key;if(c[k]!=null)c[k]++;if(g.needsReview&&!g.cancelled&&k!=='review')c.review++});
- const el=$('gameStatusSummary');if(!el)return;
- el.innerHTML=`<button class="status-chip" data-kind="upcoming" data-filter="bevorstehend">Bevorstehend <strong>${c.upcoming}</strong></button><button class="status-chip" data-kind="due" data-filter="offen">Vergangen · offen <strong>${c.due}</strong></button><button class="status-chip" data-kind="billed" data-filter="abgerechnet">Abgerechnet <strong>${c.billed}</strong></button><button class="status-chip" data-kind="paid" data-filter="bezahlt">Bezahlt <strong>${c.paid}</strong></button><button class="status-chip" data-kind="review" data-filter="pruefen">Import prüfen <strong>${c.review}</strong></button>`;
- el.querySelectorAll('[data-filter]').forEach(b=>{b.setAttribute('aria-pressed',String($('gameStatusFilter').value===b.dataset.filter));b.onclick=()=>{$('gameStatusFilter').value=$('gameStatusFilter').value===b.dataset.filter?'all':b.dataset.filter;renderGames()}});
+const gameFilterOptions=[
+ ['upcoming','bevorstehend','Bevorstehend','<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M7 14h2m3 0h2m-7 3h2"/></svg>','Alle kommenden Spiele einschließlich ungeprüfter Importe'],
+ ['due','offen','Vergangen · offen','<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>','Vergangene Spiele, die noch abzurechnen sind'],
+ ['billed','abgerechnet','Abgerechnet','<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21V3Zm4 5h6m-6 4h4"/></svg>','Abgerechnet, Zahlung steht noch aus'],
+ ['paid','bezahlt','Bezahlt','<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>','Bereits bezahlte Spiele'],
+ ['review','pruefen','Import prüfen','<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7.5 10.5l2 2 3.8-4"/></svg>','Alle Spiele mit ungeprüftem Import, auch bevorstehende Spiele']
+];
+function renderGameStatusSummary(base){
+ const el=$('gameStatusSummary'),select=$('gameStatusFilter');
+ el.innerHTML=gameFilterOptions.map(([kind,filter,label,icon,title])=>{
+   const n=base.filter(g=>gameMatchesStatus(g,filter)).length;
+   return `<button type="button" class="status-chip" data-kind="${kind}" data-filter="${filter}" title="${title}" aria-pressed="${select.value===filter}"><span class="game-symbol">${icon}</span><span>${label}</span><strong>${n}</strong></button>`;
+ }).join('');
+ el.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{
+   select.value=select.value===b.dataset.filter?'all':b.dataset.filter;
+   renderGames();
+   const active=[...el.querySelectorAll('[data-filter]')].find(x=>x.dataset.filter===b.dataset.filter);
+   active?.focus({preventScroll:true});
+ });
 }
 function currentGameView(){try{return localStorage.getItem('sr_game_view_v704')==='cards'?'cards':'table'}catch(e){return 'table'}}
 function setGameView(view){
@@ -2418,40 +2590,154 @@ function gameLeagueCell(g){
  const assignment=gameAssignment(g);
  return escapeHtml(g.league||'Liga noch offen')+(assignment?'<div class="muted">'+escapeHtml(assignment)+'</div>':'');
 }
-function renderGameCards(list){
- const el=$('gamesCards');if(!el)return;
- el.replaceChildren();
- if(!list.length){const empty=document.createElement('div');empty.className='game-card-empty';empty.textContent='Keine Spiele für diese Filter gefunden.';el.append(empty);return}
- list.forEach(g=>{
-  const h=state.halls.find(x=>x.id===g.hallId),vs=visualGameStatus(g);
-  const card=document.createElement('article');card.className='game-card';card.dataset.gameId=String(g.id);card.dataset.status=vs.key;
-  const top=document.createElement('div');top.className='game-card-top';
-  const date=document.createElement('span');date.className='game-card-date';date.textContent=[(g.date||'').split('-').reverse().join('.'),g.start||''].filter(Boolean).join(' · ');
-  const badge=document.createElement('span');badge.className='status-badge '+vs.key;badge.textContent=vs.label;top.append(date,badge);
-  if(g.needsReview&&vs.key!=='review'&&!g.cancelled){const review=document.createElement('span');review.className='status-badge review';review.textContent='Import prüfen';top.append(review)}
-  const title=document.createElement('div');title.className='game-card-title';title.textContent=(g.home||'Heimteam')+' – '+(g.away||'Gastteam');
-  const meta=document.createElement('div');meta.className='game-card-meta';meta.textContent=[g.assoc,g.league,gameAssignment(g),h?.name].filter(Boolean).join(' · ');
-  const moneyRow=document.createElement('div');moneyRow.className='game-card-money';const fee=document.createElement('strong');fee.textContent=displayActual(g);const km=document.createElement('span');km.className='game-card-meta';km.textContent=km1(g.km)+' km';moneyRow.append(fee,km);
-  const actions=document.createElement('div');actions.className='game-card-actions';
-  const primary=document.createElement('button');primary.type='button';primary.className='btn'+(g.needsReview?' review-action':'');primary.textContent=g.needsReview?'Jetzt prüfen':'Bearbeiten';primary.addEventListener('click',()=>openGame(g.id));actions.append(primary);
-  const invoice=document.createElement('button');invoice.type='button';invoice.className='btn';invoice.textContent='Rechnung';invoice.disabled=!invoiceReady(g);if(invoice.disabled)invoice.title='Bitte zuerst Pflichtangaben ergänzen.';invoice.addEventListener('click',()=>printInvoice(g.id));actions.append(invoice);
-  const more=document.createElement('button');more.className='btn more-action';more.type='button';more.textContent='⋯';more.setAttribute('aria-label','Weitere Aktionen');more.onclick=()=>openActions(g.id);actions.append(more);
-  const hint=gameHint(g);
-  if(hint){const info=document.createElement('small');info.className='game-hint'+(g.billingStatus==='abgerechnet'?' bill-text':'');info.textContent=hint;moneyRow.insertBefore(info,km)}
-  card.append(top,title,meta,moneyRow,actions);el.append(card);
- });
+// Beide Ansichten verwenden dieselben Gruppen. Der Zustand gehört nur zur Ansicht.
+const gameMonthChoices=new Map();
+let gameMonthScope='';
+const gameDayFormat=new Intl.DateTimeFormat('de-DE',{weekday:'short',day:'2-digit',month:'2-digit'});
+const gameMonthFormat=new Intl.DateTimeFormat('de-DE',{month:'long',year:'numeric'});
+function gameMonthKey(g){
+ const value=String(g.date||'').slice(0,7);
+ return /^\d{4}-(0[1-9]|1[0-2])$/.test(value)?value:'undated';
+}
+function gameFilterScope(){
+ return JSON.stringify(['gameSeasonFilter','gameYearFilter','gameAssocFilter','gameStatusFilter','gameSearch'].map(id=>$(id).value));
+}
+function resetGameMonths(){
+ gameMonthChoices.clear();
+ gameMonthScope=gameFilterScope();
+}
+function groupGamesByMonth(list,showMatches){
+ if(gameMonthScope!==gameFilterScope())resetGameMonths();
+ const groups=new Map(),current=localIsoDate().slice(0,7);
+ for(const game of list){
+   const key=gameMonthKey(game);
+   if(!groups.has(key)){
+     const label=key==='undated'?'Ohne Datum':gameMonthFormat.format(new Date(key+'-01T12:00:00'));
+     const expanded=gameMonthChoices.get(key)??(showMatches||key>=current||groups.size===0);
+     groups.set(key,{key,label,expanded,games:[]});
+   }
+   groups.get(key).games.push(game);
+ }
+ return [...groups.values()];
+}
+function toggleGameMonth(key,expanded){
+ gameMonthChoices.set(key,expanded);
+ for(const root of [$('gamesBody'),$('gamesCards')]){
+   for(const button of root.querySelectorAll('[data-month-toggle]')){
+     if(button.dataset.monthToggle===key)button.setAttribute('aria-expanded',String(expanded));
+   }
+   for(const row of root.querySelectorAll('[data-game-month]')){
+     if(row.dataset.gameMonth===key)row.hidden=!expanded;
+   }
+ }
+}
+function gameMonthHeading(group){
+ const {key,label,expanded,games}=group;
+ const marks=[['billed','abgerechnet','Zahlung ausstehend','Zahlungen ausstehend'],['due','offen','offen','offen'],['review','pruefen','Import prüfen','Importe prüfen']].map(([tone,filter,one,many])=>{
+   const n=games.filter(g=>gameMatchesStatus(g,filter)).length;
+   return n?`<span data-kind="${tone}">${gameCount(n,one,many)}</span>`:'';
+ }).join('');
+ return `<button type="button" class="month-toggle" data-month-toggle="${key}" aria-expanded="${expanded}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg><strong>${label}</strong><span class="month-count">${gameCount(games.length)}</span>${marks?'<span class="month-tasks">'+marks+'</span>':''}</button>`;
+}
+function gameDateTile(g){
+ const d=new Date(String(g.date||'')+'T12:00:00'),time=g.start||g.time||'–';
+ const day=Number.isFinite(d.getTime())?gameDayFormat.format(d):'–';
+ return `<span class="dash-date-tile" title="${escapeHtml(deDate(g.date))} · ${escapeHtml(time)}"><span>${day}</span><b>${escapeHtml(time)}</b></span>`;
+}
+function gameListBadges(g,status){
+ const badges=[status];
+ if(status.key==='review'&&!hasEnded(g))badges.unshift({key:'upcoming',label:'Bevorstehend'});
+ if(g.needsReview&&!g.cancelled&&status.key!=='review')badges.push({key:'review',label:'Import prüfen'});
+ return badges.map(b=>`<span class="status-badge" data-kind="${b.key}">${b.label}</span>`).join('');
+}
+function gameListEntry(g,hall){
+ const status=visualGameStatus(g);
+ const review=g.needsReview&&!g.cancelled;
+ const name=(g.home||'Heimteam')+' – '+(g.away||'Gastteam');
+ const venue=hall?.name||'Halle offen',hint=gameHint(g);
+ const league=/^unbekannt\s*[–-]\s*prüfen$/i.test(g.league||'')?'Liga offen':g.league;
+ return {
+   g,status,name,venue,hint,league,review,date:gameDateTile(g),badges:gameListBadges(g,status),
+   showInvoice:invoiceReady(g),action:review?'Jetzt prüfen':'Bearbeiten',
+   icon:review?'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7.5 10.5l2 2 3.8-4"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 15 16 3a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1 1-6ZM14 5l5 5M14 21h7"/></svg>',actual:displayActual(g),
+   label:escapeHtml(name+' · '+deDate(g.date))
+ };
+}
+const invoiceListIcon='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm7 0v6h6M8 12h7m-7 4h5"/></svg>',moreListIcon='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g stroke="none" fill="currentColor"><circle cx="4.5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19.5" cy="12" r="1.8"/></g></svg>';
+function gameTableRow(item,group){
+ const {g,status,name,venue,hint,league,review,date,badges,showInvoice,action,icon,actual,label}=item;
+ const id=escapeHtml(JSON.stringify(g.id)??'null');
+ return `<tr data-game-id="${escapeHtml(g.id)}" data-game-month="${group.key}" data-kind="${status.key}"${group.expanded?'':' hidden'}>
+ <td>${date}</td>
+ <td class="game-teams"><strong>${escapeHtml(name)}</strong><div class="game-venue"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg><span>${escapeHtml(venue)}</span>${hint?`<small class="game-hint${status.key==='billed'?' bill-text':''}">${escapeHtml(hint)}</small>`:''}</div></td>
+ <td class="game-league">${g.assoc?`<span>${escapeHtml(g.assoc)} · </span>`:''}${gameLeagueCell({...g,league})}</td>
+ <td><div class="game-badges">${badges}</div></td>
+ <td class="right">${feePending(g)?'–':money(feeRule(g))}</td><td class="right"><strong>${actual}</strong></td><td class="right">${km1(g.km)}</td>
+ <td class="rowactions"><div class="game-actions-main">
+ <button type="button" class="btn ${review?'review-action':'edit-action'}" title="${action}" aria-label="${action} · ${label}" onclick="openGame(${id})">${icon}<span>${action}</span></button>
+ <button type="button" class="btn" aria-label="Rechnung · ${label}"${showInvoice?' title="Rechnung öffnen"':''} onclick="printInvoice(${id})"${showInvoice?'':' disabled title="Bitte zuerst Pflichtangaben ergänzen."'}>${invoiceListIcon}<span>Rechnung</span></button>
+ <button type="button" class="btn more-action" title="Weitere Aktionen" aria-label="Weitere Aktionen · ${label}" onclick="openActions(${id})">${moreListIcon}</button>
+ </div></td></tr>`;
+}
+function gameCard(item,group){
+ const {g,status,name,venue,hint,league,review,date,badges,showInvoice,action,icon,actual}=item;
+ const node=(type,cls,text)=>{const n=document.createElement(type);n.className=cls;if(text)n.textContent=text;return n};
+ const card=node('article','game-card');
+ card.dataset.gameId=String(g.id);card.dataset.kind=status.key;card.dataset.gameMonth=group.key;card.hidden=!group.expanded;
+ const top=node('div','game-card-top');
+ const when=node('div','game-card-date');when.innerHTML=date;
+ const copy=node('div','game-card-copy');
+ copy.append(node('strong','game-card-title',name),node('div','game-card-meta',[g.assoc,league,gameAssignment(g),venue].filter(Boolean).join(' · ')));
+ top.append(when,copy);
+ const details=node('div','game-card-details'),markers=node('div','game-badges');
+ markers.innerHTML=badges;
+ details.append(markers,node('span','game-card-meta',km1(g.km)+' km'),node('strong','',actual));
+ const actions=node('div','game-card-actions');
+ function button(cls,text,symbol,run){
+   const b=node('button','btn '+cls,text);b.type='button';
+   const glyph=node('span','game-action-symbol');glyph.innerHTML=symbol;b.insertBefore(glyph,b.firstChild);
+   b.setAttribute('aria-label',(text||'Weitere Aktionen')+' · '+name+' · '+deDate(g.date));
+   b.addEventListener('click',run);actions.append(b);return b;
+ }
+ button(review?'review-action':'edit-action',action,icon,()=>openGame(g.id));
+ const invoice=button('','Rechnung',invoiceListIcon,()=>printInvoice(g.id));
+ invoice.disabled=!showInvoice;if(!showInvoice)invoice.title='Bitte zuerst Pflichtangaben ergänzen.';
+ button('more-action','',moreListIcon,()=>openActions(g.id));
+ card.append(top,details);
+ if(hint)card.append(node('small','game-hint'+(status.key==='billed'?' bill-text':''),hint));
+ card.append(actions);return card;
 }
 function renderGames(){
- const q=($('gameSearch')?.value||'').toLocaleLowerCase('de').trim();
- const list=filteredGames(false).filter(g=>!q||[g.home,g.away,g.league,g.assoc,g.date,state.halls.find(h=>h.id===g.hallId)?.name].some(v=>String(v||'').toLocaleLowerCase('de').includes(q))).sort((a,b)=>b.date.localeCompare(a.date)||(b.start||'').localeCompare(a.start||''));
- $('gamesBody').innerHTML=list.map(g=>{const h=state.halls.find(x=>x.id===g.hallId),vs=visualGameStatus(g);return `<tr data-game-id="${g.id}" class="game-row-${vs.key}">
- <td>${g.date.split('-').reverse().join('.')}</td><td>${g.start||'–'}</td><td>${g.assoc}</td><td><strong>${escapeHtml(g.home)} – ${escapeHtml(g.away)}</strong>${gameHint(g)?`<small class="game-hint${g.billingStatus==='abgerechnet'?' bill-text':''}">${escapeHtml(gameHint(g))}</small>`:''}${g.cancelled?'<div class="muted">abgesagt</div>':''}</td>
- <td>${gameLeagueCell(g)}</td><td><span class="status-badge ${vs.key}">${vs.label}</span>${g.needsReview&&vs.key!=='review'&&!g.cancelled?'<br><span class="status-badge review">Import prüfen</span>':''}</td><td>${h?h.name:'–'}</td>
- <td class="right">${feePending(g)?'–':money(feeRule(g))}</td><td class="right"><strong>${displayActual(g)}</strong></td><td class="right">${km1(g.km)}</td>
- <td class="rowactions"><div class="game-actions-main"><button class="btn ${g.needsReview?'review-action':''}" onclick="openGame(${g.id})">${g.needsReview?'Jetzt prüfen':'Bearbeiten'}</button><button class="btn" onclick="printInvoice(${g.id})"${invoiceReady(g)?'':' disabled title="Bitte zuerst Pflichtangaben ergänzen."'}>Rechnung</button><button type="button" class="btn more-action" aria-label="Weitere Aktionen" onclick="openActions(${g.id})">⋯</button></div></td></tr>`}).join('');
- renderGameStatusSummary();
- renderGameCards(list);
- const count=$('gamesResultCount');if(count)count.textContent=gameCount(list.length)+' angezeigt';
+ const q=$('gameSearch').value.toLocaleLowerCase('de').trim(),status=$('gameStatusFilter').value;
+ const halls=new Map(state.halls.map(h=>[String(h.id),h]));
+ const hall=g=>halls.get(String(g.hallId));
+ const base=filteredGames(false,'all').filter(g=>!q||[g.home,g.away,g.league,g.assoc,g.date,deDate(g.date),hall(g)?.name].some(v=>String(v||'').toLocaleLowerCase('de').includes(q)));
+ const list=base.filter(g=>gameMatchesStatus(g,status)).sort((a,b)=>String(b.date||'').localeCompare(a.date||'')||(b.start||'').localeCompare(a.start||''));
+ const groups=groupGamesByMonth(list,!!q||status!=='all');
+ const cards=$('gamesCards'),body=$('gamesBody'),rows=[];
+ cards.replaceChildren();
+ for(const group of groups){
+   const heading=gameMonthHeading(group);
+   rows.push(`<tr class="month-row"><td colspan="8">${heading}</td></tr>`);
+   const header=document.createElement('div');header.className='month-row';header.innerHTML=heading;cards.append(header);
+   for(const g of group.games){
+     const item=gameListEntry(g,hall(g));
+     rows.push(gameTableRow(item,group));cards.append(gameCard(item,group));
+   }
+ }
+ const empty='Keine Spiele für diese Filter gefunden.';
+ if(!groups.length){
+   rows.push(`<tr><td class="game-empty" colspan="8">${empty}</td></tr>`);
+   const info=document.createElement('div');info.className='game-empty';info.textContent=empty;cards.append(info);
+ }
+ body.innerHTML=rows.join('');
+ for(const root of [body,cards]){
+   root.querySelectorAll('[data-month-toggle]').forEach(button=>{
+     button.onclick=()=>toggleGameMonth(button.dataset.monthToggle,button.getAttribute('aria-expanded')!=='true');
+   });
+ }
+ renderGameStatusSummary(base);
+ $('gamesResultCount').textContent=gameCount(list.length)+' angezeigt';
  setGameView(currentGameView());
  renderDays();
 }
@@ -2901,7 +3187,7 @@ async function synchronizeEasyRef(automatic=false){
 $('syncEasyRef').onclick=()=>synchronizeEasyRef(false);
 window.printInvoice=function(id){
  const g=state.games.find(x=>x.id===id);if(!g||!invoiceReady(g))return;
- try{sessionStorage.setItem('sr_invoice_return',JSON.stringify({gameId:id,scrollY:window.scrollY,ts:Date.now(),
+ try{sessionStorage.setItem('sr_invoice_return',JSON.stringify({gameId:id,scrollY:window.scrollY,ts:Date.now(),monthChoices:[...gameMonthChoices],
    filters:Object.fromEntries(['gameSeasonFilter','gameYearFilter','gameAssocFilter','gameStatusFilter','gameSearch'].map(key=>[key,$(key).value]))}));}catch(e){}
  const p=state.personal||{},h=state.halls.find(x=>x.id===g.hallId);
  const {invKm,travel,fee,hotel,other,total}=invoiceParts(g);
@@ -3146,6 +3432,14 @@ function restoreInvoiceReturn(){
      const el=$(id),value=r.filters[id];
      if(typeof value==='string'&&(id==='gameSearch'||[...el.options].some(o=>o.value===value)))el.value=value;
    }
+   resetGameMonths();
+   if(Array.isArray(r.monthChoices)){
+     for(const pair of r.monthChoices){
+       if(Array.isArray(pair)&&typeof pair[1]==='boolean')gameMonthChoices.set(pair[0],pair[1]);
+     }
+   }
+   const target=state.games.find(g=>String(g.id)===String(r.gameId));
+   if(target)gameMonthChoices.set(gameMonthKey(target),true);
    renderGames();
  }
  requestAnimationFrame(()=>requestAnimationFrame(()=>{const row=[...document.querySelectorAll('[data-game-id]')].find(el=>el.dataset.gameId===String(r.gameId)&&el.getClientRects().length);if(row)row.scrollIntoView({block:'center'});else if(Number.isFinite(r.scrollY))window.scrollTo(0,r.scrollY)}));
@@ -3164,7 +3458,18 @@ $('appearanceMode').addEventListener('change',e=>applyAppearance(e.target.value)
 $('addGameTop').addEventListener('click',()=>openGame());
 showHashView();
 $('autoGeocodeHalls').onclick=geocodeAllHalls;$('resetGeoCache').onclick=resetGeoCache;$('autoRouteVisible').onclick=autoCalculateVisibleRoutes;$('runSelfCheck').onclick=runSelfCheck;
-$('calcDayRoutes').onclick=calculateFilteredDayRoutes;
+const gameTrips=$('gameTrips');
+function closeGameTrips(focus=false){
+ if(!gameTrips.open)return;
+ gameTrips.open=false;
+ if(focus)$('gameTripsToggle').focus({preventScroll:true});
+}
+$('calcDayRoutes').onclick=()=>{closeGameTrips(true);calculateFilteredDayRoutes()};
+$('calcOnlineRoutes').onclick=()=>{closeGameTrips(true);return autoCalculateVisibleRoutes()};
+document.addEventListener('click',e=>{if(gameTrips.open&&!gameTrips.contains(e.target))closeGameTrips()});
+gameTrips.addEventListener('keydown',e=>{if(e.key==='Escape'&&gameTrips.open){e.preventDefault();closeGameTrips(true)}});
+gameTrips.addEventListener('focusout',e=>{if(e.relatedTarget&&!gameTrips.contains(e.relatedTarget))closeGameTrips()});
+window.addEventListener('hashchange',()=>closeGameTrips());
 ['statsSeasonFilter','statsYearFilter','statsAssocFilter','statsPeriodFilter','statsMonthlyMetric'].forEach(id=>{$(id).addEventListener('change',renderStatistics)});
 $('statsVenuesToggle')?.addEventListener('click',()=>{statsShowAllVenues=!statsShowAllVenues;renderStatistics()});
 $('reportSeason').onchange=()=>{renderReport();renderStatistics()};$('reportYear').onchange=()=>{renderReport();renderStatistics()};$('reportAssoc').onchange=()=>{renderReport();renderStatistics()};$('exportGamesCsv').onclick=exportGamesCsv;
@@ -3627,7 +3932,7 @@ setTimeout(async()=>{await cloudStartupSync();if(!billingReady){billingReady=tru
 <script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=7.6.1', {updateViaCache:'none'}).then(reg => reg.update()).catch(err => console.warn('Service Worker:', err));
+    navigator.serviceWorker.register('./sw.js?v=7.7.0', {updateViaCache:'none'}).then(reg => reg.update()).catch(err => console.warn('Service Worker:', err));
   });
 }
 (() => {
