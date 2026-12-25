@@ -61,21 +61,7 @@ dialog{background:var(--card);color:var(--text);max-height:94dvh;overflow:auto}d
 @media(max-width:900px){.hero-grid,.report-status-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.overview-split{grid-template-columns:1fr}}
 @media(max-width:480px){.hero-grid,.report-status-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.metric-card .metric-value{font-size:22px}}
 
-/* Monatsentwicklung: hervorgehobene, farbcodierte Visualisierung */
-.stats-monthly-card{margin-bottom:14px;border:1px solid var(--border,#d6dfeb);box-shadow:0 6px 24px rgba(23,45,80,.05)}
-.stats-monthly-card .sectiontitle{font-size:1.35rem}
-.stats-monthly-legend{display:flex;flex-wrap:wrap;gap:15px;margin:14px 0 20px;font-size:.85rem;color:var(--muted,#64748b)}
-.stats-monthly-legend span{display:inline-flex;align-items:center;gap:7px}
-.legend-dot{width:10px;height:10px;border-radius:50%;display:inline-block}
-.legend-fees{background:#16a34a}.legend-games{background:#2563eb}.legend-km{background:#ea8b23}
-.stats-monthly-card .stats-bars{display:grid;gap:18px}
-.stats-monthly-card .monthly-row{grid-template-columns:90px minmax(0,1fr) 145px;gap:15px;align-items:center}
-.stats-monthly-card .stats-track{height:16px;border-radius:10px;overflow:hidden;background:rgba(130,148,175,.14)}
-.stats-monthly-card .monthly-fill{height:100%;border-radius:10px;background:linear-gradient(90deg,#16a34a,#42c891)}
-#statsMonthly[data-metric="games"] .monthly-fill{background:linear-gradient(90deg,#2563eb,#6aa5ff)}
-#statsMonthly[data-metric="km"] .monthly-fill{background:linear-gradient(90deg,#d97706,#f5b34d)}
-.stats-monthly-card .monthly-row strong{text-align:right;font-variant-numeric:tabular-nums}
-@media(max-width:620px){.stats-monthly-card .monthly-row{grid-template-columns:64px minmax(0,1fr) 100px;gap:8px}.stats-monthly-card .monthly-row strong{font-size:.8rem}}
+
 .fee-season-field{display:block;min-width:225px;margin:0}.fee-season-field select{margin-top:9px;margin-left:10px}.fees-topline{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.fees-topline .sectiontitle{margin:0}.fees-picker{margin-left:auto;padding-left:12px}.fees-info{margin-top:14px;border:1px solid var(--border);border-radius:11px;padding:11px 13px}.fees-info summary{cursor:pointer;font-weight:600;font-size:14px}.fees-actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px}.fees-actions .btn:last-child{margin-left:auto}#feeGroups .seasonhead{margin-top:18px}@media(max-width:560px){.fees-picker{margin-left:0;padding-left:0;width:100%}.fee-season-field{width:100%}.fees-actions .btn{flex:1 1 auto}}
 </style>
 
@@ -119,15 +105,8 @@ dialog{background:var(--card);color:var(--text);max-height:94dvh;overflow:auto}d
 @media(max-width:850px){.dash-action-grid{grid-template-columns:1fr}.dash-month-table{font-size:12px}}
 </style>
 
-<style id="v705-finance">
-.finance-panels{display:grid;grid-template-columns:1.35fr 1fr;gap:12px;margin-top:12px;align-items:stretch}
-.finance-month-bars{display:grid;gap:12px}.finance-month-row{display:grid;grid-template-columns:94px minmax(0,1fr) 100px;align-items:center;gap:10px;font-size:13px}
-.finance-month-row .finance-label{color:var(--muted)}.finance-month-row strong{text-align:right;font-variant-numeric:tabular-nums}
-.finance-track{height:12px;border-radius:999px;overflow:hidden;background:var(--bg)}.finance-fill{height:100%;background:#6b9bf4;border-radius:999px;min-width:0}
-.finance-payment-track{display:flex;height:18px;border-radius:999px;background:var(--bg);overflow:hidden}.finance-payment-paid{background:#2eae81;height:100%}.finance-payment-open{background:#e6a34b;height:100%}
-.finance-legend{display:flex;flex-wrap:wrap;gap:15px;margin-top:13px;font-size:13px}.finance-legend span{display:inline-flex;align-items:center;gap:6px}.finance-dot{width:9px;height:9px;border-radius:50%;display:inline-block}
-@media(max-width:850px){.finance-panels{grid-template-columns:1fr}}@media(max-width:480px){.finance-month-row{grid-template-columns:66px minmax(0,1fr) 85px;gap:7px;font-size:12px}}
-</style><style id="v706-polish">.association-breakdown{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.association-card{display:grid;gap:6px;padding:17px;border:1px solid var(--border);border-radius:13px}.association-card strong{font-size:17px}.association-card span,.association-card small{color:var(--muted)}.association-card b{font-size:25px;font-variant-numeric:tabular-nums}.overview-split{align-items:start}.overview-split>.card{align-self:start}#taxDetails>div{max-width:none!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 26px!important}@media(max-width:650px){.association-breakdown{grid-template-columns:1fr}#taxDetails>div{grid-template-columns:1fr}}</style><style id="v710-design">.top{gap:9px;padding:10px;border:1px solid var(--border);border-radius:16px;background:var(--card)}.top .navlink{font-weight:650}.top>button:last-child{margin-left:auto}.stats-bars{display:grid;gap:13px}.stats-row{display:grid;grid-template-columns:minmax(85px,150px) minmax(80px,1fr) 40px;gap:14px;align-items:center;font-size:14px}.stats-row strong{text-align:right}.stats-track{height:12px;background:var(--tablehead);border-radius:999px;overflow:hidden}.stats-fill{height:100%;background:var(--accent);border-radius:999px}.dash-todo-empty{min-height:0!important}.dash-todo-empty .dash-link{display:none}.dash-action-grid:has(.dash-todo-empty){align-items:start}.dash-action-grid:has(.dash-todo-empty) .dash-todo-card{align-self:start}@media(max-width:760px){.top{position:sticky;top:0;overflow-x:auto;flex-wrap:nowrap}.top .navlink{white-space:nowrap;flex:none}.top>button:last-child{margin-left:0;flex:none}.stats-row{grid-template-columns:90px minmax(60px,1fr) 30px;gap:8px}}</style><style id="v720-stats-nav">.nav-icon{width:19px;height:19px;flex:none}.top .navlink{gap:8px}.top .navlink.active{box-shadow:0 2px 8px #155eef22}.stats-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stats-detail-row{display:grid;gap:7px}.stats-detail-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:14px}.stats-detail-top span{color:var(--muted);white-space:nowrap}.stats-detail-sub{font-size:12px}.stats-titleline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.stats-titleline .sectiontitle{margin:0 0 5px}.stats-titleline select{min-width:135px}.stats-kpis .big{font-size:clamp(19px,2.3vw,27px)}#statsMonthly .stats-row{grid-template-columns:90px minmax(70px,1fr) 110px}#statsMonthly .stats-row strong{font-size:13px}@media(max-width:720px){.stats-panels{grid-template-columns:1fr}.top .navlink{gap:6px;padding:9px 11px}.nav-icon{width:17px;height:17px}#statsMonthly .stats-row{grid-template-columns:70px minmax(60px,1fr) 90px}}@media(max-width:420px){.top .navlink{flex-direction:column;gap:3px;font-size:11px;padding:7px 9px}.nav-icon{width:19px;height:19px}}</style><style id="v722-statistics">
+
+<style id="v706-polish">.association-breakdown{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.association-card{display:grid;gap:6px;padding:17px;border:1px solid var(--border);border-radius:13px}.association-card strong{font-size:17px}.association-card span,.association-card small{color:var(--muted)}.association-card b{font-size:25px;font-variant-numeric:tabular-nums}.overview-split{align-items:start}.overview-split>.card{align-self:start}#taxDetails>div{max-width:none!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 26px!important}@media(max-width:650px){.association-breakdown{grid-template-columns:1fr}#taxDetails>div{grid-template-columns:1fr}}</style><style id="v710-design">.top{gap:9px;padding:10px;border:1px solid var(--border);border-radius:16px;background:var(--card)}.top .navlink{font-weight:650}.top>button:last-child{margin-left:auto}.stats-bars{display:grid;gap:13px}.stats-row{display:grid;grid-template-columns:minmax(85px,150px) minmax(80px,1fr) 40px;gap:14px;align-items:center;font-size:14px}.stats-row strong{text-align:right}.stats-track{height:12px;background:var(--tablehead);border-radius:999px;overflow:hidden}.stats-fill{height:100%;background:var(--accent);border-radius:999px}.dash-todo-empty{min-height:0!important}.dash-todo-empty .dash-link{display:none}.dash-action-grid:has(.dash-todo-empty){align-items:start}.dash-action-grid:has(.dash-todo-empty) .dash-todo-card{align-self:start}@media(max-width:760px){.top{position:sticky;top:0;overflow-x:auto;flex-wrap:nowrap}.top .navlink{white-space:nowrap;flex:none}.top>button:last-child{margin-left:0;flex:none}.stats-row{grid-template-columns:90px minmax(60px,1fr) 30px;gap:8px}}</style><style id="v720-stats-nav">.nav-icon{width:19px;height:19px;flex:none}.top .navlink{gap:8px}.top .navlink.active{box-shadow:0 2px 8px #155eef22}.stats-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stats-detail-row{display:grid;gap:7px}.stats-detail-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:14px}.stats-detail-top span{color:var(--muted);white-space:nowrap}.stats-detail-sub{font-size:12px}.stats-titleline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.stats-titleline .sectiontitle{margin:0 0 5px}.stats-titleline select{min-width:135px}.stats-kpis .big{font-size:clamp(19px,2.3vw,27px)}#statsMonthly .stats-row{grid-template-columns:90px minmax(70px,1fr) 110px}#statsMonthly .stats-row strong{font-size:13px}@media(max-width:720px){.stats-panels{grid-template-columns:1fr}.top .navlink{gap:6px;padding:9px 11px}.nav-icon{width:17px;height:17px}#statsMonthly .stats-row{grid-template-columns:70px minmax(60px,1fr) 90px}}@media(max-width:420px){.top .navlink{flex-direction:column;gap:3px;font-size:11px;padding:7px 9px}.nav-icon{width:19px;height:19px}}</style><style id="v722-statistics">
 .stats-incomplete-notice{margin:0 0 13px;padding:13px 16px;background:#fff8e9;border:1px solid #edcb84;color:#85550d;border-radius:12px;font-size:14px}
 .stats-incomplete-notice[hidden]{display:none}
 #statsAge .stats-fill{background:linear-gradient(90deg,#0d9488,#5ee0c5)}
@@ -135,49 +114,11 @@ dialog{background:var(--card);color:var(--text);max-height:94dvh;overflow:auto}d
 #statsSeason .stats-fill{background:linear-gradient(90deg,#2563eb,#70a5ff)}
 #statsVenues .stats-fill{background:linear-gradient(90deg,#ea8b23,#f6c46b)}
 </style><style id="v723-modern-stats">
-.stats-monthly-card{padding:22px!important}.stats-monthly-card .stats-track{height:24px!important;border-radius:8px!important}.stats-monthly-card .monthly-fill{border-radius:8px!important;min-width:2px}.stats-monthly-card .stats-bars{gap:14px}.stats-monthly-card .monthly-row{min-height:35px}.stats-monthly-card .stats-track{background:var(--tablehead)}
-.stats-donut-panel{display:grid;grid-template-columns:minmax(155px,.8fr) minmax(0,1.2fr);gap:22px;align-items:center;margin-top:16px}.stats-donut{width:min(100%,225px);aspect-ratio:1;border-radius:50%;margin:auto;position:relative;display:grid;place-items:center;background:var(--tablehead)}.stats-donut:before{content:"";position:absolute;inset:24%;background:var(--card);border-radius:50%}.stats-donut-center{z-index:1;display:grid;text-align:center;gap:2px}.stats-donut-center strong{font-size:clamp(24px,3vw,34px);font-weight:800;line-height:1}.stats-donut-center small{color:var(--muted);font-size:12px}.stats-donut-legend{display:grid;gap:12px;min-width:0}.stats-legend-row{display:grid;grid-template-columns:11px minmax(0,1fr) auto;gap:9px;align-items:center;font-size:13px}.stats-legend-row .dot{height:10px;width:10px;border-radius:50%}.stats-legend-row .value{font-weight:750;white-space:nowrap}.stats-legend-row .detail{grid-column:2/-1;color:var(--muted);font-size:11px;margin-top:-6px}.stats-season-chart{display:grid;gap:14px;margin-top:15px}.stats-season-row{display:grid;grid-template-columns:78px minmax(0,1fr) 125px;gap:12px;align-items:center}.stats-season-track{height:23px;background:var(--tablehead);border-radius:7px;overflow:hidden}.stats-season-fill{height:100%;background:linear-gradient(90deg,#2563eb,#7aabff);border-radius:7px}.stats-season-row .value{text-align:right;font-weight:750;font-size:13px}.stats-season-detail{grid-column:2/-1;color:var(--muted);font-size:12px;margin-top:-7px}.stats-venue-row{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center}.stats-venue-rank{display:grid;place-items:center;background:color-mix(in srgb,#f59e0b 12%,var(--card));color:#c26a0c;width:28px;height:28px;border-radius:9px;font-weight:800;font-size:12px}.stats-venue-main{display:grid;gap:7px;min-width:0}.stats-venue-name{font-weight:750;font-size:14px;overflow-wrap:anywhere}.stats-venue-track{height:10px;background:var(--tablehead);border-radius:99px;overflow:hidden}.stats-venue-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#ea8b23,#f6c46b)}.stats-venue-meta{text-align:right;font-weight:750;font-size:13px}.stats-venue-detail{color:var(--muted);font-size:12px;font-weight:400;margin-top:4px}.stats-venue-row+.stats-venue-row{padding-top:13px;border-top:1px solid var(--border)}
-@media(max-width:1150px){.stats-donut-panel{grid-template-columns:1fr}.stats-donut{max-width:175px}.stats-donut-legend{grid-template-columns:1fr}}@media(max-width:650px){.stats-monthly-card{padding:15px!important}.stats-season-row{grid-template-columns:64px minmax(0,1fr) 90px;gap:8px}.stats-season-row .value{font-size:11px}.stats-donut{max-width:155px}.stats-venue-row{gap:7px}}
-</style><style id="v724-finance-refresh">
-#report .finance-kpis{margin-top:14px}
-#report .finance-kpi{--kpi-color:#2563eb;padding:18px 17px 19px;border-color:var(--border);background:var(--card)}
-#report .finance-kpi::after{content:"";display:block;width:42%;height:4px;background:var(--kpi-color);border-radius:999px;margin-top:14px}
-#report .finance-kpi-green{--kpi-color:#16a34a}#report .finance-kpi-teal{--kpi-color:#0d9488}#report .finance-kpi-orange{--kpi-color:#f59e0b}#report .finance-kpi-blue{--kpi-color:#2563eb}
-#report .finance-kpi-top{display:flex;align-items:center;justify-content:space-between;gap:9px}#report .finance-kpi-top>span{display:grid;place-items:center;width:27px;height:27px;border-radius:9px;background:color-mix(in srgb,var(--kpi-color) 12%,var(--card));color:var(--kpi-color);font-size:16px;font-weight:800}
-#report .finance-kpi .metric-value{font-size:clamp(21px,2.4vw,29px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-#report .finance-panels{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
-#report .finance-month-bars{gap:15px}#report .finance-month-row{grid-template-columns:76px minmax(0,1fr) 110px;gap:12px;min-height:27px}#report .finance-month-row strong{font-size:13px}
-#report .finance-track{height:16px;background:var(--tablehead)}#report .finance-fill{background:linear-gradient(90deg,#16a34a,#4acb94);border-radius:999px}
-#report .finance-payment-track{height:22px;background:var(--tablehead)}#report .finance-payment-paid{background:linear-gradient(90deg,#0d9488,#3fc5aa)}#report .finance-payment-open{background:linear-gradient(90deg,#e99028,#f5b65e)}
-#report .finance-payment-card .finance-legend{margin-top:18px;gap:12px 18px}#report .finance-payment-card .finance-dot{width:10px;height:10px}
-#report .finance-assoc-section .association-card{border-radius:14px;position:relative;overflow:hidden;padding:18px}#report .finance-assoc-section .association-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#2563eb}#report .finance-assoc-section .association-card:nth-child(2)::before{background:#0d9488}
-#report .finance-status-section .status-stat{border-radius:13px;padding:15px}#report .finance-status-section .status-stat:nth-child(1){border-top:3px solid #2563eb}#report .finance-status-section .status-stat:nth-child(2){border-top:3px solid #f59e0b}#report .finance-status-section .status-stat:nth-child(3){border-top:3px solid var(--bill)}#report .finance-status-section .status-stat:nth-child(4){border-top:3px solid #16a34a}
-#report .finance-table-details{padding:0;overflow:hidden}#report .finance-table-details>summary{display:flex;align-items:center;gap:12px;cursor:pointer;padding:20px 18px;font-weight:750;font-size:18px;list-style:none}#report .finance-table-details>summary::-webkit-details-marker{display:none}#report .finance-table-details>summary:after{content:"⌄";margin-left:auto;font-size:24px;font-weight:400;color:var(--muted);transition:transform .15s}#report .finance-table-details[open]>summary:after{transform:rotate(180deg)}#report .finance-table-details>summary small{font-size:12px;font-weight:400;color:var(--muted)}#report .finance-table-details>.tablewrap{margin:0 18px 18px}#report .finance-table-details[open]>summary{border-bottom:1px solid var(--border);margin-bottom:14px}
-@media(max-width:900px){#report .finance-panels{grid-template-columns:1fr}}@media(max-width:580px){#report .finance-month-row{grid-template-columns:58px minmax(0,1fr) 90px;gap:7px}#report .finance-table-details>summary{flex-wrap:wrap}#report .finance-table-details>summary small{flex-basis:100%;order:2}}
-</style><style id="v725-finance-games">
-/* Finanzen: Zahlungsanteile ohne Leerräume und Status kompakt */
-#report .finance-payment-card{display:flex;flex-direction:column}
-#report .finance-payment-card #repPaymentVisual{flex:1;display:flex;align-items:center}
-#report .finance-payment-visual{display:grid;grid-template-columns:156px minmax(0,1fr);gap:24px;align-items:center;width:100%;padding:4px 0}
-#report .finance-payment-donut{width:154px;height:154px;border-radius:50%;display:grid;place-items:center;position:relative;background:conic-gradient(#16a34a 0 var(--paid-percent),var(--bill) var(--paid-percent) var(--invoiced-end),#ea8b23 var(--invoiced-end) 100%)}
-#report .finance-payment-donut:before{content:"";position:absolute;inset:24px;border-radius:50%;background:var(--card)}
-#report .finance-payment-center{z-index:1;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
-#report .finance-payment-center strong{font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
-#report .finance-payment-center small{color:var(--muted);font-size:12px}
-#report .finance-payment-legend{display:grid;gap:12px}
-#report .finance-payment-legend-row{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px}
-#report .finance-payment-legend-row span{display:inline-flex;align-items:center;gap:8px;color:var(--muted)}
-#report .finance-payment-legend-row strong{font-variant-numeric:tabular-nums;white-space:nowrap}
-#report .finance-payment-legend-row i{width:10px;height:10px;flex:none;border-radius:50%}
-#report .finance-payment-note{font-size:12px}
-#report .finance-status-section .report-status-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-#report .finance-status-section .status-stat{padding:10px 12px;border-radius:11px;background:var(--bg)}
-#report .finance-status-section .status-stat .n{font-size:19px}
-#report .finance-status-section .status-stat .small{font-size:11px}
-#report .finance-status-section .sectiontitle{margin-bottom:5px}
 
-@media(max-width:700px){#report .finance-payment-visual{grid-template-columns:120px minmax(0,1fr);gap:12px}#report .finance-payment-donut{width:118px;height:118px}#report .finance-payment-donut:before{inset:19px}#report .finance-payment-center strong{font-size:21px}#report .finance-status-section .report-status-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:390px){#report .finance-payment-visual{grid-template-columns:1fr;justify-items:center}#report .finance-payment-legend{width:100%}}
+.stats-donut-panel{display:grid;grid-template-columns:minmax(155px,.8fr) minmax(0,1.2fr);gap:22px;align-items:center;margin-top:16px}.stats-donut{width:min(100%,225px);aspect-ratio:1;border-radius:50%;margin:auto;position:relative;display:grid;place-items:center;background:var(--tablehead)}.stats-donut:before{content:"";position:absolute;inset:24%;background:var(--card);border-radius:50%}.stats-donut-center{z-index:1;display:grid;text-align:center;gap:2px}.stats-donut-center strong{font-size:clamp(24px,3vw,34px);font-weight:800;line-height:1}.stats-donut-center small{color:var(--muted);font-size:12px}.stats-donut-legend{display:grid;gap:12px;min-width:0}.stats-legend-row{display:grid;grid-template-columns:11px minmax(0,1fr) auto;gap:9px;align-items:center;font-size:13px}.stats-legend-row .dot{height:10px;width:10px;border-radius:50%}.stats-legend-row .value{font-weight:750;white-space:nowrap}.stats-legend-row .detail{grid-column:2/-1;color:var(--muted);font-size:11px;margin-top:-6px}.stats-season-chart{display:grid;gap:14px;margin-top:15px}.stats-season-row{display:grid;grid-template-columns:78px minmax(0,1fr) 125px;gap:12px;align-items:center}.stats-season-track{height:23px;background:var(--tablehead);border-radius:7px;overflow:hidden}.stats-season-fill{height:100%;background:linear-gradient(90deg,#2563eb,#7aabff);border-radius:7px}.stats-season-row .value{text-align:right;font-weight:750;font-size:13px}.stats-season-detail{grid-column:2/-1;color:var(--muted);font-size:12px;margin-top:-7px}.stats-venue-row{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center}.stats-venue-rank{display:grid;place-items:center;background:color-mix(in srgb,#f59e0b 12%,var(--card));color:#c26a0c;width:28px;height:28px;border-radius:9px;font-weight:800;font-size:12px}.stats-venue-main{display:grid;gap:7px;min-width:0}.stats-venue-name{font-weight:750;font-size:14px;overflow-wrap:anywhere}.stats-venue-track{height:10px;background:var(--tablehead);border-radius:99px;overflow:hidden}.stats-venue-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#ea8b23,#f6c46b)}.stats-venue-meta{text-align:right;font-weight:750;font-size:13px}.stats-venue-detail{color:var(--muted);font-size:12px;font-weight:400;margin-top:4px}.stats-venue-row+.stats-venue-row{padding-top:13px;border-top:1px solid var(--border)}
+
+</style><style id="finance-details">
+#report .finance-table-details{padding:0;overflow:hidden}#report .finance-table-details>summary{display:flex;align-items:center;gap:12px;cursor:pointer;padding:20px 18px;font-weight:750;font-size:18px;list-style:none}#report .finance-table-details>summary::-webkit-details-marker{display:none}#report .finance-table-details>summary:after{content:"⌄";margin-left:auto;font-size:24px;font-weight:400;color:var(--muted);transition:transform .15s}#report .finance-table-details[open]>summary:after{transform:rotate(180deg)}#report .finance-table-details>summary small{font-size:12px;font-weight:400;color:var(--muted)}#report .finance-table-details>.tablewrap{margin:0 18px 18px}#report .finance-table-details[open]>summary{border-bottom:1px solid var(--border);margin-bottom:14px}
 </style>
 <style id="settings-v728">
 .settings-layout{display:grid;grid-template-columns:minmax(220px,285px) minmax(0,1fr);gap:16px;align-items:start}
@@ -260,13 +201,10 @@ body:has(#statusUndo:not([hidden])){padding-bottom:calc(88px + env(safe-area-ins
 #undoBilling{font-weight:650}
 #dismissUndo{border:none;background:none;color:inherit;font-size:22px;cursor:pointer;min-height:42px;width:36px}
 @media(min-width:901px) and (max-width:1070px){
-  #report .finance-panels{grid-template-columns:1fr 1fr}
-  #report .finance-payment-visual{grid-template-columns:125px minmax(0,1fr);gap:14px}
-  #report .finance-payment-donut{width:122px;height:122px}
-  #report .finance-payment-donut:before{inset:19px}
-  #report .finance-payment-center strong{font-size:21px}
+
 }
 @media(max-width:740px){
+
   #paymentBody{padding:0 12px 12px}
   #paymentRows .pay-row{grid-template-columns:20px 1fr auto;gap:4px 10px;padding:12px 6px}
   #paymentRows .pay-row input{grid-row:1/3}
@@ -280,8 +218,8 @@ body:has(#statusUndo:not([hidden])){padding-bottom:calc(88px + env(safe-area-ins
 @media(max-width:540px){
   #report #payments summary{font-size:16px;padding:14px}
   #report #paymentTotal{font-size:15px}
-  #report .finance-payment-visual{grid-template-columns:1fr;justify-items:center}
-  #report .finance-payment-legend{width:100%}
+
+
   #payBar .btn,#payBar label{width:100%;justify-content:space-between}
   #statusUndo:not([hidden]){font-size:12px;gap:5px;padding:6px 6px 6px 11px}
   #undoBilling{padding:7px}
@@ -886,20 +824,226 @@ html:has(#gameDlg[open]){overflow:hidden}
  #games .status-summary .status-chip{grid-column:span 1;display:flex}
  #games .status-summary .status-chip:last-child{grid-column:1/-1}
 }
+</style>
+<style id="views-v780">
+/* Eigene deckende Ebene hinter der gerundeten Leiste, auch beim Scrollen in der iPad-App. */
+#navMarker{height:1px;margin-top:-1px}
+#navDock{position:sticky;top:0;z-index:20;background:var(--bg);margin-bottom:20px}
+#navDock .top{position:relative;top:auto;margin:0;z-index:auto}
+#navDock.docked:before{content:'';position:absolute;bottom:100%;height:calc(90px + env(safe-area-inset-top,0px));left:0;right:0;background:var(--bg);pointer-events:none}
+#games .month-toggle{font-variant-numeric:tabular-nums;row-gap:5px}
+#games .month-figures{display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap;font-size:12px;font-weight:550;color:var(--muted)}
+#games .month-figures>span{white-space:nowrap}
+#games .month-figures>span:before{content:'·';margin-right:10px}
+#games .month-part b{color:var(--text);font-weight:620;margin-right:3px}
+#games .month-pending{font-weight:500}
+#games .month-toggle svg{flex:none}
+#games .month-toggle,#games [data-game-id]{scroll-margin-top:calc(var(--nav-height,66px) + 10px)}
+@media screen and (min-width:960px){
+ #games .games-table{overflow:visible}
+ #games .games-table table{border-collapse:separate;border-spacing:0}
+ #games .games-table th{position:sticky;top:var(--nav-height,66px);z-index:6;background:var(--tablehead);box-shadow:0 -1px var(--tablehead),0 1px var(--border);border-bottom:0}
+ #games .games-table th:first-child{border-top-left-radius:15px}
+ #games .games-table th:last-child{border-top-right-radius:15px}
+ #navDock.docked~#games .games-table th{border-radius:0}
+ #games .games-table tr:last-child td:first-child,#games .games-table tr:last-child .month-toggle{border-bottom-left-radius:15px}
+ #games .games-table tr:last-child td:last-child,#games .games-table tr:last-child .month-toggle{border-bottom-right-radius:15px}
+ #games .games-table .month-toggle,#games .games-table [data-game-id]{scroll-margin-top:calc(var(--nav-height,66px) + 48px)}
+}
+@media(max-width:759px){
+ #games .month-figures{flex-basis:100%;margin-left:26px}
+ #games .month-figures>span:first-child:before{content:none}
+ #games .month-part{font-size:12px}
+ #navDock{margin-bottom:12px}
+}
+@media(max-width:499px){
+ #games .month-figures{display:grid;grid-template-columns:1fr}
+ #games .month-figures>span:before{content:none}
+ #games .month-figures>span{white-space:normal}
+}
+/* Finanzen und Statistik teilen sich die Karten, Akzentfarben und Filter der Startseite. */
+.insights{--tone:var(--accent);--green:#15965c;--teal:#0c9897;--violet:#8656e8;--orange:#e67a11;font-variant-numeric:tabular-nums}
+.insights .ink-green{--tone:var(--green)}
+.insights .ink-teal{--tone:var(--teal)}
+.insights .ink-orange{--tone:var(--orange)}
+.insights .ink-violet{--tone:var(--violet)}
+.insights .ink-red{--tone:var(--kpi-color,var(--bill))}
+.insights svg{display:block;flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.insights .pageheading{flex-wrap:wrap;margin:20px 0 15px;gap:12px}
+.insights .pageheading h2{margin:0}
+.insight-filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:100%}
+.insight-filters .btn,.insights .home-bar .btn{min-width:0;max-width:100%;font-size:14px;padding:8px 11px;min-height:38px}
+#exportGamesCsv{display:inline-flex;align-items:center;justify-content:center;gap:7px;color:var(--accent);font-weight:600}
+.insights .card{min-width:0;border-radius:16px}
+.insights .home-title{font-size:18px;line-height:1.25;letter-spacing:-.02em;margin:0}
+.insights .metric-label{display:flex;align-items:center;gap:9px;color:var(--text);font-size:14px}
+.insights .metric-value{font-size:clamp(21px,2.15vw,29px);margin-top:9px;line-height:1.18;overflow-wrap:anywhere}
+.insights .metric-sub,.insight-caption{line-height:1.4;font-size:12px;color:var(--muted)}
+.insights .hero-grid,.insights .insight-pair,#report .report-status-grid{gap:12px;margin:14px 0 0}
+.insight-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.insight-pair>.card,.insights>.card{padding:18px}
+#statistics>.card{margin-top:14px}
+#report .finance-month-card,#report .finance-payment-card{display:flex;flex-direction:column}
+#repMonthlyChart,#repPaymentVisual{margin-top:18px;flex:1}
+#repMonthlyChart{display:grid;align-content:space-evenly;row-gap:15px}
+#repMonthlyChart .finance-month-row{display:grid;align-items:center;grid-template-columns:114px minmax(0,1fr) minmax(92px,auto);column-gap:14px;font-size:14px}
+#repMonthlyChart .finance-label{color:var(--muted);font-size:13px}
+#repMonthlyChart strong{text-align:right;white-space:nowrap}
+.finance-track,#statsMonthly .stats-track{overflow:hidden;height:14px;background:var(--tablehead);border-radius:8px}
+.finance-fill,.monthly-fill{height:100%;background:linear-gradient(90deg,#15965c,#40c88f);border-radius:inherit}
+#repPaymentVisual{display:grid;align-items:center}
+.finance-payment-visual,.insights .stats-donut-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);align-items:center;gap:24px}
+.finance-payment-donut,.insights .stats-donut{position:relative;display:grid;place-items:center;margin:auto;width:min(100%,170px);max-width:100%;height:auto;border-radius:50%;aspect-ratio:1}
+.finance-payment-donut{background:conic-gradient(#16a34a 0 var(--paid-percent),var(--bill) var(--paid-percent) var(--invoiced-end),#ea8b23 var(--invoiced-end) 100%)}
+.finance-payment-donut:before,.insights .stats-donut:before{content:'';position:absolute;inset:15%;border-radius:50%;background:var(--card)}
+.finance-payment-center,.insights .stats-donut-center{position:relative;display:grid;text-align:center;gap:2px;z-index:1}
+.finance-payment-center strong{line-height:1.15;font-size:clamp(18px,1.9vw,25px);letter-spacing:-.04em}
+.finance-payment-center small,.insights .stats-donut-center small{color:var(--muted);font-size:12px}
+.finance-payment-legend{display:grid;gap:14px}
+.finance-payment-legend-row,.finance-payment-legend-row span{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.finance-payment-legend-row{font-size:14px;flex-wrap:wrap}
+.finance-payment-legend-row span{color:var(--muted)}
+.finance-payment-legend-row strong{white-space:nowrap}
+.finance-payment-legend-row i{width:10px;height:10px;border-radius:50%;flex:none}
+#repPaymentNote{margin-top:16px;border-top:1px solid var(--border);padding-top:12px}
+#report #payments{scroll-margin-top:calc(var(--nav-height,66px) + 10px)}
+#report .finance-table-details>summary{padding:15px 18px;font-size:17px;font-weight:700;letter-spacing:-.015em;gap:9px;flex-wrap:wrap}
+#report .finance-table-details>summary:after{font:24px/1 Arial;content:'›';transform:rotate(90deg)}
+#report .finance-table-details[open]>summary:after{transform:rotate(-90deg)}
+#report .finance-table-details>summary small{letter-spacing:normal}
+#report .finance-table-details>summary:focus-visible{outline-offset:-3px}
+#report .finance-table-details table{min-width:540px}
+#report .association-card{box-shadow:inset 3px 0 var(--accent);background:var(--bg);gap:8px;border:0;padding:16px}
+#report .association-card:nth-child(2){box-shadow:inset 3px 0 var(--teal)}
+#report .association-card span,#report .association-card small{font-size:13px}
+#report .association-card b{font-size:clamp(20px,2vw,25px);overflow-wrap:anywhere}
+#report .mini-list{margin-top:10px;font-size:14px}
+#report .mini-row{align-items:center;padding:9px 0;gap:8px}
+#report .mini-row strong{white-space:nowrap}
+#report .status-stat{background:var(--card);display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 8px;padding:15px;border-radius:14px}
+#report .status-stat .n{font-size:20px;margin:0;grid-row:1/3;grid-column:2}
+#report .status-stat .muted{color:var(--text);font-weight:600;font-size:14px}
+#report .status-stat .muted:before,#statsMonthly th[class^="col-"]:before{content:'';display:inline-block;background:var(--dot,var(--accent));width:8px;height:8px;margin-right:7px;border-radius:50%}
+#report .status-stat:nth-child(2){--dot:var(--due)}
+#report .status-stat:nth-child(3){--dot:var(--bill)}
+#report .status-stat:last-child{--dot:var(--green)}
+#report .status-stat .small{margin:0}
+#report .status-stat .bill-text{color:var(--danger)}
+/* Kennzahl wählt die Balken. Alle drei Werte bleiben lesbar. */
+.insights .chart-choice{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;margin:0}
+#statsMonthly{margin-top:14px}
+#statsMonthly table{min-width:0;width:100%;table-layout:fixed;border-spacing:0;border-collapse:separate;background:none}
+#statsMonthly th,#statsMonthly td{position:static;background:none;text-align:right;font-size:14px;padding:10px;white-space:nowrap;border-bottom:1px solid var(--border);color:var(--muted)}
+#statsMonthly th:first-child{text-align:left;padding-left:0;width:145px}
+#statsMonthly tbody th{color:var(--text);font-weight:550}
+#statsMonthly thead th{padding-top:2px;font-size:13px;font-weight:600}
+#statsMonthly .col-fees{width:132px;--dot:var(--green)}
+#statsMonthly .col-games{width:94px;--dot:#377de8}
+#statsMonthly .col-km{width:120px;padding-right:0;--dot:var(--orange)}
+#statsMonthly .scale{padding-inline:0 12px}
+#statsMonthly tbody tr:last-child>*{border-bottom:0;padding-bottom:2px}
+#statsMonthly[data-metric=fees] .col-fees,#statsMonthly[data-metric=games] .col-games,#statsMonthly[data-metric=km] .col-km{color:var(--text);font-weight:700}
+#statsMonthly[data-metric=games] .monthly-fill{background:linear-gradient(90deg,#2463ed,#70a6ff)}
+#statsMonthly[data-metric=km] .monthly-fill{background:linear-gradient(90deg,#de7814,#f6b444)}
+#statsMonthly .short-month{display:none}
+.insights .stats-donut-panel{margin-top:18px}
+.insights .stats-legend-row{font-size:14px}
+.insights .stats-legend-row .detail{font-size:12px;margin-top:-5px}
+.insights .stats-season-track{height:14px}
+.insights .stats-season-row{font-size:14px;grid-template-columns:88px 1fr 90px}
+.insights .stats-venue-rank{background:var(--noticebg);color:var(--text)}
+#statsVenues{margin-top:16px}
+.insights .stats-venue-row{grid-template-columns:30px minmax(0,1fr) minmax(175px,auto)}
+.insights .stats-venue-name{font-weight:600}
+.insights .stats-venue-meta{font-size:14px}
+@supports not (aspect-ratio:1){
+ .insights .stats-donut:after,.finance-payment-donut:after{content:'';display:block;padding-bottom:100%;width:100%;grid-area:1/1}
+ .insights .stats-donut-center,.finance-payment-center{grid-area:1/1}
+ .insights .stats-donut:before,.finance-payment-donut:before{top:15%;bottom:15%;right:15%;left:15%}
+}
+@media(max-width:1100px){
+ .finance-payment-visual,.insights .stats-donut-panel{grid-template-columns:125px minmax(0,1fr);gap:16px}
+ #repMonthlyChart .finance-month-row{column-gap:9px}
+ .insights .metric-label{font-size:13px;gap:7px}
+}
+@media(max-width:959px){
+ .insight-pair{grid-template-columns:minmax(0,1fr)}
+ .finance-payment-visual,.insights .stats-donut-panel{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px}
+ .finance-payment-center strong{font-size:23px}
+ .insights .hero-grid,#report .report-status-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .insights .metric-value{font-size:24px}
+}
+@media(max-width:760px){
+ .insights .pageheading{margin-top:14px;flex-direction:column;align-items:flex-start}
+ .insight-filters{display:grid;grid-template-columns:1fr 1.4fr;width:100%}
+ #statsMonthly th,#statsMonthly td{font-size:13px;padding:9px 6px}
+ #statsMonthly th:first-child{width:90px}
+ #statsMonthly .long-month{display:none}
+ #statsMonthly .short-month{display:inline}
+ #statsMonthly .col-fees{width:95px}
+ #statsMonthly .col-games{width:75px}
+ #statsMonthly .col-km{width:105px}
+ #statsMonthly .scale{padding-right:7px}
+ .insights .metric-card{padding:12px}
+ .insights .metric-sub,.insights .insight-caption{font-size:12px}
+ #report .finance-table-details>summary small:not(#paymentCount){display:none}
+}
+@media(max-width:600px){
+ .insight-pair>.card,.insights>.card{padding:14px}
+ .insights .hero-grid,.insights .insight-pair,#report .report-status-grid{gap:9px}
+ .insights .metric-label{align-items:flex-start;flex-direction:column}
+ .insights .metric-label .home-icon{height:26px;width:26px;border-radius:8px}
+ .insights .metric-value{font-size:clamp(16px,5vw,22px)}
+ .insights .home-title{font-size:16px}
+ .insights .chart-choice{width:100%;justify-content:space-between}
+ #statsMonthly .scale{display:none}
+ #statsMonthly tr{display:grid;grid-template-columns:.94fr 1.25fr .8fr 1.25fr;align-items:center}
+ #statsMonthly tbody tr{grid-template-rows:auto 8px;padding:10px 0;row-gap:6px}
+ #statsMonthly tbody .scale{display:block;grid-column:1/-1;grid-row:2;padding:0}
+ #statsMonthly .stats-track{height:8px}
+ #statsMonthly thead th,#statsMonthly tr>*:first-child,#statsMonthly tr>td{width:auto;padding:0;border:0;font-size:12px}
+ #statsMonthly th[class^="col-"]:before{display:none}
+ #statsMonthly table,#statsMonthly thead,#statsMonthly tbody{display:block}
+ #repMonthlyChart .finance-month-row{font-size:13px;grid-template-columns:105px 1fr auto;column-gap:6px}
+ .insights .stats-venue-row{column-gap:8px;grid-template-columns:26px minmax(0,1fr) auto}
+ .insights .stats-venue-meta{max-width:145px}
+ .insights .stats-season-row{grid-template-columns:62px minmax(0,1fr) 68px;gap:10px}
+ .insights .stats-season-detail{grid-column:1/-1;margin-top:0}
+ #report .status-stat{display:flex;align-items:flex-start;flex-direction:column;padding:12px}
+ #report .status-stat .muted{font-size:12px}
+ #report #payments summary{font-size:15px;gap:7px}
+ #report #payments summary small{display:none}
+ .finance-payment-visual,.insights .stats-donut-panel{grid-template-columns:1fr;gap:17px}
+ .finance-payment-legend{width:100%}
+ .finance-payment-donut,.insights .stats-donut{width:145px}
+ .insight-filters .btn{padding-inline:7px;font-size:13px}
+}
+@media(max-width:400px){
+ #report #payments .home-icon{display:none}
+ .insight-filters{grid-template-columns:minmax(0,1fr) minmax(0,1.55fr)}
+ #statsMonthly thead th,#statsMonthly tr>*:first-child,#statsMonthly tr>td{font-size:11px}
+}
+.insights .home-icon{position:relative;background:transparent;color:var(--tone)}
+.insights .home-icon:before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:var(--tone);opacity:.12;border-radius:inherit}
+@supports(color:color-mix(in srgb,red,blue)){
+ .insights .home-icon{color:color-mix(in srgb,var(--tone) 85%,var(--text))}
+}
+#statistics .stats-donut-panel[data-empty=true]{display:block;color:var(--muted);font-size:14px}
 </style></head>
 <body>
 <div class="wrap">
   <h1 style="margin:0 0 4px">Schiedsrichter-Verwaltung</h1>
-  <div class="muted" style="margin-bottom:14px">Version 7.7.0 PWA · Einsätze & Abrechnung</div>
+  <div class="muted" style="margin-bottom:14px">Version 7.8.0 PWA · Einsätze & Abrechnung</div>
 
-  <div class="top">
+  <div id="navMarker" aria-hidden="true"></div>
+  <div id="navDock"><div class="top">
     <a class="btn navlink nav-dashboard" href="#dashboard"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9"/><path d="M9 21v-7h6v7"/></svg><span>Start</span></a>
     <a class="btn navlink nav-games" href="#games"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span>Spiele</span></a>
     <a class="btn navlink nav-report" href="#report"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18M16 15h2"/></svg><span>Finanzen</span></a>
     <a class="btn navlink nav-statistics" href="#statistics"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 16 4-5 3 2 5-7"/></svg><span>Statistik</span></a>
     <a class="btn navlink nav-settings" href="#settings"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="var(--card)"/><circle cx="15" cy="17" r="2" fill="var(--card)"/></svg><span>Mehr</span></a>
     <button type="button" class="btn" id="installApp" onclick="installPWA()">App installieren</button>
-  </div>
+  </div></div>
   <noscript><div class="notice" style="margin-bottom:12px"><strong>Hinweis:</strong> Die Navigation funktioniert auch ohne JavaScript. Berechnungen, Speichern und Exportieren benötigen jedoch einen normalen Browser mit aktiviertem JavaScript.</div></noscript>
 
   <section id="dashboard" class="view active">
@@ -1005,26 +1149,35 @@ html:has(#gameDlg[open]){overflow:hidden}
 
 
 
-  <section id="report" class="view">
-    <div class="pageheading"><div><h2>Auswertung & Finanzen</h2><p>Was du bereits verdient hast, was bezahlt wurde und wie sich deine Saison entwickelt.</p></div></div>
-    <div class="toolbar filterbar">
-      <select id="reportSeason" class="btn"><option value="all">Alle Saisons</option></select>
-      <select id="reportYear" class="btn"><option value="all">Alle Kalenderjahre</option></select>
-      <select id="reportAssoc" class="btn"><option value="all">DEB + BEV</option><option>DEB</option><option>BEV</option></select>
-      <button type="button" class="btn" id="exportGamesCsv">Spiele als CSV</button>
+  <section id="report" class="view insights">
+    <div class="pageheading">
+      <h2>Finanzen</h2>
+      <div class="insight-filters" role="group" aria-label="Finanzfilter">
+      <select id="reportSeason" aria-label="Saison" class="btn"><option value="all">Alle Saisons</option></select>
+      <select id="reportYear" aria-label="Kalenderjahr" class="btn"><option value="all">Alle Kalenderjahre</option></select>
+      <select id="reportAssoc" aria-label="Verband" class="btn"><option value="all">DEB + BEV</option><option>DEB</option><option>BEV</option></select>
+      <button type="button" class="btn" id="exportGamesCsv"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Spiele als CSV</button>
+      </div>
     </div>
-    <div class="hero-grid finance-kpis">
-      <div class="card metric-card finance-kpi finance-kpi-green"><div class="finance-kpi-top"><div class="metric-label">Bisher verdient</div><span aria-hidden="true">€</span></div><div class="metric-value" id="repEarned">0,00 €</div><div class="metric-sub">aus vergangenen Spielen</div></div>
-      <div class="card metric-card finance-kpi finance-kpi-teal"><div class="finance-kpi-top"><div class="metric-label">Bereits bezahlt</div><span aria-hidden="true">✓</span></div><div class="metric-value" id="repPaid">0,00 €</div><div class="metric-sub" id="repPaidSub">0 Spiele bezahlt</div></div>
-      <div id="unpaidKpi" class="card metric-card finance-kpi finance-kpi-orange"><div class="finance-kpi-top"><div class="metric-label">Noch nicht bezahlt</div><span aria-hidden="true">◷</span></div><div class="metric-value" id="repOpen">0,00 €</div><div class="metric-sub" id="repOpenSub">vergangene, noch nicht bezahlte Spiele</div></div>
-      <div class="card metric-card finance-kpi finance-kpi-blue"><div class="finance-kpi-top"><div class="metric-label">Spiele absolviert</div><span aria-hidden="true">▦</span></div><div class="metric-value" id="repPlayed">0</div><div class="metric-sub" id="repPlayedSub">im gewählten Zeitraum</div></div>
+    <div class="hero-grid">
+      <div class="card metric-card"><div class="metric-label"><span class="home-icon ink-green"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 5a7.8 7.8 0 0 0-5-1.5C9.8 3.5 7 7 7 12s2.8 8.5 7 8.5A7.8 7.8 0 0 0 19 19M4 10h11M4 14h10"/></svg></span>Bisher verdient</div><div class="metric-value" id="repEarned">–</div><div class="metric-sub">Gebühren aus absolvierten Spielen</div></div>
+      <div class="card metric-card"><div class="metric-label"><span class="home-icon ink-teal"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span>Bereits bezahlt</div><div class="metric-value" id="repPaid">–</div><div class="metric-sub" id="repPaidSub"></div></div>
+      <div class="card metric-card" id="unpaidKpi"><div class="metric-label"><span class="home-icon ink-red"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Noch nicht bezahlt</div><div class="metric-value" id="repOpen">–</div><div class="metric-sub" id="repOpenSub"></div></div>
+      <div class="card metric-card"><div class="metric-label"><span class="home-icon ink-blue"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M9 15l2 2 4-4"/></svg></span>Spiele absolviert</div><div class="metric-value" id="repPlayed">–</div><div class="metric-sub" id="repPlayedSub"></div></div>
     </div>
-    <div class="finance-panels">
-      <div class="card finance-month-card"><div class="sectiontitle">Einnahmen nach Monat</div><p class="muted" style="margin:0 0 14px">Nur bereits absolvierte Spiele · tatsächliche Gebühren</p><div id="repMonthlyChart" class="finance-month-bars"></div></div>
-      <div class="card finance-payment-card"><div class="sectiontitle">Zahlungsübersicht</div><p class="muted" style="margin:0 0 14px">Verdient und bereits bezahlt – zukünftige Spiele werden nicht mitgezählt.</p><div id="repPaymentVisual"></div><div id="repPaymentNote" class="muted finance-payment-note" style="margin-top:12px"></div></div>
+    <div class="insight-pair">
+      <div class="card finance-month-card">
+        <h3 class="home-title"><span class="home-icon ink-green"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 17 6-7 4 4 8-9m-6 0h6v6"/></svg></span>Einnahmen nach Monat</h3>
+        <div id="repMonthlyChart" class="income-history"></div>
+      </div>
+      <div class="card finance-payment-card">
+        <h3 class="home-title"><span class="home-icon ink-teal"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 3a9 9 0 1 0 11 11H10ZM14 2v8h8a9 9 0 0 0-8-8Z"/></svg></span>Zahlungsübersicht</h3>
+        <div id="repPaymentVisual"></div>
+        <div id="repPaymentNote" class="insight-caption"></div>
+      </div>
     </div>
     <details class="card finance-table-details" id="payments">
-      <summary><span>Ausstehende Zahlungen</span><small id="paymentCount"></small><b id="paymentTotal"></b></summary>
+      <summary><span class="home-icon ink-red"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21V3Zm4 5h6m-6 4h4"/></svg></span><span>Ausstehende Zahlungen</span><small id="paymentCount"></small><b id="paymentTotal"></b></summary>
       <div id="paymentBody">
         <p id="paymentEmpty" class="muted">Keine ausstehenden Zahlungen im gewählten Zeitraum.</p>
         <div id="paymentTools" hidden>
@@ -1042,40 +1195,63 @@ html:has(#gameDlg[open]){overflow:hidden}
         </div>
       </div>
     </details>
-    <div class="card finance-assoc-section" style="margin-top:12px"><div class="sectiontitle">DEB und BEV im Vergleich</div><div id="repAssocBreakdown" class="association-breakdown"></div></div>
-    <div class="card finance-status-section" style="margin-top:12px"><div class="sectiontitle">Abrechnungsstatus & Details</div><div id="repStatusSummary" class="report-status-grid"></div><div id="repFinanceDetails" style="margin-top:12px"></div></div>
-    <details class="card finance-table-details" style="margin-top:12px">
-      <summary><span>Nach Liga</span><small>Gebühren und Kilometer je Liga</small></summary>
+    <div class="insight-pair">
+      <div class="card">
+        <h3 class="home-title"><span class="home-icon ink-blue"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16M4 12h10M4 19h6"/></svg></span>DEB und BEV im Vergleich</h3>
+        <div id="repAssocBreakdown" class="association-breakdown"></div>
+      </div>
+      <div class="card">
+        <h3 class="home-title"><span class="home-icon ink-green"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6H5a2 2 0 0 1 0-4h13v4M3 4v15a2 2 0 0 0 2 2h15V6m0 5h-5a2 2 0 1 0 0 4h5"/></svg></span>Gebühren und Fahrten</h3>
+        <div id="repFinanceDetails"></div>
+      </div>
+    </div>
+    <div id="repStatusSummary" class="report-status-grid"></div>
+    <details class="card finance-table-details">
+      <summary><span class="home-icon ink-blue"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14.5h18M9 9v11"/></svg></span><span>Nach Liga</span><small>Gebühren und Kilometer je Liga</small></summary>
       <div class="tablewrap"><table><thead><tr><th>Verband</th><th>Liga</th><th class="right">Spiele</th><th class="right">Regel</th><th class="right">Tatsächlich</th><th class="right">km</th></tr></thead><tbody id="repLeagueBody"></tbody></table></div>
     </details>
-    <details class="card finance-table-details" style="margin-top:12px">
-      <summary><span>Nach Funktion</span><small>Gebühren und Kilometer je Funktion</small></summary>
+    <details class="card finance-table-details">
+      <summary><span class="home-icon ink-violet"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1.6c0-3.1 2.4-4.9 6.5-4.9s6.5 1.8 6.5 4.9V20M15 5a3.3 3.3 0 0 1 0 6.4m3 2.7c2.2.7 3.5 2 3.5 4.3V20"/></svg></span><span>Nach Funktion</span><small>Gebühren und Kilometer je Funktion</small></summary>
       <div class="tablewrap"><table><thead><tr><th>Funktion</th><th class="right">Spiele</th><th class="right">Tatsächlich</th><th class="right">km</th></tr></thead><tbody id="repRoleBody"></tbody></table></div>
     </details>
   </section>
 
-  <section id="statistics" class="view">
-    <div class="pageheading"><div><h2>Statistik</h2><p>Einsätze, Spielklassen und Funktionen auf einen Blick.</p></div></div>
-    <div class="toolbar filterbar" aria-label="Statistikfilter">
+  <section id="statistics" class="view insights">
+    <div class="pageheading">
+      <h2>Statistik</h2>
+      <div class="insight-filters" role="group" aria-label="Statistikfilter">
       <select id="statsSeasonFilter" class="btn" aria-label="Saison"><option value="all">Alle Saisons</option></select>
       <select id="statsYearFilter" class="btn" aria-label="Kalenderjahr"><option value="all">Alle Kalenderjahre</option></select>
       <select id="statsAssocFilter" class="btn" aria-label="Verband"><option value="all">DEB + BEV</option><option value="DEB">DEB</option><option value="BEV">BEV</option></select>
       <select id="statsPeriodFilter" class="btn" aria-label="Spielzeitraum"><option value="past" selected>Nur absolvierte Spiele</option><option value="all">Alle Spiele (inkl. zukünftige)</option><option value="future">Nur bevorstehend</option></select>
+      </div>
     </div>
     <div id="statsIncompleteNotice" class="stats-incomplete-notice" hidden></div>
-    <div class="card stats-monthly-card"><div class="stats-titleline"><div><div class="sectiontitle">Monatsentwicklung</div><div class="muted">Verdienst, Einsätze und Fahrstrecke im Monatsvergleich</div></div><select class="btn" id="statsMonthlyMetric" aria-label="Kennzahl"><option value="fees">Gebühren</option><option value="games">Spiele</option><option value="km">Kilometer</option></select></div><div class="stats-monthly-legend"><span><i class="legend-dot legend-fees"></i>Gebühren</span><span><i class="legend-dot legend-games"></i>Spiele</span><span><i class="legend-dot legend-km"></i>Kilometer</span></div><div id="statsMonthly" class="stats-bars"></div></div>
-    <div class="grid4 stats-kpis" style="margin-bottom:12px">
-      <div class="card"><div class="muted">Spiele im Zeitraum</div><div class="big" id="statsTotal">0</div></div>
-      <div class="card"><div class="muted">Gebühren absolviert</div><div class="big" id="statsEarned">0,00 €</div></div>
-      <div class="card"><div class="muted">Ø Gebühr je Spiel</div><div class="big" id="statsAvgFee">0,00 €</div></div>
-      <div class="card"><div class="muted">Ø km je Spiel</div><div class="big" id="statsAvgKm">0,0 km</div></div>
+    <div class="card month-comparison">
+      <div class="home-bar">
+        <h3 class="home-title"><span class="home-icon ink-green"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 17 6-7 4 4 8-9m-6 0h6v6"/></svg></span>Monatsentwicklung</h3>
+        <label class="chart-choice">Balken nach <select class="btn" id="statsMonthlyMetric" aria-label="Kennzahl"><option value="fees">Gebühren</option><option value="games">Spiele</option><option value="km">Kilometer</option></select></label>
+      </div>
+      <div id="statsMonthly"></div>
     </div>
-    <div class="stats-panels">
-      <div class="card"><div class="sectiontitle">Einsätze nach Altersklasse</div><p class="muted">Anzahl · Anteil · Gebühren und Kilometer</p><div id="statsAge" class="stats-donut-panel"></div></div>
-      <div class="card"><div class="sectiontitle">Einsätze nach Funktion</div><p class="muted">LSR, SR und HSR im Vergleich</p><div id="statsRole" class="stats-donut-panel"></div></div>
+    <div class="hero-grid">
+      <div class="card metric-card"><div class="metric-label"><span class="home-icon ink-blue"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M9 15l2 2 4-4"/></svg></span>Spiele im Zeitraum</div><div class="metric-value" id="statsTotal">–</div></div>
+      <div class="card metric-card"><div class="metric-label"><span class="home-icon ink-green"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 5a7.8 7.8 0 0 0-5-1.5C9.8 3.5 7 7 7 12s2.8 8.5 7 8.5A7.8 7.8 0 0 0 19 19M4 10h11M4 14h10"/></svg></span>Bisher verdient</div><div class="metric-value" id="statsEarned">–</div></div>
+      <div class="card metric-card"><div class="metric-label"><span class="home-icon ink-teal"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6H5a2 2 0 0 1 0-4h13v4M3 4v15a2 2 0 0 0 2 2h15V6m0 5h-5a2 2 0 1 0 0 4h5"/></svg></span>Ø Gebühr je Spiel</div><div class="metric-value" id="statsAvgFee">–</div></div>
+      <div class="card metric-card"><div class="metric-label"><span class="home-icon ink-orange"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 6H18a3 3 0 0 1 0 6H6a3 3 0 0 0 0 6h10.5"/></svg></span>Ø km je Spiel</div><div class="metric-value" id="statsAvgKm">–</div></div>
     </div>
-    <div class="card" style="margin-top:12px"><div class="sectiontitle">Saisonvergleich</div><p class="muted">Alle gespeicherten Saisons – berücksichtigt die Verbands- und Zeitraumfilter</p><div id="statsSeason" class="stats-season-chart"></div></div>
-    <div class="card" style="margin-top:12px"><div class="stats-titleline"><div><div class="sectiontitle">Häufigste Spielorte</div><div class="muted">Die meistbesuchten Eisstadien und Orte</div></div><button type="button" id="statsVenuesToggle" class="btn" hidden>Alle anzeigen</button></div><div id="statsVenues" class="stats-bars"></div></div>
+    <div class="insight-pair">
+      <div class="card"><h3 class="home-title"><span class="home-icon ink-teal"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1.6c0-3.1 2.4-4.9 6.5-4.9s6.5 1.8 6.5 4.9V20M15 5a3.3 3.3 0 0 1 0 6.4m3 2.7c2.2.7 3.5 2 3.5 4.3V20"/></svg></span>Einsätze nach Altersklasse</h3><div id="statsAge" class="stats-donut-panel"></div></div>
+      <div class="card"><h3 class="home-title"><span class="home-icon ink-violet"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 3a9 9 0 1 0 11 11H10ZM14 2v8h8a9 9 0 0 0-8-8Z"/></svg></span>Einsätze nach Funktion</h3><div id="statsRole" class="stats-donut-panel"></div></div>
+    </div>
+    <div class="card">
+      <h3 class="home-title"><span class="home-icon ink-blue"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V12M10 20V4m6 16V9m5 11v-6"/></svg></span>Saisonvergleich</h3>
+      <div id="statsSeason" class="stats-season-chart"></div>
+    </div>
+    <div class="card">
+      <div class="home-bar"><h3 class="home-title"><span class="home-icon ink-orange"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg></span>Häufigste Spielorte</h3><button type="button" id="statsVenuesToggle" class="btn" hidden>Alle anzeigen</button></div>
+      <div id="statsVenues" class="stats-bars"></div>
+    </div>
   </section>
 
   <section id="tax" class="view">
@@ -1222,7 +1398,7 @@ html:has(#gameDlg[open]){overflow:hidden}
 <div id="teamAliasList" style="margin-top:8px"></div>
 </div>
 </div></div></div></div></section>
-  <div class="muted" style="text-align:center;margin:22px 0 8px">Schiedsrichter-Verwaltung 7.7.0 PWA · lokal + optional verschlüsselte Konto-Anmeldung für Cloud-Sync</div>
+  <div class="muted" style="text-align:center;margin:22px 0 8px">Schiedsrichter-Verwaltung 7.8.0 PWA · lokal + optional verschlüsselte Konto-Anmeldung für Cloud-Sync</div>
 </div>
 
 <div id="statusUndo" hidden>
@@ -2595,6 +2771,10 @@ const gameMonthChoices=new Map();
 let gameMonthScope='';
 const gameDayFormat=new Intl.DateTimeFormat('de-DE',{weekday:'short',day:'2-digit',month:'2-digit'});
 const gameMonthFormat=new Intl.DateTimeFormat('de-DE',{month:'long',year:'numeric'});
+function monthDisplayName(key){
+ const date=new Date(key+'-01T12:00:00');
+ return Number.isFinite(date.getTime())?gameMonthFormat.format(date):'Ohne Datum';
+}
 function gameMonthKey(g){
  const value=String(g.date||'').slice(0,7);
  return /^\d{4}-(0[1-9]|1[0-2])$/.test(value)?value:'undated';
@@ -2612,7 +2792,7 @@ function groupGamesByMonth(list,showMatches){
  for(const game of list){
    const key=gameMonthKey(game);
    if(!groups.has(key)){
-     const label=key==='undated'?'Ohne Datum':gameMonthFormat.format(new Date(key+'-01T12:00:00'));
+     const label=monthDisplayName(key);
      const expanded=gameMonthChoices.get(key)??(showMatches||key>=current||groups.size===0);
      groups.set(key,{key,label,expanded,games:[]});
    }
@@ -2631,13 +2811,65 @@ function toggleGameMonth(key,expanded){
    }
  }
 }
+// Die Navigationsleiste kann bei größerer Schrift oder beim Drehen höher werden.
+(function setupNavDock(){
+ const dock=document.getElementById('navDock');
+ if(!dock||!dock.getBoundingClientRect)return;
+ const updateHeight=()=>document.documentElement.style.setProperty('--nav-height',Math.ceil(dock.getBoundingClientRect().height)+'px');
+ updateHeight();
+ if(typeof ResizeObserver==='function')new ResizeObserver(updateHeight).observe(dock);
+ else window.addEventListener('resize',updateHeight);
+ const marker=document.getElementById('navMarker');
+ if(typeof IntersectionObserver==='function'){
+   new IntersectionObserver(([entry])=>dock.classList.toggle('docked',entry.boundingClientRect.bottom<=0)).observe(marker);
+ }else{
+   const update=()=>dock.classList.toggle('docked',dock.getBoundingClientRect().top<=0);
+   update();
+   window.addEventListener('scroll',update,{passive:true});
+ }
+})();
+// Für eine stabile Sortierung genau einmal pro Durchlauf auf die Uhr schauen.
+function orderGameList(games){
+ const now=Date.now();
+ return games.map(game=>{
+   const end=gameEndMs(game);
+   const part=!Number.isFinite(end)?2:end>now?0:1;
+   const hhmm=String(game.start||game.time||'').trim().match(/^(\d{1,2}):(\d{2})/);
+   const time=hhmm?Number(hhmm[1])*60+Number(hhmm[2]):1440;
+   return {game,part,time,date:String(game.date||'')};
+ }).sort((a,b)=>a.part-b.part||(a.part===1?-1:1)*(a.date.localeCompare(b.date)||a.time-b.time))
+   .map(item=>item.game);
+}
+function monthSummary(games){
+ const finished=[],planned=[];
+ for(const game of games){
+   if(game.cancelled)continue;
+   (hasEnded(game)?finished:planned).push(game);
+ }
+ const count=finished.length+planned.length;
+ const items=[];
+ function totals(list,isPlan){
+   if(!list.length)return;
+   const known=list.filter(g=>!actualPending(g));
+   const distances=list.map(g=>g.km).filter(k=>k!=null&&k!==''&&Number.isFinite(Number(k)));
+   const km=distances.length?km1(distances.reduce((sum,k)=>sum+Number(k),0))+' km':'– km';
+   const amount=known.length?money(sumFees(known)):'– €';
+   const kind=isPlan?'Geplant':planned.length?'Absolviert':'';
+   items.push('<span class="month-part">'+(kind?'<b>'+kind+'</b> ':'')+amount+' · '+km+'</span>');
+   if(list.length>known.length)items.push('<span class="month-pending">'+gameCount(list.length-known.length,'Gebühr offen','Gebühren offen')+'</span>');
+ }
+ totals(finished,false);
+ totals(planned,true);
+ if(games.length>count)items.push('<span>'+ (games.length-count)+' abgesagt</span>');
+ return (count?'<span class="month-count">'+gameCount(count)+'</span>':'')+'<span class="month-figures">'+items.join('')+'</span>';
+}
 function gameMonthHeading(group){
  const {key,label,expanded,games}=group;
  const marks=[['billed','abgerechnet','Zahlung ausstehend','Zahlungen ausstehend'],['due','offen','offen','offen'],['review','pruefen','Import prüfen','Importe prüfen']].map(([tone,filter,one,many])=>{
    const n=games.filter(g=>gameMatchesStatus(g,filter)).length;
    return n?`<span data-kind="${tone}">${gameCount(n,one,many)}</span>`:'';
  }).join('');
- return `<button type="button" class="month-toggle" data-month-toggle="${key}" aria-expanded="${expanded}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg><strong>${label}</strong><span class="month-count">${gameCount(games.length)}</span>${marks?'<span class="month-tasks">'+marks+'</span>':''}</button>`;
+ return `<button type="button" class="month-toggle" data-month-toggle="${key}" aria-expanded="${expanded}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg><strong>${label}</strong>${monthSummary(games)}${marks?'<span class="month-tasks">'+marks+'</span>':''}</button>`;
 }
 function gameDateTile(g){
  const d=new Date(String(g.date||'')+'T12:00:00'),time=g.start||g.time||'–';
@@ -2712,7 +2944,7 @@ function renderGames(){
  const halls=new Map(state.halls.map(h=>[String(h.id),h]));
  const hall=g=>halls.get(String(g.hallId));
  const base=filteredGames(false,'all').filter(g=>!q||[g.home,g.away,g.league,g.assoc,g.date,deDate(g.date),hall(g)?.name].some(v=>String(v||'').toLocaleLowerCase('de').includes(q)));
- const list=base.filter(g=>gameMatchesStatus(g,status)).sort((a,b)=>String(b.date||'').localeCompare(a.date||'')||(b.start||'').localeCompare(a.start||''));
+ const list=orderGameList(base.filter(g=>gameMatchesStatus(g,status)));
  const groups=groupGamesByMonth(list,!!q||status!=='all');
  const cards=$('gamesCards'),body=$('gamesBody'),rows=[];
  cards.replaceChildren();
@@ -3216,9 +3448,10 @@ function renderReport(){
  renderPayments(billed);
  $('repPlayed').textContent=past.length;$('repPlayedSub').textContent=`von ${gameCount(a.length,'Spiel','Spielen')} im Zeitraum`;$('repEarned').textContent=money(earned);$('repPaid').textContent=money(paid);$('repPaidSub').textContent=`${gameCount(paidGames.length)} bezahlt`;$('repOpen').textContent=money(open);$('repOpenSub').textContent=`${gameCount(due.length+billed.length)} noch nicht bezahlt`;
  $('repStatusSummary').innerHTML=`<div class="status-stat"><div class="muted">Bevorstehend</div><div class="n">${upcoming.length}</div><div class="small">${money(upcoming.reduce((s,g)=>s+effectiveAmount(g),0))} geplant</div></div><div class="status-stat"><div class="muted">Vergangen · offen</div><div class="n">${due.length}</div><div class="small">noch nicht abgerechnet</div></div><div class="status-stat"><div class="muted">Abgerechnet</div><div class="n">${billed.length}</div><div class="small bill-text">${money(billedTotal)} ausstehend</div></div><div class="status-stat"><div class="muted">Bezahlt</div><div class="n">${paidGames.length}</div><div class="small">${money(paid)}</div></div>`;
- const monthly={};for(const g of past){const key=String(g.date||'').slice(0,7);if(!/^\d{4}-\d{2}$/.test(key))continue;monthly[key]=(monthly[key]||0)+effectiveAmount(g)}
- const monthKeys=Object.keys(monthly).sort().reverse().slice(0,8);const maxMonth=Math.max(1,...monthKeys.map(k=>monthly[k]));
- const monthBox=$('repMonthlyChart');if(monthBox){monthBox.replaceChildren();if(!monthKeys.length){monthBox.textContent='Noch keine abgeschlossenen Spiele im ausgewählten Zeitraum.'}else{for(const key of monthKeys){const row=document.createElement('div');row.className='finance-month-row';const label=document.createElement('span');label.className='finance-label';const parts=key.split('-');label.textContent=parts[1]+'.'+parts[0];const track=document.createElement('div');track.className='finance-track';const fill=document.createElement('div');fill.className='finance-fill';fill.style.width=Math.max(0,Math.min(100,100*monthly[key]/maxMonth))+'%';track.append(fill);const val=document.createElement('strong');val.textContent=money(monthly[key]);row.append(label,track,val);monthBox.append(row)}}}
+ const knownMonths=new Set();
+ const monthly={};for(const g of past){const key=String(g.date||'').slice(0,7);if(!actualPending(g))knownMonths.add(key);if(!/^\d{4}-\d{2}$/.test(key))continue;monthly[key]=(monthly[key]||0)+effectiveAmount(g)}
+ const monthKeys=Object.keys(monthly).sort().reverse();const maxMonth=Math.max(1,...monthKeys.map(k=>monthly[k]));
+ const monthBox=$('repMonthlyChart');if(monthBox){monthBox.replaceChildren();if(!monthKeys.length){monthBox.textContent='Noch keine abgeschlossenen Spiele im ausgewählten Zeitraum.'}else{for(const key of monthKeys){const row=document.createElement('div');row.className='finance-month-row';const label=document.createElement('span');label.className='finance-label';label.textContent=monthDisplayName(key);const track=document.createElement('div');track.className='finance-track';const fill=document.createElement('div');fill.className='finance-fill';fill.style.width=Math.max(0,Math.min(100,100*monthly[key]/maxMonth))+'%';track.append(fill);const val=document.createElement('strong');val.textContent=knownMonths.has(key)?money(monthly[key]):'–';row.append(label,track,val);monthBox.append(row)}}}
  const payBox=$('repPaymentVisual');if(payBox){
   payBox.replaceChildren();
   const base=Math.max(0,earned),paidShown=Math.max(0,Math.min(base,paid)),pct=base>0?100*paidShown/base:0;
@@ -3231,13 +3464,19 @@ function renderReport(){
   for(const [color,name,value] of [['#16a34a','Bezahlt',paid],['var(--bill)','Abgerechnet',billedTotal],['#ea8b23','Noch offen',sumFees(due)]]){const row=document.createElement('div');row.className='finance-payment-legend-row';const label=document.createElement('span');const dot=document.createElement('i');dot.style.background=color;label.append(dot,document.createTextNode(name));const amount=document.createElement('strong');amount.textContent=money(value);row.append(label,amount);legend.append(row)}
   visual.append(donut,legend);payBox.append(visual);
  }
- if($('repPaymentNote'))$('repPaymentNote').textContent=gameCount(upcoming.length,'bevorstehendes Spiel','bevorstehende Spiele')+' · '+money(upcoming.reduce((n,g)=>n+effectiveAmount(g),0))+' geplant (nicht als verdient gezählt)';
+ if($('repPaymentNote')){
+   const pending=upcoming.filter(actualPending).length;
+   const parts=[gameCount(upcoming.length,'bevorstehendes Spiel','bevorstehende Spiele')];
+   if(pending<upcoming.length)parts.push(money(sumFees(upcoming))+' geplant');
+   if(pending)parts.push(gameCount(pending,'Gebühr offen','Gebühren offen'));
+   $('repPaymentNote').textContent=parts.join(' · ');
+ }
  const assocBox=$('repAssocBreakdown');if(assocBox){assocBox.replaceChildren();for(const assoc of ['DEB','BEV']){const games=a.filter(g=>g.assoc===assoc),done=games.filter(g=>hasEnded(g)),paidDone=done.filter(g=>g.billingStatus==='bezahlt');const card=document.createElement('div');card.className='association-card';const heading=document.createElement('strong');heading.textContent=assoc;const count=document.createElement('span');count.textContent=done.length+' absolviert · '+games.filter(g=>!hasEnded(g)).length+' bevorstehend';const value=document.createElement('b');value.textContent=money(done.reduce((n,g)=>n+effectiveAmount(g),0));const sub=document.createElement('small');sub.textContent=money(paidDone.reduce((n,g)=>n+effectiveAmount(g),0))+' bezahlt';card.append(heading,count,value,sub);assocBox.append(card)}}
  $('repFinanceDetails').innerHTML=`<div class="mini-list"><div class="mini-row"><span>Regelgebühren vergangener Spiele</span><strong>${money(rule)}</strong></div><div class="mini-row"><span>Abweichung tatsächlich / Regel</span><strong>${money(earned-rule)}</strong></div><div class="mini-row"><span>BEV-Spielabgaben</span><strong>${money(levy)}</strong></div><div class="mini-row"><span>Gefahrene Kilometer</span><strong>${km1(km)} km</strong></div></div>`;
  const lg={};for(const g of past){const k=g.assoc+'|'+g.league;lg[k]??={assoc:g.assoc,league:g.league,n:0,rule:0,actual:0,km:0};lg[k].n++;lg[k].rule+=feeRule(g);lg[k].actual+=effectiveAmount(g);lg[k].km+=Number(g.km||0)}
- $('repLeagueBody').innerHTML=Object.values(lg).sort((x,y)=>x.assoc.localeCompare(y.assoc)||x.league.localeCompare(y.league,'de',{numeric:true})).map(x=>`<tr><td>${x.assoc}</td><td>${x.league}</td><td class="right">${x.n}</td><td class="right">${money(x.rule)}</td><td class="right">${money(x.actual)}</td><td class="right">${km1(x.km)}</td></tr>`).join('')||'<tr><td colspan="6" class="muted">Keine Spiele im gewählten Zeitraum.</td></tr>';
+ $('repLeagueBody').innerHTML=Object.values(lg).sort((x,y)=>x.assoc.localeCompare(y.assoc)||x.league.localeCompare(y.league,'de',{numeric:true})).map(x=>`<tr><td>${escapeHtml(x.assoc)}</td><td>${escapeHtml(x.league)}</td><td class="right">${x.n}</td><td class="right">${money(x.rule)}</td><td class="right">${money(x.actual)}</td><td class="right">${km1(x.km)}</td></tr>`).join('')||'<tr><td colspan="6" class="muted">Keine Spiele im gewählten Zeitraum.</td></tr>';
  const rg={};for(const g of past){const k=g.role||'–';rg[k]??={role:k,n:0,actual:0,km:0};rg[k].n++;rg[k].actual+=effectiveAmount(g);rg[k].km+=Number(g.km||0)}
- $('repRoleBody').innerHTML=Object.values(rg).sort((x,y)=>x.role.localeCompare(y.role)).map(x=>`<tr><td>${x.role}</td><td class="right">${x.n}</td><td class="right">${money(x.actual)}</td><td class="right">${km1(x.km)}</td></tr>`).join('')||'<tr><td colspan="4" class="muted">Keine Daten.</td></tr>';
+ $('repRoleBody').innerHTML=Object.values(rg).sort((x,y)=>x.role.localeCompare(y.role)).map(x=>`<tr><td>${escapeHtml(x.role)}</td><td class="right">${x.n}</td><td class="right">${money(x.actual)}</td><td class="right">${km1(x.km)}</td></tr>`).join('')||'<tr><td colspan="4" class="muted">Keine Daten.</td></tr>';
 }
 function statisticsGames(){
  const season=$('statsSeasonFilter')?.value||'all',year=$('statsYearFilter')?.value||'all',assoc=$('statsAssocFilter')?.value||'all',period=$('statsPeriodFilter')?.value||'past';
@@ -3275,14 +3514,50 @@ function statsBarGroup(id,items,total,mode){
 }
 let statsShowAllVenues=false;
 function statsDonutGroup(id,items,total,colors){
- const root=$(id);if(!root)return;root.replaceChildren();if(!items.length){root.textContent='Keine Spiele im gewählten Zeitraum.';return}
- const chart=document.createElement('div');chart.className='stats-donut';chart.setAttribute('role','img');chart.setAttribute('aria-label',items.map(x=>x.label+': '+x.n+' Spiele').join(', '));
+ const root=$(id);if(!root)return;root.replaceChildren();root.dataset.empty=String(!items.length);if(!items.length){root.textContent='Keine Spiele im gewählten Zeitraum.';return}
+ const chart=document.createElement('div');chart.className='stats-donut';chart.setAttribute('role','img');chart.setAttribute('aria-label',items.map(x=>x.label+': '+gameCount(x.n)).join(', '));
  let cursor=0;const stops=[];for(let i=0;i<items.length;i++){const next=cursor+(total?items[i].n/total*100:0);stops.push(`${colors[i%colors.length]} ${cursor.toFixed(3)}% ${next.toFixed(3)}%`);cursor=next}chart.style.background='conic-gradient('+stops.join(',')+')';
- const center=document.createElement('div');center.className='stats-donut-center';const n=document.createElement('strong');n.textContent=total;const small=document.createElement('small');small.textContent='Spiele';center.append(n,small);chart.append(center);
+ const center=document.createElement('div');center.className='stats-donut-center';const n=document.createElement('strong');n.textContent=total;const small=document.createElement('small');small.textContent=total===1?'Spiel':'Spiele';center.append(n,small);chart.append(center);
  const legend=document.createElement('div');legend.className='stats-donut-legend';for(let i=0;i<items.length;i++){const x=items[i],line=document.createElement('div');line.className='stats-legend-row';const dot=document.createElement('i');dot.className='dot';dot.style.background=colors[i%colors.length];const label=document.createElement('span');label.textContent=x.label;const value=document.createElement('span');value.className='value';value.textContent=x.n+' · '+(total?(x.n/total*100).toLocaleString('de-DE',{maximumFractionDigits:1}):'0')+' %';const detail=document.createElement('div');detail.className='detail';detail.textContent=money(x.fees)+' · '+km1(x.km)+' km';line.append(dot,label,value,detail);legend.append(line)}root.append(chart,legend)
 }
-function statsSeasonChart(items){const root=$('statsSeason');if(!root)return;root.replaceChildren();if(!items.length){root.textContent='Keine Spiele im gewählten Zeitraum.';return}const max=Math.max(1,...items.map(x=>x.n));for(const x of items){const row=document.createElement('div');row.className='stats-season-row';const label=document.createElement('strong');label.textContent=x.label;const track=document.createElement('div');track.className='stats-season-track';const fill=document.createElement('div');fill.className='stats-season-fill';fill.style.width=(x.n/max*100)+'%';track.append(fill);const value=document.createElement('span');value.className='value';value.textContent=x.n+' Spiele';const detail=document.createElement('span');detail.className='stats-season-detail';detail.textContent=money(x.fees)+' Gebühren · '+km1(x.km)+' km';row.append(label,track,value,detail);root.append(row)}}
-function statsVenueRanking(items){const root=$('statsVenues'),btn=$('statsVenuesToggle');if(!root)return;root.replaceChildren();if(btn){btn.hidden=items.length<=5;btn.textContent=statsShowAllVenues?'Weniger anzeigen':'Alle '+items.length+' anzeigen'}if(!items.length){root.textContent='Keine Spielorte im gewählten Zeitraum.';return}const max=Math.max(1,...items.map(x=>x.n));for(const [i,x] of (statsShowAllVenues?items:items.slice(0,5)).entries()){const row=document.createElement('div');row.className='stats-venue-row';const rank=document.createElement('span');rank.className='stats-venue-rank';rank.textContent=i+1;const main=document.createElement('div');main.className='stats-venue-main';const name=document.createElement('div');name.className='stats-venue-name';name.textContent=x.label;const track=document.createElement('div');track.className='stats-venue-track';const fill=document.createElement('div');fill.className='stats-venue-fill';fill.style.width=x.n/max*100+'%';track.append(fill);main.append(name,track);const meta=document.createElement('div');meta.className='stats-venue-meta';meta.textContent=x.n+' Spiele';const detail=document.createElement('div');detail.className='stats-venue-detail';detail.textContent=money(x.fees)+' · '+km1(x.km)+' km';meta.append(detail);row.append(rank,main,meta);root.append(row)}}
+function statsSeasonChart(items){const root=$('statsSeason');if(!root)return;root.replaceChildren();if(!items.length){root.textContent='Keine Spiele im gewählten Zeitraum.';return}const max=Math.max(1,...items.map(x=>x.n));for(const x of items){const row=document.createElement('div');row.className='stats-season-row';const label=document.createElement('strong');label.textContent=x.label;const track=document.createElement('div');track.className='stats-season-track';const fill=document.createElement('div');fill.className='stats-season-fill';fill.style.width=(x.n/max*100)+'%';track.append(fill);const value=document.createElement('span');value.className='value';value.textContent=gameCount(x.n);const detail=document.createElement('span');detail.className='stats-season-detail';detail.textContent=money(x.fees)+' Gebühren · '+km1(x.km)+' km';row.append(label,track,value,detail);root.append(row)}}
+function statsVenueRanking(items){const root=$('statsVenues'),btn=$('statsVenuesToggle');if(!root)return;root.replaceChildren();if(btn){btn.hidden=items.length<=5;btn.textContent=statsShowAllVenues?'Weniger anzeigen':'Alle '+items.length+' anzeigen'}if(!items.length){root.textContent='Keine Spielorte im gewählten Zeitraum.';return}const max=Math.max(1,...items.map(x=>x.n));for(const [i,x] of (statsShowAllVenues?items:items.slice(0,5)).entries()){const row=document.createElement('div');row.className='stats-venue-row';const rank=document.createElement('span');rank.className='stats-venue-rank';rank.textContent=i+1;const main=document.createElement('div');main.className='stats-venue-main';const name=document.createElement('div');name.className='stats-venue-name';name.textContent=x.label;const track=document.createElement('div');track.className='stats-venue-track';const fill=document.createElement('div');fill.className='stats-venue-fill';fill.style.width=x.n/max*100+'%';track.append(fill);main.append(name,track);const meta=document.createElement('div');meta.className='stats-venue-meta';meta.textContent=gameCount(x.n);const detail=document.createElement('div');detail.className='stats-venue-detail';detail.textContent=money(x.fees)+' · '+km1(x.km)+' km';meta.append(detail);row.append(rank,main,meta);root.append(row)}}
+function renderMonthlyStats(completed){
+ const metric=$('statsMonthlyMetric').value||'fees',root=$('statsMonthly');
+ root.dataset.metric=metric;
+ const byMonth=new Map();
+ for(const g of completed){
+   const key=gameMonthKey(g);
+   if(key==='undated')continue;
+   const val=byMonth.get(key)||{games:0,fees:0,km:0,verified:0};
+   val.games++;
+   if(!g.needsReview&&!importRequiredMissing(g)){
+     val.verified++;
+     val.fees+=effectiveAmount(g);
+     val.km+=Number(g.km||0);
+   }
+   byMonth.set(key,val);
+ }
+ if(!byMonth.size){
+   root.textContent='Keine absolvierten Spiele im gewählten Zeitraum.';
+   return;
+ }
+ const keys=[...byMonth.keys()].sort().reverse();
+ const max=Math.max(1,...keys.map(k=>byMonth.get(k)[metric]));
+ const head='<tr><th scope="col">Monat</th><th scope="col" class="scale" aria-label="Monatsvergleich"></th><th scope="col" class="col-fees">Gebühren</th><th scope="col" class="col-games">Spiele</th><th scope="col" class="col-km">Kilometer</th></tr>';
+ const rows=keys.map(key=>{
+   const v=byMonth.get(key),pct=Math.max(0,100*v[metric]/max);
+   const name=monthDisplayName(key),short=key.slice(5)+'.'+key.slice(0,4);
+   return `<tr class="monthly-row">
+     <th scope="row"><span class="long-month">${name}</span><span class="short-month">${short}</span></th>
+     <td class="scale" aria-hidden="true"><div class="stats-track"><div class="monthly-fill" style="width:${pct.toFixed(3)}%"></div></div></td>
+     <td class="col-fees">${v.verified?money(v.fees):'–'}</td>
+     <td class="col-games">${v.games}</td>
+     <td class="col-km">${v.verified?km1(v.km)+' km':'–'}</td>
+   </tr>`;
+ }).join('');
+ root.innerHTML='<table aria-label="Monatsvergleich der absolvierten Spiele"><thead>'+head+'</thead><tbody>'+rows+'</tbody></table>';
+}
 function renderStatistics(){
  if(!$('statsAge'))return;
  const games=statisticsGames(),completed=games.filter(g=>hasEnded(g)),total=games.length;
@@ -3291,15 +3566,12 @@ function renderStatistics(){
  const notice=$('statsIncompleteNotice');if(notice){notice.hidden=!incomplete.length;notice.textContent=incomplete.length+' vergangene '+(incomplete.length===1?'Ansetzung benötigt':'Ansetzungen benötigen')+' noch eine Importprüfung. Diese Einsätze zählen zur Anzahl, fehlende Gebühren und Strecken werden aber nicht als 0 in Durchschnitte eingerechnet.'}
  $('statsTotal').textContent=String(total);$('statsEarned').textContent=money(earned);$('statsAvgFee').textContent=verified.length?money(earned/verified.length):'–';$('statsAvgKm').textContent=withKm.length?km1(km/withKm.length)+' km':'–';
  const group=(keyFn)=>{const map=new Map();for(const g of games){const label=keyFn(g),v=map.get(label)||{label,n:0,fees:0,km:0};v.n++;if(hasEnded(g)&&!g.needsReview&&!importRequiredMissing(g)){v.fees+=effectiveAmount(g);v.km+=Number(g.km||0)}map.set(label,v)}return [...map.values()].sort((a,b)=>b.n-a.n||a.label.localeCompare(b.label,'de'))};
- statsDonutGroup('statsAge',group(statsAgeName),total,['#0d9488','#39c5b2','#84e1d0','#a7b9b8','#d5e6e3','#138b78']);
- statsDonutGroup('statsRole',group(g=>String(g.role||'Unbekannt')),total,['#7c3aed','#a78bfa','#d2bcff','#b0a3c6']);
+ statsDonutGroup('statsAge',group(statsAgeName),total,['#0d9488','#4983ed','#f59e37','#a888f9','#cf5280','#74cec5','#95b865','#6888a8']);
+ statsDonutGroup('statsRole',group(g=>String(g.role||'Unbekannt')),total,['#8656e8','#4b9df5','#ef962c','#95a3b8']);
  statsSeasonChart(group(g=>seasonFromDate(g.date)||'Unbekannt'));
  statsVenueRanking(group(statsVenueName));
- const monthly=new Map();for(const g of completed){const key=String(g.date||'').slice(0,7);if(!/^\d{4}-\d{2}$/.test(key))continue;const v=monthly.get(key)||{games:0,fees:0,km:0};v.games++;if(!g.needsReview&&!importRequiredMissing(g)){v.fees+=effectiveAmount(g);v.km+=Number(g.km||0)}monthly.set(key,v)}
- const metric=$('statsMonthlyMetric')?.value||'fees',root=$('statsMonthly');root.replaceChildren();const keys=[...monthly.keys()].sort().reverse().slice(0,12);const max=Math.max(1,...keys.map(k=>monthly.get(k)[metric]));
- if(!keys.length){root.textContent='Noch keine absolvierten Spiele im gewählten Zeitraum.';return}
- root.dataset.metric=metric;
- for(const key of keys){const v=monthly.get(key)[metric],row=document.createElement('div');row.className='stats-row monthly-row';const label=document.createElement('span');label.textContent=key.slice(5)+'.'+key.slice(0,4);const track=document.createElement('div');track.className='stats-track';const fill=document.createElement('div');fill.className='stats-fill monthly-fill';fill.style.width=(100*v/max)+'%';track.append(fill);const value=document.createElement('strong');value.textContent=metric==='fees'?money(v):metric==='km'?km1(v)+' km':String(v)+' Spiele';row.append(label,track,value);root.append(row)}
+ renderMonthlyStats(completed);
+
 }
 function exportGamesCsv(){
  const a=reportGames().slice().sort((x,y)=>(x.date||'').localeCompare(y.date||''));
@@ -3932,7 +4204,7 @@ setTimeout(async()=>{await cloudStartupSync();if(!billingReady){billingReady=tru
 <script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=7.7.0', {updateViaCache:'none'}).then(reg => reg.update()).catch(err => console.warn('Service Worker:', err));
+    navigator.serviceWorker.register('./sw.js?v=7.8.0', {updateViaCache:'none'}).then(reg => reg.update()).catch(err => console.warn('Service Worker:', err));
   });
 }
 (() => {
