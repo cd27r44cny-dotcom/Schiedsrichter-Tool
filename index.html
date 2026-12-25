@@ -1029,11 +1029,28 @@ html:has(#gameDlg[open]){overflow:hidden}
  .insights .home-icon{color:color-mix(in srgb,var(--tone) 85%,var(--text))}
 }
 #statistics .stats-donut-panel[data-empty=true]{display:block;color:var(--muted);font-size:14px}
+</style>
+<style id="app-scroll-v781">
+/* In der installierten iOS-App bleibt die Dokumentfläche hinter der Systemleiste ruhig.
+   Nur der Inhalt innerhalb der nutzbaren Fläche scrollt. Dialoge bleiben außerhalb. */
+@media screen {
+ html.ios-app,html.ios-app body{height:100%;overflow:hidden;overscroll-behavior:none;background:var(--bg)}
+ .ios-app #appScroll{
+   position:fixed;top:0;top:env(safe-area-inset-top,0px);left:0;right:0;bottom:0;
+   overflow:auto;overscroll-behavior-y:contain;background:var(--bg);
+   clip-path:inset(0);
+ }
+ .ios-app #navDock.docked:before{display:none}
+ .ios-app body:has(#statusUndo:not([hidden])){padding-bottom:0}
+ .ios-app body:has(#statusUndo:not([hidden])) #appScroll>.wrap{padding-bottom:calc(118px + env(safe-area-inset-bottom,0px))}
+ .ios-app body:has(dialog[open]) #appScroll{overflow:hidden}
+}
 </style></head>
 <body>
+<div id="appScroll">
 <div class="wrap">
   <h1 style="margin:0 0 4px">Schiedsrichter-Verwaltung</h1>
-  <div class="muted" style="margin-bottom:14px">Version 7.8.0 PWA · Einsätze & Abrechnung</div>
+  <div class="muted" style="margin-bottom:14px">Version 7.8.1 PWA · Einsätze & Abrechnung</div>
 
   <div id="navMarker" aria-hidden="true"></div>
   <div id="navDock"><div class="top">
@@ -1398,7 +1415,8 @@ html:has(#gameDlg[open]){overflow:hidden}
 <div id="teamAliasList" style="margin-top:8px"></div>
 </div>
 </div></div></div></div></section>
-  <div class="muted" style="text-align:center;margin:22px 0 8px">Schiedsrichter-Verwaltung 7.8.0 PWA · lokal + optional verschlüsselte Konto-Anmeldung für Cloud-Sync</div>
+  <div class="muted" style="text-align:center;margin:22px 0 8px">Schiedsrichter-Verwaltung 7.8.1 PWA · lokal + optional verschlüsselte Konto-Anmeldung für Cloud-Sync</div>
+</div>
 </div>
 
 <div id="statusUndo" hidden>
@@ -2334,7 +2352,7 @@ function openDueGames(){
  $('gameAssocFilter').value=$('dashAssoc').value;
  $('gameSearch').value='';$('gameStatusFilter').value='offen';
  renderGames();location.hash='#games';showHashView();
- requestAnimationFrame(()=>window.scrollTo(0,0));
+ requestAnimationFrame(()=>scrollAppTo(0));
 }
 function openPayments(){
  for(const id of ['Season','Year','Assoc'])$('report'+id).value=$('dash'+id).value;
@@ -2811,6 +2829,15 @@ function toggleGameMonth(key,expanded){
    }
  }
 }
+// Im Browser scrollt weiterhin das Fenster. Im iOS-Startbildschirm-Modus
+// bleiben Navigation und Tabellenkopf im selben Scrollbereich wie die Liste.
+const iosHomeApp = navigator.standalone===true ||
+  (window.matchMedia?.('(display-mode: standalone)').matches && window.CSS?.supports?.('-webkit-touch-callout','none'));
+const appScrollPane = iosHomeApp ? document.getElementById('appScroll') : null;
+if(appScrollPane) document.documentElement.classList.add('ios-app');
+function appScrollY(){ return appScrollPane ? appScrollPane.scrollTop : window.scrollY }
+function scrollAppTo(y){ (appScrollPane || window).scrollTo(0,y) }
+
 // Die Navigationsleiste kann bei größerer Schrift oder beim Drehen höher werden.
 (function setupNavDock(){
  const dock=document.getElementById('navDock');
@@ -2820,12 +2847,18 @@ function toggleGameMonth(key,expanded){
  if(typeof ResizeObserver==='function')new ResizeObserver(updateHeight).observe(dock);
  else window.addEventListener('resize',updateHeight);
  const marker=document.getElementById('navMarker');
+ if(appScrollPane){
+   dock.addEventListener('click',event=>{
+     if(event.target.closest('a.navlink'))requestAnimationFrame(()=>scrollAppTo(0));
+   });
+ }
+ const paneTop=()=>appScrollPane ? appScrollPane.getBoundingClientRect().top : 0;
  if(typeof IntersectionObserver==='function'){
-   new IntersectionObserver(([entry])=>dock.classList.toggle('docked',entry.boundingClientRect.bottom<=0)).observe(marker);
+   new IntersectionObserver(([entry])=>dock.classList.toggle('docked',entry.boundingClientRect.bottom<=paneTop()),{root:appScrollPane}).observe(marker);
  }else{
-   const update=()=>dock.classList.toggle('docked',dock.getBoundingClientRect().top<=0);
+   const update=()=>dock.classList.toggle('docked',dock.getBoundingClientRect().top<=paneTop());
    update();
-   window.addEventListener('scroll',update,{passive:true});
+   (appScrollPane || window).addEventListener('scroll',update,{passive:true});
  }
 })();
 // Für eine stabile Sortierung genau einmal pro Durchlauf auf die Uhr schauen.
@@ -3419,7 +3452,7 @@ async function synchronizeEasyRef(automatic=false){
 $('syncEasyRef').onclick=()=>synchronizeEasyRef(false);
 window.printInvoice=function(id){
  const g=state.games.find(x=>x.id===id);if(!g||!invoiceReady(g))return;
- try{sessionStorage.setItem('sr_invoice_return',JSON.stringify({gameId:id,scrollY:window.scrollY,ts:Date.now(),monthChoices:[...gameMonthChoices],
+ try{sessionStorage.setItem('sr_invoice_return',JSON.stringify({gameId:id,scrollY:appScrollY(),ts:Date.now(),monthChoices:[...gameMonthChoices],
    filters:Object.fromEntries(['gameSeasonFilter','gameYearFilter','gameAssocFilter','gameStatusFilter','gameSearch'].map(key=>[key,$(key).value]))}));}catch(e){}
  const p=state.personal||{},h=state.halls.find(x=>x.id===g.hallId);
  const {invKm,travel,fee,hotel,other,total}=invoiceParts(g);
@@ -3714,7 +3747,7 @@ function restoreInvoiceReturn(){
    if(target)gameMonthChoices.set(gameMonthKey(target),true);
    renderGames();
  }
- requestAnimationFrame(()=>requestAnimationFrame(()=>{const row=[...document.querySelectorAll('[data-game-id]')].find(el=>el.dataset.gameId===String(r.gameId)&&el.getClientRects().length);if(row)row.scrollIntoView({block:'center'});else if(Number.isFinite(r.scrollY))window.scrollTo(0,r.scrollY)}));
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{const row=[...document.querySelectorAll('[data-game-id]')].find(el=>el.dataset.gameId===String(r.gameId)&&el.getClientRects().length);if(row)row.scrollIntoView({block:'center'});else if(Number.isFinite(r.scrollY))scrollAppTo(r.scrollY)}));
 }
 
 const appearanceKey='sr_tool_appearance_v1';
@@ -4204,7 +4237,7 @@ setTimeout(async()=>{await cloudStartupSync();if(!billingReady){billingReady=tru
 <script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=7.8.0', {updateViaCache:'none'}).then(reg => reg.update()).catch(err => console.warn('Service Worker:', err));
+    navigator.serviceWorker.register('./sw.js?v=7.8.1', {updateViaCache:'none'}).then(reg => reg.update()).catch(err => console.warn('Service Worker:', err));
   });
 }
 (() => {
