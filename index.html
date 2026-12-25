@@ -424,11 +424,192 @@ body:has(#statusUndo:not([hidden])){padding-bottom:calc(88px + env(safe-area-ins
  .tasks-beside:not(.few-games) #dashTodo{grid-template-columns:repeat(2,minmax(0,1fr))}
  .tasks-beside #dashTodo .dash-task:last-child:nth-child(odd){grid-column:1/-1}
 }
+</style>
+<style id="game-editor-v760">
+/* Spiele auf dem iPad. Nur der Inhalt scrollt, Kopf und Aktionen bleiben am Platz. */
+#gameDlg{
+ --ge-gap:14px;--ge-pad:16px;--ge-row:11px;--ge-field:42px;
+ --ge-purple:#8656e8;--ge-green:#15965c;--ge-orange:#eb821c;--ge-teal:#0c9897;
+ width:min(1220px, max(85vw, 1000px), calc(100vw - 32px));max-width:calc(100% - 24px);
+ max-height:94vh;max-height:94dvh;overflow:hidden;padding:0;margin:auto;
+ border-radius:21px;border:1px solid var(--border);background:var(--card);color:var(--text);
+ box-shadow:0 28px 90px rgba(9,20,45,.24);overscroll-behavior:contain;
+}
+#gameDlg::backdrop{background:rgba(11,21,41,.48);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+html:has(#gameDlg[open]){overflow:hidden}
+#gameForm{display:flex;flex-direction:column;max-height:calc(94vh - 2px);max-height:calc(94dvh - 2px);padding:0;text-align:left}
+#gameForm [hidden]{display:none!important}
+#gameForm button,#gameForm summary,#gameForm select{cursor:pointer;touch-action:manipulation}
+#gameForm button:disabled{opacity:.6;cursor:progress}
+#gameForm svg{width:18px;height:18px;flex:none;display:block;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#gameForm h2,#gameForm h3,#gameForm p{margin:0}
+.ge-head,.ge-foot{display:flex;flex:none;gap:12px;align-items:center;background:var(--card)}
+.ge-head{padding:16px 21px;border-bottom:1px solid var(--border)}
+.ge-heading{flex:1;min-width:0}
+.ge-kicker{display:flex;align-items:center;gap:10px;font-weight:650;font-size:13px;color:var(--muted)}
+#editorStatus{display:inline-flex;align-items:center;gap:6px;max-width:100%;font-size:12px;line-height:1.4;padding:3px 9px;border-radius:20px;--tone:var(--accent);background:var(--tablehead);background:color-mix(in srgb,var(--tone) 12%,var(--card));color:var(--text)}
+#editorStatus[data-status=paid]{--tone:var(--ge-green)}
+#editorStatus[data-status=billed]{--tone:var(--bill)}
+#editorStatus[data-status=due]{--tone:var(--due)}
+#editorStatus[data-status=review]{--tone:var(--ge-purple)}
+#editorStatus[data-status=cancelled]{--tone:var(--muted)}
+#editorStatus:before,.ge-segments i{content:"";flex:none;width:8px;height:8px;background:var(--tone);border-radius:50%}
+#gameForm #gameMatch{font-size:clamp(20px,1.8vw,25px);letter-spacing:-.026em;line-height:1.2;font-weight:740;margin:5px 0 4px;overflow-wrap:anywhere;outline:none}
+#gameSummary{font-size:14px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.ge-iconbtn{display:grid;place-items:center;flex:none;width:44px;height:44px;align-self:flex-start;border-radius:50%;border:1px solid var(--border);background:var(--bg);color:var(--text)}
+#gameForm .ge-iconbtn svg{width:21px;height:21px}
+.ge-iconbtn:hover{background:var(--hover)}
+#gameScroll{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;scroll-padding:16px;padding:var(--ge-pad);background:var(--bg)}
+.ge-columns,.ge-row,.ge-extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ge-gap)}
+.ge-stack{display:flex;flex-direction:column;min-width:0;gap:var(--ge-gap)}
+.ge-card{display:flex;flex-direction:column;min-width:0;gap:var(--ge-row);padding:var(--ge-pad);background:var(--card);border-radius:15px;border:1px solid var(--border);box-shadow:var(--shadow);--tone:var(--accent)}
+.ge-line,.ge-line h3,.ge-line h3 span,.ge-absence,.ge-absence span,.ge-note small,.ge-link,#editorInvoice{display:flex;align-items:center;gap:8px}
+.ge-line,.ge-absence{justify-content:space-between}
+.ge-line{min-height:30px}
+#gameForm .ge-line h3{font-size:17px;font-weight:710;letter-spacing:-.02em;line-height:1.25}
+.ge-line h3 span{width:31px;height:31px;flex:none;justify-content:center;border-radius:10px;color:var(--tone);color:color-mix(in srgb,var(--tone) 86%,var(--text));background:var(--tablehead);background:color-mix(in srgb,var(--tone) 12%,var(--card))}
+.ge-link{gap:5px;font-weight:600;min-height:40px;margin:-5px 0;font-size:13px;line-height:1.25;justify-content:flex-end;text-align:right;padding:4px 2px;color:var(--accent);background:none;border:0;border-radius:7px}
+#gameForm .ge-link svg{width:16px;height:16px}
+.ge-link:hover{text-decoration:underline}
+.ge-row{gap:10px 12px;min-width:0}
+.ge-schedule{grid-template-columns:.75fr 1.1fr 1fr}
+#gameForm .field{font-size:13px;line-height:1.25;font-weight:550;min-width:0;gap:5px;color:var(--muted)}
+#gameForm .field :is(input,select,textarea){
+ display:block;min-width:0;width:100%;max-width:100%;min-height:var(--ge-field);height:var(--ge-field);
+ font-size:15px;line-height:1.25;color:var(--text);font-weight:450;background:var(--field);
+ padding:7px 10px;margin:0;border-radius:9px;border:1px solid var(--border);font-variant-numeric:tabular-nums;
+}
+#gameForm .field select{padding-inline:7px;text-overflow:ellipsis}
+#gameForm input:is([type=time],[type=date]){-webkit-appearance:none;appearance:none;text-align:left}
+#gameForm input::-webkit-date-and-time-value{text-align:left;margin:0;min-height:1.25em}
+#gameForm .field :is(input,select,textarea):focus{outline:2px solid color-mix(in srgb,var(--accent) 25%,transparent);outline-offset:1px;border-color:var(--accent)}
+.ge-refs{--tone:var(--ge-purple);flex:1}
+.ge-note{flex:1;min-height:122px}
+.ge-note>span{display:flex;justify-content:space-between;align-items:center}
+.ge-note small{font-size:12px;font-weight:450;gap:4px}
+#gameForm .ge-note small svg{width:13px;height:13px}
+#gameForm .field #gNote{flex:1;resize:vertical;height:102px;min-height:102px;line-height:1.4;padding:8px 10px}
+.ge-billing{--tone:var(--ge-green)}
+.ge-money{position:relative;display:block}
+.ge-money b{position:absolute;right:13px;top:50%;transform:translateY(-50%);color:var(--text);font-size:17px;pointer-events:none}
+#gameForm .ge-amounts input{font-size:19px;font-weight:690;height:46px}
+#gameForm #gRule{border-color:transparent;background:var(--tablehead)}
+#gameForm #gActual{padding-right:34px;border-color:color-mix(in srgb,var(--ge-green) 44%,var(--border));background:color-mix(in srgb,var(--ge-green) 5%,var(--field))}
+#gameForm #gActual::-webkit-inner-spin-button{-webkit-appearance:none}
+.ge-segments{display:grid;grid-template-columns:.86fr 1.24fr 1fr;gap:6px}
+.ge-segments button{display:flex;justify-content:center;align-items:center;gap:7px;padding:7px 4px;min-width:0;min-height:42px;color:var(--text);border:1px solid var(--border);border-radius:10px;background:var(--field);font-size:14px;font-weight:550}
+#statusOpen{--tone:var(--due)}
+#statusBilled{--tone:var(--bill)}
+#statusPaid{--tone:var(--ge-green)}
+.ge-segments button[aria-pressed=true]{border-color:var(--tone);background:color-mix(in srgb,var(--tone) 13%,var(--card));font-weight:700}
+.ge-segments button[aria-pressed=true] i{width:14px;height:14px;position:relative}
+.ge-segments button[aria-pressed=true] i:after{content:'';position:absolute;left:5px;top:2px;width:3px;height:7px;border:solid white;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#gameForm #billingInfo{font-size:13px;align-self:stretch}
+#gameForm #billingInfo:empty{display:none}
+#gameForm #billingInfo.bill-text{color:var(--danger)}
+#billingDates:has(#paidWrap[hidden]){grid-template-columns:1fr}
+.ge-travel{--tone:var(--ge-orange)}
+.ge-journey{grid-template-columns:1.1fr 1fr 1fr}
+.ge-absence{font-size:13px;min-height:24px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ge-absence strong{font-size:15px;color:var(--text)}
+.ge-prep{--tone:var(--ge-teal);flex:1;justify-content:center;gap:6px}
+#gameForm .prep-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#gameForm :is(.prep-checks label,.checkbox){cursor:pointer;font-size:14px;min-height:42px;line-height:1.25}
+#gameForm input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--accent);flex:none}
+#gameForm .prep-checks label:has(input:checked){font-weight:600}
+#gameExtras{display:block;margin-top:var(--ge-gap);padding:0 var(--ge-pad)}
+#gameExtras summary{display:flex;align-items:center;min-height:49px;gap:8px;list-style:none;font-size:15px;font-weight:650}
+#gameExtras summary::-webkit-details-marker{display:none}
+.ge-chevron{color:var(--muted)}
+#gameExtras[open] .ge-chevron{transform:rotate(90deg)}
+#gameExtrasSummary{margin-left:auto;text-align:right;color:var(--muted);font-size:13px;font-weight:500}
+.ge-extras{grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--border);gap:10px 22px;padding:8px 0 var(--ge-pad)}
+#gameForm .ge-extras p{line-height:1.45;font-size:13px;color:var(--muted);margin-top:7px}
+.ge-extras>div>.checkbox{font-weight:620}
+.ge-extras .field{margin-top:6px}
+#needsReviewWrap{grid-column:1/-1}
+#reviewQueueBar,#gameReviewInfo{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.35;justify-content:space-between}
+#reviewQueueBar{margin:0 4px 10px}
+#gameReviewInfo{padding:8px 13px;border-radius:12px;border:1px solid #aa91ed;background:var(--card);background:color-mix(in srgb,var(--ge-purple) 9%,var(--card));margin-bottom:var(--ge-gap)}
+#gameReviewInfo>div{flex:1}
+#gameReviewInfo .ge-link,#gameReviewInfo>svg{color:color-mix(in srgb,var(--ge-purple) 70%,var(--text))}
+#gameReviewFields{margin-left:6px}
+#gameForm .field select.ge-missing{border-color:#a780ef;background:color-mix(in srgb,var(--ge-purple) 9%,var(--field))}
+.ge-foot{border-top:1px solid var(--border);padding:13px 20px}
+#gameForm .ge-foot .btn{font-size:15px;font-weight:600;min-height:45px;padding:9px 16px}
+.ge-total{display:flex;gap:3px;flex-direction:column;margin-left:auto;margin-right:8px;text-align:right}
+.ge-total span{font-size:12px;color:var(--muted)}
+.ge-total strong{font-variant-numeric:tabular-nums;font-size:18px;line-height:1.13}
+#editorInvoice{color:var(--accent);justify-content:center;border-color:color-mix(in srgb,var(--accent) 34%,var(--border))}
+#saveGameButton{min-width:125px}
+@media(min-width:901px) and (max-height:890px){
+ #gameDlg{--ge-pad:12px;--ge-gap:10px;--ge-row:8px;--ge-field:40px}
+ .ge-head{padding:10px 17px}.ge-foot{padding:10px 16px}
+ #gameForm #gameMatch{font-size:21px;margin:3px 0}
+ #gameExtras summary{min-height:43px}
+}
+@media(max-width:1000px){
+ #gameDlg{--ge-pad:12px;--ge-gap:10px}
+ #gameForm .prep-checks label{font-size:13px}
+ #gameForm .field select{font-size:14px}
+ .ge-line{flex-wrap:wrap}
+ .ge-extras{grid-template-columns:1fr 1fr}
+}
+@media(max-width:900px){
+ #gameDlg{width:calc(100% - 16px);max-width:calc(100% - 16px);border-radius:16px}
+ .ge-columns{grid-template-columns:minmax(0,1fr)}
+ .ge-extras{grid-template-columns:1fr}
+ .ge-head,.ge-foot{padding:12px}
+ #gameForm .ge-foot .btn{padding:8px 12px;font-size:14px}
+ #saveGameButton{min-width:0}
+ #gameForm .field :is(input,select,textarea){font-size:16px}
+ #gameForm #gNote{min-height:110px}
+ #gameForm .prep-checks label{font-size:14px}
+}
+@media(max-width:730px){
+ .ge-total{display:none}
+ #cancelGame{margin-right:auto}
+ #editorInvoice svg{display:none}
+}
+@media(max-width:570px){
+ #gameDlg{width:100%;max-width:100%;height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;border:0;border-radius:0;--ge-pad:11px;--ge-row:10px}
+ #gameForm{height:100%;max-height:100%}
+ .ge-head{padding-top:max(10px,env(safe-area-inset-top));gap:8px}
+ .ge-foot{padding:9px 10px max(9px,env(safe-area-inset-bottom));display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.15fr) minmax(0,1fr);gap:6px}
+ #gameForm .ge-foot .btn{font-size:13px;padding:7px 4px;line-height:1.25;margin:0;min-height:48px;height:100%;overflow-wrap:anywhere}
+ #gameForm #gameMatch{font-size:18px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ #gameSummary{font-size:12px}
+ .ge-schedule,.ge-journey{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ge-schedule>:first-child,.ge-journey>:first-child{grid-column:1/-1}
+ .ge-teams{grid-template-columns:minmax(0,1fr)}
+ .ge-row{column-gap:8px}
+ #gameForm .ge-line h3{font-size:16px}
+ .ge-link{font-size:12px}
+ #gameForm .ge-link svg{display:none}
+ .ge-segments button{font-size:12px;gap:4px}
+ .ge-segments i{width:6px;height:6px}
+ #gameForm .prep-checks{grid-template-columns:1fr;gap:0}
+ #gameReviewFields{display:block;margin:2px 0 0}
+ #gameExtras summary{flex-wrap:wrap;padding:9px 0}
+ #gameReviewInfo>svg{display:none}
+}
+@media(max-width:380px){
+ .ge-line,.ge-kicker{gap:4px}
+ .ge-segments button i{display:none}
+ .ge-segments button[aria-pressed=true]{border-width:2px}
+ .ge-row:not(.ge-amounts){grid-template-columns:minmax(0,1fr)}
+}
+@media(max-height:500px){
+ .ge-head{padding-block:5px}
+ .ge-kicker,#gameSummary{display:none}
+ #gameForm #gameMatch{font-size:16px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .ge-foot{padding-block:5px}
+}
 </style></head>
 <body>
 <div class="wrap">
   <h1 style="margin:0 0 4px">Schiedsrichter-Verwaltung</h1>
-  <div class="muted" style="margin-bottom:14px">Version 7.5.1 PWA · Spielvorbereitung & Zahlungen</div>
+  <div class="muted" style="margin-bottom:14px">Version 7.6.0 PWA · Spiele & Abrechnung</div>
 
   <div class="top">
     <a class="btn navlink nav-dashboard" href="#dashboard"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9"/><path d="M9 21v-7h6v7"/></svg><span>Start</span></a>
@@ -727,7 +908,7 @@ body:has(#statusUndo:not([hidden])){padding-bottom:calc(88px + env(safe-area-ins
 <div id="teamAliasList" style="margin-top:8px"></div>
 </div>
 </div></div></div></div></section>
-  <div class="muted" style="text-align:center;margin:22px 0 8px">Schiedsrichter-Verwaltung 7.5.1 PWA · lokal + optional verschlüsselte Konto-Anmeldung für Cloud-Sync</div>
+  <div class="muted" style="text-align:center;margin:22px 0 8px">Schiedsrichter-Verwaltung 7.6.0 PWA · lokal + optional verschlüsselte Konto-Anmeldung für Cloud-Sync</div>
 </div>
 
 <div id="statusUndo" hidden>
@@ -742,65 +923,133 @@ body:has(#statusUndo:not([hidden])){padding-bottom:calc(88px + env(safe-area-ins
   <button class="btn" type="button" id="changeBilling"></button>
   <button class="btn danger" type="button" id="removeGame">Spiel löschen</button>
 </div></dialog>
-<dialog id="gameDlg"><form method="dialog" id="gameForm" class="modal">
-  <div class="modaltop"><strong id="gameTitle">Spiel hinzufügen</strong><button type="button" class="btn" id="closeGame">Schließen</button></div>
-  <div id="reviewQueueBar" hidden style="margin:10px 0;padding:12px;border:1px solid var(--border,#cbd5e1);border-radius:12px;display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><strong id="reviewQueueLabel">Importprüfung</strong><button type="button" class="btn" id="reviewQueueSkip">Überspringen →</button></div>
+<dialog id="gameDlg" aria-labelledby="gameTitle gameMatch" aria-describedby="gameSummary">
+ <form method="dialog" id="gameForm" class="modal">
   <input type="hidden" id="gId"><input type="hidden" id="gSource"><input type="hidden" id="gSourceKey">
-  <div class="formgrid">
-    <div class="game-section"><div class="game-section-title">Spieldaten</div></div>
-    <label class="field">Verband<select id="gAssoc"><option>DEB</option><option>BEV</option></select></label>
-    <label class="field">Datum<input type="date" id="gDate" required></label>
-    <label class="field">Liga<select id="gLeague" required><option value="">Bitte Liga wählen</option></select></label>
-    <label class="field">Spielbeginn<input type="time" id="gStart"></label>
-    <label class="field">Heimteam<input id="gHome" required></label>
-    <label class="field">Gastteam<input id="gAway" required></label>
-    <label class="field">Halle<select id="gHall"></select></label>
-    <div></div>
-
-    <div class="game-section"><div class="game-section-title">Einsatz & Berechnung</div></div>
-    <label class="field">Funktion<select id="gRole"><option value="">Bitte Funktion wählen</option><option>LSR</option><option>HSR</option><option>SR</option></select></label>
-    <label class="field">System<select id="gSystem"><option value="">Bitte System wählen</option><option value="4">4-Mann</option><option value="3">3-Mann</option><option value="2">2-Mann</option></select></label>
-    <label class="field">Tatsächlich gefahrene km (intern)<input type="number" min="0" step="0.1" id="gKm"></label>
-    <label class="field">Abfahrt<input type="time" id="gDepart"></label>
-    <label class="field">Rückkehr<input type="time" id="gReturn"></label>
-    <label class="field">Regelgebühr<input id="gRule" readonly></label>
-    <label class="field">Abgerechnete Gebühr<input type="number" min="0" step="0.01" id="gActual"></label>
-    <label class="field conditional" id="tournamentNoWrap">Turnierspiel Nr.<select id="gTournamentNo"><option value="1">1. Spiel – 100 %</option><option value="2">2. Spiel – 50 %</option><option value="3">3. oder weiteres – 25 %</option></select></label>
-
-    <div class="game-section"><div class="game-section-title">Abrechnung</div></div>
-    <div class="prep-checks edit-prep">
-      <label><input type="checkbox" id="gInvoicePrepared">Rechnung vorbereitet</label>
-      <label><input type="checkbox" id="gInvoicePrinted">Rechnung ausgedruckt</label>
-    </div>
-    <label class="field">Abrechnungsstatus<select id="gBillingStatus"><option value="offen">Offen</option><option value="abgerechnet">Abgerechnet</option><option value="bezahlt">Bezahlt</option></select></label>
-    <label class="field">Abgerechnet am<input type="date" id="gBilledDate"></label>
-    <label class="field">Bezahlt am<input type="date" id="gPaidDate"></label>
-    <div class="billing-info" id="billingInfo"></div>
-
-    <div class="game-section"><div class="game-section-title">Sonderfälle</div></div>
-    <label class="field conditional" id="hotelWrap">Hotelkosten Rechnung €<input type="number" min="0" step="0.01" id="gHotel" value="0"></label>
-    <label class="field conditional" id="otherCostsWrap">Sonstige Reisekosten €<input type="number" min="0" step="0.01" id="gOther" value="0"></label>
-    <label class="field conditional" id="cancelAmountWrap">Absage-Betrag €<input type="number" min="0" step="0.01" id="gCancelAmount" value="0"></label>
-    <label class="field conditional" id="cancelModeWrap">Absage-Regel<select id="gCancelMode"><option value="auto">Automatisch nach Verband/Liga</option><option value="manual">Manuell</option><option value="none">Keine Zahlung</option></select></label>
-  </div>
-  <label class="field" style="margin-top:12px">Notiz / Kollegen<textarea id="gNote" rows="4" placeholder="Persönliche Notiz – wird nur beim Öffnen des Spiels angezeigt"></textarea></label>
-  <div class="checkrow">
-    <label class="checkbox"><input type="checkbox" id="gTournament"> Turnierspiel</label>
-    <label class="checkbox"><input type="checkbox" id="gCancelled"> Abgesagt</label>
-    <label class="checkbox conditional" id="cancelTravelWrap"><input type="checkbox" id="gCancelTravel"> Absage erst auf Anreise / vor Ort</label>
-    <label class="checkbox"><input type="checkbox" id="gExtraCosts"> Zusätzliche Rechnungskosten</label>
-    <label class="checkbox conditional" id="invoiceTravelWrap"><input type="checkbox" id="gInvoiceTravel"> Fahrtkosten auf Rechnung (Sonderfall)</label>
-    <label class="checkbox conditional" id="needsReviewWrap"><input type="checkbox" id="gNeedsReview"> Import prüfen</label>
-  </div>
-  <div class="notice"><strong>Turniere:</strong> Nur bei als Turnierspiel markierten Partien wird reduziert: 1. Spiel 100 %, 2. Spiel 50 %, ab dem 3. Spiel 25 %. Normale Doppelansetzungen bleiben bei 100 %.<br><br><strong>Absagen:</strong> Eine automatische reduzierte Zahlung wird nur berechnet, wenn „Abgesagt“ und „Absage erst auf Anreise / vor Ort“ aktiviert sind. Bei komplexen Fällen kannst du jederzeit einen manuellen Absage-Betrag eintragen.<br><br>Bei normalen Spielen bleiben die tatsächlichen gefahrenen Kilometer nur intern. Sie werden nicht automatisch als Fahrtkosten auf die Rechnung übernommen.</div>
-  <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:14px">
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button type="button" class="btn" id="autoTimes">Abfahrt/Rückkehr berechnen</button>
-        <button type="button" class="btn" id="resetAmount">Regelgebühr übernehmen</button>
+  <header class="ge-head">
+   <div class="ge-heading">
+    <div class="ge-kicker"><span id="gameTitle">Spiel hinzufügen</span><span id="editorStatus" hidden></span></div>
+    <h2 id="gameMatch" tabindex="-1" autofocus>Neues Spiel</h2>
+    <div id="gameSummary"></div>
+   </div>
+   <button id="closeGame" type="button" class="ge-iconbtn" aria-label="Schließen" title="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+  </header>
+  <div id="gameScroll">
+   <div id="reviewQueueBar" hidden>
+    <strong id="reviewQueueLabel">Importprüfung</strong>
+    <button type="button" class="ge-link" id="reviewQueueSkip">Überspringen <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button>
+   </div>
+   <div id="gameReviewInfo" role="status" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg><div><strong id="gameReviewCount"></strong> <span id="gameReviewFields"></span></div>
+    <button type="button" class="ge-link" id="gameReviewJump">Zur Angabe <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button>
+   </div>
+   <div class="ge-columns">
+    <div class="ge-stack">
+     <section class="ge-card ge-match">
+      <div class="ge-line"><h3><span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M7 14h2m3 0h2m-7 3h2"/></svg></span>Spieldaten</h3></div>
+      <div class="ge-row ge-schedule">
+       <label class="field">Verband<select id="gAssoc"><option>DEB</option><option>BEV</option></select></label>
+       <label class="field">Datum<input type="date" id="gDate" required></label>
+       <label class="field">Spielbeginn<input type="time" id="gStart"></label>
       </div>
-      <button class="btn primary" id="saveGameButton" value="default">Speichern</button>
+      <div class="ge-row ge-teams">
+       <label class="field">Heimteam<input id="gHome" required placeholder="Heimmannschaft"></label>
+       <label class="field">Gastteam<input id="gAway" required placeholder="Gastmannschaft"></label>
+      </div>
+      <div class="ge-row">
+       <label class="field">Liga<select id="gLeague" required><option value="">Bitte Liga wählen</option></select></label>
+       <label class="field">Halle<select id="gHall"></select></label>
+      </div>
+     </section>
+     <section class="ge-card ge-refs">
+      <div class="ge-line"><h3><span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1.6c0-3.1 2.4-4.9 6.5-4.9s6.5 1.8 6.5 4.9V20M15 5a3.3 3.3 0 0 1 0 6.4m3 2.7c2.2.7 3.5 2 3.5 4.3V20"/></svg></span>Schiedsrichter</h3></div>
+      <div class="ge-row">
+       <label class="field">Funktion<select id="gRole" required><option value="">Funktion wählen</option><option>LSR</option><option>HSR</option><option>SR</option></select></label>
+       <label class="field">System<select id="gSystem" required><option value="">System wählen</option><option value="4">4-Mann</option><option value="3">3-Mann</option><option value="2">2-Mann</option></select></label>
+      </div>
+      <label class="field ge-note"><span>Kollegen &amp; Notizen <small><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg> Nur für dich</small></span><textarea rows="4" id="gNote" placeholder="Namen und persönliche Notizen"></textarea></label>
+     </section>
     </div>
-</form></dialog>
+    <div class="ge-stack">
+     <section class="ge-card ge-billing">
+      <div class="ge-line"><h3><span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 5a7.8 7.8 0 0 0-5-1.5C9.8 3.5 7 7 7 12s2.8 8.5 7 8.5A7.8 7.8 0 0 0 19 19M4 10h11M4 14h10"/></svg></span>Abrechnung</h3><button type="button" class="ge-link" id="resetAmount"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5v6h6M3.3 10.5A9 9 0 1 1 5 18"/></svg> Regelgebühr übernehmen</button></div>
+      <div class="ge-row ge-amounts">
+       <label class="field">Regelgebühr<input id="gRule" readonly tabindex="-1"></label>
+       <label class="field">Tatsächliche Gebühr<span class="ge-money"><input type="number" step="0.01" min="0" inputmode="decimal" id="gActual" lang="de" aria-label="Tatsächliche Gebühr in Euro"><b aria-hidden="true">€</b></span></label>
+      </div>
+      <select id="gBillingStatus" hidden aria-label="Abrechnungsstatus"><option value="offen">Offen</option><option value="abgerechnet">Abgerechnet</option><option value="bezahlt">Bezahlt</option></select>
+      <div class="ge-segments" role="group" aria-label="Abrechnungsstatus">
+       <button type="button" id="statusOpen" aria-pressed="true"><i></i>Offen</button>
+       <button type="button" id="statusBilled" aria-pressed="false"><i></i>Abgerechnet</button>
+       <button type="button" id="statusPaid" aria-pressed="false"><i></i>Bezahlt</button>
+      </div>
+      <div class="ge-row" id="billingDates" hidden>
+       <label id="billedWrap" class="field">Abgerechnet am<input type="date" id="gBilledDate"></label>
+       <label id="paidWrap" class="field">Bezahlt am<input type="date" id="gPaidDate"></label>
+      </div>
+      <div class="billing-info" id="billingInfo"></div>
+     </section>
+     <section class="ge-card ge-travel">
+      <div class="ge-line"><h3><span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10 6 5a2 2 0 0 1 2-1h8a2 2 0 0 1 2 1l2 5M4 10h16l2 3v5H2v-5l2-3Zm0 8v2m16-2v2M6 14h2m8 0h2"/></svg></span>Anfahrt &amp; Zeiten</h3><button type="button" class="ge-link" id="autoTimes"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Zeiten berechnen</button></div>
+      <div class="ge-row ge-journey">
+       <label class="field">Kilometer (intern)<input type="number" min="0" step="0.1" inputmode="decimal" lang="de" id="gKm" placeholder="0,0"></label>
+       <label class="field">Abfahrt<input type="time" id="gDepart"></label>
+       <label class="field">Rückkehr<input type="time" id="gReturn"></label>
+      </div>
+      <div class="ge-absence"><span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 0v4m6 2 2-2m-8 8 3-3"/></svg> Abwesenheit</span><strong id="gameAbsence">–</strong></div>
+     </section>
+     <section class="ge-card ge-prep">
+      <div class="ge-line"><h3><span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm7 0v6h6M8 12h7m-7 4h5"/></svg></span>Spielvorbereitung</h3></div>
+      <div class="prep-checks">
+       <label><input type="checkbox" id="gInvoicePrepared">Rechnung vorbereitet</label>
+       <label><input type="checkbox" id="gInvoicePrinted">Rechnung ausgedruckt</label>
+      </div>
+     </section>
+    </div>
+   </div>
+   <details class="ge-card" id="gameExtras">
+    <summary><span class="ge-chevron"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></span>Sonderfälle &amp; Zusatzkosten<small id="gameExtrasSummary"></small></summary>
+    <div class="ge-extras">
+     <div>
+      <label class="checkbox"><input type="checkbox" id="gTournament">Turnierspiel</label>
+      <div id="tournamentFields" hidden>
+       <label class="field" id="tournamentNoWrap">Turnierspiel Nr.<select id="gTournamentNo"><option value="1">1. Spiel – 100 %</option><option value="2">2. Spiel – 50 %</option><option value="3">3. oder weiteres – 25 %</option></select></label>
+       <p>Nur markierte Turnierspiele erhalten den Abschlag. Bei normalen Doppelansetzungen bleibt die volle Gebühr erhalten.</p>
+      </div>
+     </div>
+     <div>
+      <label class="checkbox"><input type="checkbox" id="gCancelled">Abgesagt</label>
+      <div id="cancelFields" hidden>
+       <label class="checkbox" id="cancelTravelWrap"><input type="checkbox" id="gCancelTravel">Absage auf der Anreise oder vor Ort</label>
+       <label class="field" id="cancelModeWrap">Absage-Regel<select id="gCancelMode"><option value="auto">Automatisch nach Verband/Liga</option><option value="manual">Manuell</option><option value="none">Keine Zahlung</option></select></label>
+       <label class="field" id="cancelAmountWrap">Absagebetrag in €<input type="number" min="0" step="0.01" inputmode="decimal" id="gCancelAmount" value="0"></label>
+       <p id="cancelHelp"></p>
+      </div>
+     </div>
+     <div>
+      <label class="checkbox"><input type="checkbox" id="gExtraCosts">Zusätzliche Rechnungskosten</label>
+      <div id="costFields" hidden>
+       <label class="checkbox" id="invoiceTravelWrap"><input type="checkbox" id="gInvoiceTravel">Fahrtkosten auf die Rechnung</label>
+       <div class="ge-row">
+        <label class="field" id="hotelWrap">Hotel in €<input type="number" min="0" step="0.01" inputmode="decimal" id="gHotel" value="0"></label>
+        <label class="field" id="otherCostsWrap">Sonstiges in €<input type="number" min="0" step="0.01" inputmode="decimal" id="gOther" value="0"></label>
+       </div>
+       <p id="travelHelp"></p>
+      </div>
+     </div>
+     <label class="checkbox" id="needsReviewWrap" hidden><input type="checkbox" id="gNeedsReview">Import zur erneuten Prüfung vormerken</label>
+    </div>
+   </details>
+  </div>
+  <footer class="ge-foot">
+   <button type="button" class="btn" id="cancelGame">Abbrechen</button>
+   <div class="ge-total"><span>Rechnungsbetrag</span><strong id="gameTotal" aria-live="polite">–</strong></div>
+   <button type="button" class="btn" id="editorInvoice"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm7 0v6h6M8 12h7m-7 4h5"/></svg><span id="editorInvoiceText">Rechnung öffnen</span></button>
+   <button type="submit" class="btn primary" id="saveGameButton" value="default">Speichern</button>
+   <button type="submit" id="saveForInvoice" hidden tabindex="-1">Speichern und Rechnung öffnen</button>
+  </footer>
+ </form>
+</dialog>
 
 <dialog id="hallDlg"><form method="dialog" id="hallForm" class="modal">
 <div class="modaltop"><strong>Halle bearbeiten</strong><button type="button" class="btn" id="closeHall">Schließen</button></div>
@@ -998,13 +1247,16 @@ const $=id=>document.getElementById(id), money=n=>Number(n||0).toLocaleString('d
 // Imported games are only pending when required data or an explicitly retained conflict is unresolved.
 // Legacy needsReview=true alone is not an independent conflict: old imports kept that flag
 // even after the user supplied all required fields.
-function importRequiredMissing(g){
- if(g.source!=='easyRef')return false;
- const league=String(g.league||'').trim();
- return !league||/^unbekannt\s*[–-]\s*prüfen$/i.test(league)||
-   !String(g.role||'').trim()||!String(g.system||'').trim()||
-   !g.hallId||!state.halls.some(h=>String(h.id)===String(g.hallId));
+function missingImportFields(g){
+ if(g.source!=='easyRef')return [];
+ const league=String(g.league||'').trim(),issues=[];
+ if(!league||/^unbekannt\s*[–-]\s*prüfen$/i.test(league))issues.push({id:'gLeague',label:'Liga'});
+ if(!String(g.role||'').trim())issues.push({id:'gRole',label:'Funktion'});
+ if(!String(g.system||'').trim())issues.push({id:'gSystem',label:'System'});
+ if(!g.hallId||!state.halls.some(h=>String(h.id)===String(g.hallId)))issues.push({id:'gHall',label:'Halle'});
+ return issues;
 }
+function importRequiredMissing(g){return missingImportFields(g).length>0}
 function syncImportReview(g){
  if(g.source!=='easyRef')return false;
  const next=importRequiredMissing(g)||!!g.reviewConflict;
@@ -1025,9 +1277,10 @@ function save(){
    state._meta.billingStartV750=billingStart();
    state._meta.updatedAt=Date.now();
  }
- safeSet(KEY,JSON.stringify(state));
+ const persisted=safeSet(KEY,JSON.stringify(state));
  updateStorageStatus();
  if(!cloudApplying)scheduleCloudPush();
+ return persisted;
 }
 
 const SYNC_CFG_KEY='ref_tool_sync_cfg_v1',SYNC_SESSION_KEY='ref_tool_sync_session_v1';
@@ -2636,7 +2889,8 @@ function calculateTimes(){
  const p=state.personal||{}, draft=gameDraft(), prep=prepMinutesForGame(draft), gameMin=Number(p.gameMinutes??135), post=postMinutesForGame(draft), travel=Number(hall.minutes||0), start=toMinutes($('gStart').value);
  $('gDepart').value=fromMinutes(start-prep-travel);
  $('gReturn').value=fromMinutes(start+gameMin+post+travel);
- if(!$('gKm').value||Number($('gKm').value)===0)$('gKm').value=Number(hall.km||0)*2;
+ if(!$('gKm').value||Number($('gKm').value)===0)$('gKm').value=(Number(hall.km||0)*2).toFixed(1);
+ renderEditor();
 }
 
 if($('mergeDefaultFees'))$('mergeDefaultFees').onclick=()=>{
@@ -2696,20 +2950,14 @@ $('gBillingStatus').onchange=()=>{const t=localIsoDate(),s=$('gBillingStatus').v
  if(s==='bezahlt'&&!$('gPaidDate').value)$('gPaidDate').value=t;
  if(s==='offen'){$('gBilledDate').value='';$('gPaidDate').value=''}
  if(s==='abgerechnet')$('gPaidDate').value='';
- updateBillingInfo();
+ renderEditor();
 };
 function refreshCancelPreview(){
  const g=gameDraft();
- if(g.cancelMode==='auto'&&g.cancelled&&g.cancelTravel){
-   const amt=cancellationAmount(g);
-   $('gCancelAmount').value=amt?amt.toFixed(2):'0';
- }
+ if(!g.cancelled||g.cancelMode!=='auto')return;
+ const amt=cancellationAmount({...g,cancelAmount:0});
+ $('gCancelAmount').value=amt.toFixed(2);
 }
-['gCancelled','gCancelTravel','gCancelMode','gAssoc','gLeague','gActual','gRole','gSystem'].forEach(id=>$(id).addEventListener('change',refreshCancelPreview));
-
-
-
-
 
 window.openActions=function(id){
  const g=state.games.find(x=>x.id===id);if(!g)return;
@@ -2761,20 +3009,132 @@ function updateGameLeagueOptions(preferred='',resetInvalid=false){
  const leagues=[...new Set(state.fees.filter(f=>f.assoc===assoc&&f.season===season).map(f=>f.league).filter(Boolean))]
    .sort((a,b)=>a.localeCompare(b,'de',{numeric:true}));
  // Importierte/ältere Spiele mit einer nicht mehr hinterlegten Liga bleiben beim Bearbeiten lesbar.
- if(current&&!leagues.includes(current)&&!resetInvalid)leagues.unshift(current);
+ if(current&&!leagues.includes(current)&&!resetInvalid&&!/^unbekannt\s*[–-]\s*prüfen$/i.test(current.trim()))leagues.unshift(current);
  const leagueSelect=$('gLeague');
  leagueSelect.replaceChildren();
  const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='Bitte Liga wählen';leagueSelect.appendChild(placeholder);
  leagues.forEach(x=>{const o=document.createElement('option');o.value=x;o.textContent=x;leagueSelect.appendChild(o)});
  leagueSelect.value=leagues.includes(current)?current:'';
 }
-function refreshGameConditionalFields(){
- const tournament=$('gTournament').checked,cancelled=$('gCancelled').checked,imported=$('gSource').value==='easyRef',extraCosts=$('gExtraCosts').checked;
- $('tournamentNoWrap').classList.toggle('show',tournament);
- $('cancelAmountWrap').classList.toggle('show',cancelled);$('cancelModeWrap').classList.toggle('show',cancelled);$('cancelTravelWrap').classList.toggle('show',cancelled);
- $('hotelWrap').classList.toggle('show',extraCosts);$('otherCostsWrap').classList.toggle('show',extraCosts);$('invoiceTravelWrap').classList.toggle('show',extraCosts);
- $('needsReviewWrap').classList.toggle('show',imported);
+// Der Bearbeitungsdialog arbeitet bis zum Speichern nur mit einem Entwurf.
+let initialEditorState='',invoiceSaving=false;
+const editorStatusOptions={offen:'statusOpen',abgerechnet:'statusBilled',bezahlt:'statusPaid'};
+function editorFingerprint(g){
+ return JSON.stringify({...g,id:0,mark:$('gNeedsReview').checked});
 }
+function editorChanged(){return initialEditorState!==editorFingerprint(gameDraft())}
+function editorCanClose(){
+ return !invoiceSaving&&(!editorChanged()||confirm('Änderungen an diesem Spiel verwerfen?'));
+}
+function editorClose(){
+ if(!editorCanClose())return;
+ reviewQueue=null;
+ $('gameDlg').close();
+}
+function editorMissing(g){
+ const issues=missingImportFields(g);
+ for(const id of ['gLeague','gRole','gSystem','gHall']){
+   const field=$(id),missing=issues.some(item=>item.id===id);
+   field.classList.toggle('ge-missing',missing);
+   if(missing)field.setAttribute('aria-describedby','gameReviewInfo');
+   else field.removeAttribute('aria-describedby');
+ }
+ $('gameReviewInfo').hidden=!issues.length;
+ $('gameReviewCount').textContent=issues.length?'Noch '+issues.length+(issues.length===1?' Angabe erforderlich':' Angaben erforderlich'):'';
+ $('gameReviewFields').textContent=issues.map(item=>item.label).join(' · ');
+ return issues;
+}
+function editorAbsence(g){
+ if(g.cancelled)return '–';
+ // An einem Tag mit mehreren Spielen sind Abfahrt und Rückkehr ggf. aufgeteilt.
+ const others=state.games.filter(x=>x.id!==g.id&&!x.cancelled&&x.date===g.date);
+ const span=dayAbsence([...others,g])[g.date];
+ if(!span)return '–';
+ const minutes=span.max-span.min;
+ return (others.length?'Gesamter Tag · ':'')+Math.floor(minutes/60)+' Std. '+String(minutes%60).padStart(2,'0')+' Min.';
+}
+function refreshGameConditionalFields(){
+ const tournament=$('gTournament').checked,cancelled=$('gCancelled').checked,extra=$('gExtraCosts').checked;
+ const manual=$('gCancelMode').value==='manual';
+ $('tournamentFields').hidden=!tournament;
+ $('cancelFields').hidden=!cancelled;
+ $('costFields').hidden=!extra;
+ $('needsReviewWrap').hidden=$('gSource').value!=='easyRef';
+ $('cancelAmountWrap').hidden=!manual;
+ $('gCancelAmount').disabled=!cancelled||!manual;
+ $('gHotel').disabled=$('gOther').disabled=!extra;
+ $('gActual').readOnly=cancelled;
+ $('gCancelTravel').disabled=$('gCancelMode').value!=='auto';
+ $('cancelHelp').textContent=manual?'Der eingetragene Betrag steht auf der Rechnung.':
+   $('gCancelMode').value==='none'?'Für dieses Spiel wird keine Gebühr berechnet.':
+   'Die automatische Absagegebühr gilt bei einer Absage auf der Anreise oder vor Ort.';
+}
+function renderEditor(){
+ const g=gameDraft(),issues=editorMissing(g);
+ g.needsReview=!!issues.length||$('gNeedsReview').checked;
+ const status=visualGameStatus(g),badge=$('editorStatus');
+ badge.dataset.status=status.key;badge.textContent=status.label;badge.hidden=!g.date&&!g.cancelled;
+ const hall=state.halls.find(h=>String(h.id)===String(g.hallId));
+ $('gameMatch').textContent=(g.home||g.away)?(g.home||'Heimteam')+' – '+(g.away||'Gastteam'):'Neues Spiel';
+ $('gameSummary').textContent=[deDate(g.date),g.start?g.start+' Uhr':'',hall?.name,g.assoc,
+   issues.some(i=>i.id==='gLeague')?'':g.league].filter(Boolean).join(' · ');
+ for(const [status,id] of Object.entries(editorStatusOptions))$(id).setAttribute('aria-pressed',String(g.billingStatus===status));
+ $('billingDates').hidden=$('billedWrap').hidden=g.billingStatus==='offen';
+ $('paidWrap').hidden=g.billingStatus!=='bezahlt';
+ updateBillingInfo();
+ $('gameAbsence').textContent=editorAbsence(g);
+ const invoice=invoiceParts(g);
+ $('gameTotal').textContent=g.actualManual||g.cancelled||(g.role&&g.system&&g.league)?money(invoice.total):'–';
+ $('travelHelp').textContent=g.invoiceTravel?km1(invoice.invKm)+' km auf der Rechnung · '+money(invoice.travel):
+   'Die gefahrenen Kilometer bleiben intern und erscheinen mit 0 km auf der Rechnung.';
+ $('gameExtrasSummary').textContent=[g.tournament?'Turnier':'',g.cancelled?'Abgesagt':'',
+   $('gExtraCosts').checked?'Zusatzkosten':'',$('gNeedsReview').checked?'Import prüfen':''].filter(Boolean).join(' · ');
+ $('editorInvoiceText').textContent=!$('gId').value||editorChanged()?'Speichern & Rechnung öffnen':'Rechnung öffnen';
+}
+function beginEditor(){
+ $('gameExtras').open=false;
+ $('gameScroll').scrollTop=0;
+ initialEditorState=editorFingerprint(gameDraft());
+ renderEditor();
+ if(!$('gameDlg').open)$('gameDlg').showModal();
+ $('gameMatch').focus({preventScroll:true});
+ $('gameScroll').scrollTop=0;
+ updateReviewQueueBar();
+}
+for(const [status,id] of Object.entries(editorStatusOptions)){
+ $(id).onclick=()=>{
+   const select=$('gBillingStatus');
+   if(select.value===status)return;
+   select.value=status;
+   select.onchange();
+ };
+}
+$('gameReviewJump').onclick=()=>{
+ const next=missingImportFields(gameDraft())[0];
+ if(next)$(next.id).focus();
+};
+$('gameForm').addEventListener('input',renderEditor);
+$('gameForm').addEventListener('change',renderEditor);
+$('gameForm').addEventListener('invalid',e=>{
+ if($('gameExtras').contains(e.target))$('gameExtras').open=true;
+},true);
+$('gameDlg').addEventListener('cancel',e=>{if(!editorCanClose())e.preventDefault()});
+$('cancelGame').onclick=editorClose;
+$('editorInvoice').onclick=()=>{
+ if(invoiceSaving)return;
+ const form=$('gameForm');
+ if(form.requestSubmit)form.requestSubmit($('saveForInvoice'));
+ else $('saveForInvoice').click();
+};
+function setEditorBusy(busy){
+ invoiceSaving=busy;
+ for(const id of ['saveGameButton','editorInvoice','cancelGame','closeGame','reviewQueueSkip'])$(id).disabled=busy;
+ $('gameScroll').inert=busy;
+ $('gameForm').setAttribute('aria-busy',String(busy));
+ if(busy)$('editorInvoiceText').textContent='Rechnung wird vorbereitet …';
+ else if($('gameDlg').open)renderEditor();
+}
+
 // A review queue is a navigation aid only. No games are modified until the user saves.
 let reviewQueue=null;
 function pendingEasyReviews(){return state.games.filter(g=>g.source==='easyRef'&&(g.needsReview||importRequiredMissing(g))).sort((a,b)=>String(a.date||'').localeCompare(String(b.date||''))||String(a.start||'').localeCompare(String(b.start||''))||a.id-b.id).map(g=>g.id)}
@@ -2800,7 +3160,7 @@ window.startImportReview=function(scope){
  if(!ids.length){alert('Keine importierten Spiele zur Prüfung vorhanden.');return}
  reviewQueue={ids};openGame(ids[0]);
 };
-$('reviewQueueSkip').onclick=()=>openNextReview(Number($('gId').value));
+$('reviewQueueSkip').onclick=()=>{if(editorCanClose())openNextReview(Number($('gId').value))};
 $('gameDlg').addEventListener('close',()=>{
  if($('gameDlg').open)return;
  reviewQueue=null;$('saveGameButton').textContent='Speichern';
@@ -2808,38 +3168,56 @@ $('gameDlg').addEventListener('close',()=>{
  if(g&&hasEnded(g)&&gameEndMs(g)>=billingStart()&&!g.keepOpen&&!g.cancelled&&g.billingStatus==='offen')refreshBillingViews();
 });
 window.openGame=function(id){
+ if(invoiceSaving)return;
+ if(id&&!state.games.some(g=>g.id===id))return;
  $('gameForm').reset();$('gActual').dataset.manual='0';$('gId').value='';$('gSource').value='manual';$('gSourceKey').value='';$('gDate').value=localIsoDate();$('gStart').value='';$('gRole').value='';$('gSystem').value='';$('gNote').value='';$('gTournamentNo').value='1';$('gHotel').value='0';$('gOther').value='0';$('gBillingStatus').value='offen';$('gBilledDate').value='';$('gPaidDate').value='';$('gCancelTravel').checked=false;$('gExtraCosts').checked=false;$('gInvoiceTravel').checked=false;$('gNeedsReview').checked=false;$('gNeedsReview').dataset.touched='0';$('gCancelAmount').value='0';$('gCancelMode').value='auto';fillHallSelect();
  if(id){
    const g=state.games.find(x=>x.id===id);
    $('gInvoicePrepared').checked=!!g.invoicePrepared;$('gInvoicePrinted').checked=!!g.invoicePrinted;
    $('gAssoc').value=g.assoc||'DEB';$('gDate').value=g.date||'';updateGameLeagueOptions(g.league||'',false);
    for(const k of ['Home','Away','Role','System','Start','Km','Depart','Return','Actual','Hotel','Other','BillingStatus','BilledDate','PaidDate','CancelAmount','CancelMode','Note']){const map={Home:'home',Away:'away',Role:'role',System:'system',Start:'start',Km:'km',Depart:'depart',Return:'return',Actual:'actual',Hotel:'hotel',Other:'other',BillingStatus:'billingStatus',BilledDate:'billedDate',PaidDate:'paidDate',CancelAmount:'cancelAmount',CancelMode:'cancelMode',Note:'note'};$('g'+k).value=g[map[k]]??''}
-   if(g.source==='easyRef'&&g.system&&isBlankCrewTemplate($('gNote').value))updateCrewNoteTemplate(false);
-   $('gHall').value=g.hallId||'';$('gTournament').checked=!!g.tournament;$('gTournamentNo').value=String(g.tournamentNo||1);$('gCancelled').checked=!!g.cancelled;$('gCancelTravel').checked=!!g.cancelTravel;$('gInvoiceTravel').checked=!!g.invoiceTravel;$('gExtraCosts').checked=!!g.invoiceTravel||Number(g.hotel||0)>0||Number(g.other||0)>0;$('gNeedsReview').checked=!!g.needsReview;$('gSource').value=g.source||'manual';$('gSourceKey').value=g.sourceKey||'';$('gId').value=id;$('gActual').dataset.manual=(g.actualManual===true||(!('actualManual' in g)&&Math.abs(Number(g.actual||0)-feeRule(g))>0.009))?'1':'0';$('gameTitle').textContent='Spiel bearbeiten';
+   if(g.source==='easyRef'&&/^unbekannt\s*[–-]\s*prüfen$/i.test(g.league||''))$('gLeague').value='';
+   if(g.system&&isBlankCrewTemplate($('gNote').value))updateCrewNoteTemplate(false);
+   $('gHall').value=g.hallId||'';$('gTournament').checked=!!g.tournament;$('gTournamentNo').value=String(g.tournamentNo||1);$('gCancelled').checked=!!g.cancelled;$('gCancelTravel').checked=!!g.cancelTravel;$('gInvoiceTravel').checked=!!g.invoiceTravel;$('gExtraCosts').checked=!!g.invoiceTravel||Number(g.hotel||0)>0||Number(g.other||0)>0;$('gNeedsReview').checked=!!g.reviewConflict;$('gSource').value=g.source||'manual';$('gSourceKey').value=g.sourceKey||'';$('gId').value=id;$('gActual').dataset.manual=(g.actualManual===true||(!('actualManual' in g)&&Math.abs(Number(g.actual||0)-feeRule(g))>0.009))?'1':'0';$('gameTitle').textContent='Spiel bearbeiten';
  } else {
+   $('gLeague').value='';
    updateGameLeagueOptions('',true);$('gameTitle').textContent='Spiel hinzufügen';
  }
- refreshGameConditionalFields();updateGameRule(!id);updateBillingInfo();
- if(!$('gameDlg').open)$('gameDlg').showModal();
- $('gameDlg').scrollTop=0;updateReviewQueueBar()
+ refreshGameConditionalFields();updateGameRule(!id);beginEditor();
 }
-function gameDraft(){return{id:Number($('gId').value)||Date.now(),source:$('gSource').value||'manual',sourceKey:$('gSourceKey').value||'',assoc:$('gAssoc').value,date:$('gDate').value,home:$('gHome').value,away:$('gAway').value,league:$('gLeague').value,role:$('gRole').value,system:$('gSystem').value,start:$('gStart').value,hallId:Number($('gHall').value)||null,km:Number($('gKm').value)||0,depart:$('gDepart').value,return:$('gReturn').value,actual:Number($('gActual').value)||0,actualManual:$('gActual').dataset.manual==='1',hotel:Number($('gHotel').value)||0,other:Number($('gOther').value)||0,invoicePrepared:$('gInvoicePrepared').checked,invoicePrinted:$('gInvoicePrinted').checked,billingStatus:$('gBillingStatus').value||'offen',billedDate:$('gBilledDate').value||'',paidDate:$('gPaidDate').value||'',cancelAmount:Number($('gCancelAmount').value)||0,cancelMode:$('gCancelMode').value||'auto',note:$('gNote').value,tournament:$('gTournament').checked,tournamentNo:Number($('gTournamentNo').value)||1,cancelled:$('gCancelled').checked,cancelTravel:$('gCancelTravel').checked,invoiceTravel:$('gInvoiceTravel').checked,needsReview:$('gNeedsReview').checked}}
-function updateGameRule(force=false){const draft=gameDraft(),a=feeRule(draft);$('gRule').value=a.toFixed(2);if(force||$('gActual').dataset.manual!=='1'){if(force)$('gActual').dataset.manual='0';draft.actualManual=false;draft.actual=a;const shown=draft.cancelled?cancellationAmount(draft):a;$('gActual').value=shown.toFixed(2)}}
+function gameDraft(){return{id:Number($('gId').value)||Date.now(),source:$('gSource').value||'manual',sourceKey:$('gSourceKey').value||'',assoc:$('gAssoc').value,date:$('gDate').value,home:$('gHome').value,away:$('gAway').value,league:$('gLeague').value,role:$('gRole').value,system:$('gSystem').value,start:$('gStart').value,hallId:Number($('gHall').value)||null,km:Number($('gKm').value)||0,depart:$('gDepart').value,return:$('gReturn').value,actual:Number($('gActual').value)||0,actualManual:$('gActual').dataset.manual==='1',hotel:$('gExtraCosts').checked?Number($('gHotel').value)||0:0,other:$('gExtraCosts').checked?Number($('gOther').value)||0:0,invoicePrepared:$('gInvoicePrepared').checked,invoicePrinted:$('gInvoicePrinted').checked,billingStatus:$('gBillingStatus').value||'offen',billedDate:$('gBilledDate').value||'',paidDate:$('gPaidDate').value||'',cancelAmount:Number($('gCancelAmount').value)||0,cancelMode:$('gCancelMode').value||'auto',note:$('gNote').value,tournament:$('gTournament').checked,tournamentNo:Number($('gTournamentNo').value)||1,cancelled:$('gCancelled').checked,cancelTravel:$('gCancelTravel').checked,invoiceTravel:$('gExtraCosts').checked&&$('gInvoiceTravel').checked,needsReview:$('gNeedsReview').checked}}
+function updateGameRule(force=false){const draft=gameDraft(),a=feeRule(draft);$('gRule').value=money(a);if(force||$('gActual').dataset.manual!=='1'){if(force)$('gActual').dataset.manual='0';draft.actualManual=false;draft.actual=a;const shown=draft.cancelled?cancellationAmount(draft):a;$('gActual').value=shown.toFixed(2)}}
 $('gAssoc').onchange=()=>{updateGameLeagueOptions('',true);updateGameRule(true);refreshGameConditionalFields()};$('gDate').onchange=()=>{updateGameLeagueOptions('',true);updateGameRule(true);refreshGameConditionalFields()};['gLeague','gRole','gStart','gTournament','gTournamentNo'].forEach(id=>$(id).onchange=()=>{updateGameRule(false);refreshGameConditionalFields()});$('gSystem').onchange=()=>{updateCrewNoteTemplate(false);updateGameRule(false);refreshGameConditionalFields()};
 $('gActual').addEventListener('input',()=>{$('gActual').dataset.manual='1'});
-$('gCancelled').addEventListener('change',()=>{refreshGameConditionalFields();updateGameRule(false)});['gCancelTravel','gCancelMode','gCancelAmount'].forEach(id=>$(id).addEventListener('change',()=>updateGameRule(false)));$('gExtraCosts').addEventListener('change',refreshGameConditionalFields);$('gNeedsReview').addEventListener('change',()=>{$('gNeedsReview').dataset.touched='1'});
-$('resetAmount').onclick=()=>updateGameRule(true);$('closeGame').onclick=()=>{$('gameDlg').close();reviewQueue=null};$('addGame').onclick=()=>openGame();
+['gCancelled','gCancelTravel','gCancelMode','gCancelAmount'].forEach(id=>$(id).addEventListener('change',()=>{
+ refreshGameConditionalFields();
+ if(id!=='gCancelAmount')refreshCancelPreview();
+ updateGameRule(true);
+}));
+$('gCancelAmount').addEventListener('input',()=>{if($('gCancelled').checked)updateGameRule(true)});
+$('gExtraCosts').addEventListener('change',refreshGameConditionalFields);
+$('gNeedsReview').addEventListener('change',()=>{$('gNeedsReview').dataset.touched='1'});
+$('resetAmount').onclick=()=>{updateGameRule(true);renderEditor()};
+$('closeGame').onclick=editorClose;
+$('addGame').onclick=()=>openGame();
 $('gHall').onchange=()=>{const h=state.halls.find(x=>x.id===Number($('gHall').value));if(h&&Number(h.km)>0)$('gKm').value=(Number(h.km)*2).toFixed(1)};
 $('gameForm').onsubmit=async e=>{
  e.preventDefault();
+ if(invoiceSaving)return;
+ const forInvoice=e.submitter===$('saveForInvoice');
  const g=gameDraft();
+ if(forInvoice){
+   const missing=editorMissing(g);
+   if(missing.length){$(missing[0].id).focus();return}
+   if($('gId').value&&!editorChanged()){
+     $('gameDlg').close();printInvoice(g.id);return;
+   }
+ }
  if(g.source==='easyRef'){
    const old=state.games.find(x=>x.id===g.id);
-   // A deliberate checkbox change can retain/clear a separate unresolved import conflict.
-   // Otherwise, a legacy checked flag is automatically cleared once fields are complete.
+   // Missing data and an explicit manual reminder are independent.
    g.reviewConflict=$('gNeedsReview').dataset.touched==='1'
-     ? ($('gNeedsReview').checked&&!importRequiredMissing(g))
-     : !!old?.reviewConflict;
+     ? $('gNeedsReview').checked : !!old?.reviewConflict;
    syncImportReview(g);
  }
  if(!g.date||!g.home||!g.away||!g.league)return;if(!g.role||!g.system){alert('Bitte Funktion und System auswählen.');return;}
@@ -2866,10 +3244,17 @@ $('gameForm').onsubmit=async e=>{
  }else state.games.push(g);
  updateUneditedImportedTeams();
  const continueReview=reviewQueue?.ids.includes(g.id);
- save();
- if(continueReview)openNextReview(g.id);else $('gameDlg').close();
+ const persisted=save();
+ if(forInvoice&&!persisted){
+   // Do not navigate away from unsaved edits if storage is unavailable.
+   $('gId').value=g.id;
+   alert('Das Spiel ist nur in dieser Sitzung gespeichert. Bitte sichere deine Daten, bevor du zur Rechnung wechselst.');
+   return;
+ }
+ if(forInvoice)setEditorBusy(true);
+ else if(continueReview)openNextReview(g.id);else $('gameDlg').close();
+ try{
  renderAll();
-
  if(g.date&&g.hallId&&state.personal?.start){
    const st=$('routeServiceStatus');
    if(st)st.textContent='Kilometer und Zeiten für das Spiel werden automatisch berechnet …';
@@ -2882,6 +3267,17 @@ $('gameForm').onsubmit=async e=>{
      alert('Spiel wurde gespeichert, aber die automatische Routenberechnung ist fehlgeschlagen:\n\n'+err.message+'\n\nDie Werte können weiterhin manuell eingetragen werden.');
    }
  }
+ if(forInvoice){
+   // Same print flow as the game list, after any route update and before a page change.
+   if(!storageAvailable){
+     $('gId').value=g.id;
+     alert('Die letzten Änderungen konnten nicht dauerhaft gespeichert werden. Bitte sichere deine Daten.');
+     return;
+   }
+   $('gameDlg').close();
+   printInvoice(g.id);
+ }
+ }finally{if(forInvoice)setEditorBusy(false)}
 };
 
 window.openHall=function(id){$('hallForm').reset();$('hId').value='';if(id){const h=state.halls.find(x=>x.id===id);$('hId').value=id;$('hName').value=h.name;$('hAddress').value=h.address;$('hKm').value=h.km;$('hMin').value=h.minutes;$('hLat').value=h.lat??'';$('hLon').value=h.lon??''}$('hallDlg').showModal()}
@@ -2961,7 +3357,7 @@ setTimeout(async()=>{await cloudStartupSync();if(!billingReady){billingReady=tru
 <script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=7.5.1', {updateViaCache:'none'}).then(reg => reg.update()).catch(err => console.warn('Service Worker:', err));
+    navigator.serviceWorker.register('./sw.js?v=7.6.0', {updateViaCache:'none'}).then(reg => reg.update()).catch(err => console.warn('Service Worker:', err));
   });
 }
 (() => {
