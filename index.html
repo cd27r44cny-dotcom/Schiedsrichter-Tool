@@ -1222,12 +1222,193 @@ html:has(#gameDlg[open]){overflow:hidden}
 }
 
 </style>
+<style id="settings-v791">
+/* Einstellungen: Bereich und Spalten bleiben beim Scrollen erreichbar. */
+#settings .settings-sidebar{
+ position:-webkit-sticky;position:sticky;align-self:start;z-index:3;
+ top:calc(var(--nav-height,66px) + 10px);
+ max-height:calc(100vh - var(--nav-height,66px) - 56px);
+ max-height:calc(100dvh - var(--nav-height,66px) - 20px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))
+}
+#settings .settings-tab{min-height:46px;padding-block:6px}
+#settings .st-row-actions .btn.st-link{background:transparent;border-color:transparent;gap:6px}
+#settings .st-row-actions .btn.st-link svg{width:16px;height:16px}
+#settings .st-row-actions{justify-content:center}
+#settings .st-list .right{font-variant-numeric:tabular-nums}
+@media(min-width:641px){
+ #settings .st-list td{padding-block:5px}
+ #settings .st-list .st-main small{margin-top:1px}
+ #settings .st-list th{padding-block:9px}
+}
+#settings .fm-list{border:1px solid var(--border);border-radius:12px;overflow:hidden}
+#settings .fm-league{margin:0;padding:0;border:0;background:var(--card);border-radius:0}
+#settings .fm-league+.fm-league{border-top:1px solid var(--border)}
+#settings .fm-league summary,.se-coords summary{
+ display:flex;align-items:center;gap:10px;list-style:none;cursor:pointer;line-height:1.35;
+ color:var(--text);font-size:14px;font-weight:600;min-height:48px;padding:10px 14px;outline-offset:-3px
+}
+#settings .fm-league summary::-webkit-details-marker,.se-coords summary::-webkit-details-marker{display:none}
+#settings .fm-league summary strong{overflow-wrap:anywhere;min-width:0;font-weight:650}
+#settings .fm-league summary svg,.se-coords summary svg{color:var(--muted);width:16px;height:16px}
+#settings .fm-league[open] summary svg,.se-coords[open] summary svg{transform:rotate(90deg);color:var(--accent)}
+#settings .fm-league[open] summary{background:var(--accent2)}
+.fm-count,.fm-range{color:var(--muted);font-size:12px;font-weight:500;white-space:nowrap;flex:none}
+.fm-range{margin-left:auto;font-size:13px;font-variant-numeric:tabular-nums;color:var(--text);font-weight:550}
+.fm-table-wrap{overflow-x:auto}
+#settings table.fm-table{width:100%;min-width:0;border:none;border-spacing:0;border-collapse:separate;table-layout:fixed;background:transparent}
+#settings .fm-table th,#settings .fm-table td{
+ position:static;vertical-align:middle;border:0;border-top:1px solid var(--border);background:transparent;
+ font-size:14px;text-align:center;padding:3px 6px;line-height:1.3;white-space:normal
+}
+#settings .fm-table th:first-child{text-align:left;padding-left:40px;width:23%;overflow-wrap:anywhere}
+#settings .fm-table thead th{padding-block:8px;font-size:12.5px;font-weight:600;color:var(--muted);background:var(--tablehead)}
+#settings .fm-table tbody th{color:var(--text);font-weight:650}
+#settings .fm-table .fm-amount{
+ cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;
+ color:var(--accent);font-weight:650;font-size:14px;line-height:1.3;font-variant-numeric:tabular-nums;
+ border:none;background:transparent;border-radius:9px;width:100%;min-height:44px;padding:4px;
+}
+#settings .fm-amount span{overflow-wrap:anywhere;min-width:0}
+#settings .fm-amount svg{height:13px;width:13px;opacity:.76}
+#settings .fm-dash{color:var(--muted)}
+#settings .fm-amount:active,#settings .fm-amount:focus-visible{background:var(--accent2)}
+#settings .fm-amount,#settings .fm-league summary{scroll-margin-top:calc(var(--nav-height,66px) + 14px)}
+@media(max-width:900px){
+ #settings .st-mobile{position:-webkit-sticky;position:sticky;top:var(--nav-height,66px);z-index:5;margin:0;padding:6px 0;background:var(--bg)}
+ #settings .st-list th{top:calc(var(--nav-height,66px) + 56px)}
+ #settings .settings-main :is(button,summary,input,select){scroll-margin-top:calc(var(--nav-height,66px) + 66px)}
+}
+@media(max-width:640px){
+ #settings .st-list tr{padding-block:9px}
+ #settings .fm-amount svg,.fm-count{display:none}
+ #settings .fm-league summary{gap:6px;padding:9px 10px}
+ #settings .fm-table thead th{font-size:12px}
+ #settings .fm-table th,#settings .fm-table td{padding:2px 1px;font-size:13px}
+ #settings .fm-table th:first-child{width:22%;padding-left:9px}
+ #settings .fm-table .fm-amount{font-size:13px;padding:3px 0}
+ .fm-range{font-size:12px}
+}
+@media(max-width:450px){
+ #settings .fm-league summary{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:3px 6px}
+ #settings .fm-league summary strong{grid-column:2/-1}
+ #settings .fm-count{display:block;grid-column:2}
+ #settings .fm-table thead th{font-size:11.5px;overflow-wrap:anywhere}
+ #settings .fm-table th:first-child{width:56px;padding-left:6px}
+ #settings .fm-table .fm-amount{font-size:12.5px}
+}
+@media(max-width:370px){
+ #settings .fm-table thead th{font-size:11px}
+ #settings .fm-table th:first-child{width:51px;padding-left:4px}
+ #settings .fm-table .fm-amount{font-size:12px}
+}
+
+#settings .st-assoc h4{gap:0}
+#settings .st-assoc h4 small{margin-left:10px}
+@media(min-width:451px){
+ #settings .fm-league summary{gap:0}
+ #settings .fm-league summary strong,#settings .fm-count{margin-left:10px}
+ #settings .fm-range{padding-left:8px}
+}
+#settings .fm-table .fm-amount{gap:0}
+#settings .fm-amount svg{margin-left:7px}
+#settings .st-row-actions .btn.st-link{gap:0}
+#settings .st-row-actions .btn.st-link svg{margin-right:6px}
+@media(hover:hover){
+ #settings .fm-amount:hover,#settings .st-row-actions .btn.st-link:hover{background:var(--accent2)}
+ #settings .fm-league:not([open]) summary:hover{background:var(--tablehead)}
+}
+dialog.st-dialog{
+ max-width:556px;width:calc(100% - 24px);margin:auto;padding:0;max-height:none;
+ background:var(--card);color:var(--text);border:1px solid var(--border);
+ border-radius:20px;box-shadow:0 24px 80px rgba(6,19,40,.24);overflow:hidden
+}
+dialog.st-dialog::backdrop{background:rgba(13,25,48,.46);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.st-dialog [hidden]{display:none!important}
+.st-dialog .modal{
+ display:flex;flex-direction:column;min-height:0;padding:0;gap:0;margin:0;
+ max-height:calc(100vh - 60px);
+ max-height:calc(100dvh - 28px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))
+}
+.st-dialog .se-header,.st-dialog .se-footer{
+ display:flex;align-items:center;flex:none;padding:15px 19px;margin:0;background:var(--card);text-align:left;color:var(--text)
+}
+.st-dialog .se-header{border-bottom:1px solid var(--border)}
+.st-dialog .se-header .home-icon{height:40px;width:40px;margin-right:12px;border-radius:12px}
+.st-dialog .se-header .home-icon svg{width:21px;height:21px}
+.st-dialog .se-header h2{margin:2px 0 0;font-size:21px;line-height:1.2;letter-spacing:-.03em}
+.st-dialog .se-header small{color:var(--muted);font-size:12px;font-weight:550;display:block}
+.st-dialog .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;font-size:14px;font-weight:600;gap:0}
+.st-dialog .btn svg,.st-dialog .se-section h3 svg{height:17px;width:17px;flex-shrink:0}
+.st-dialog .se-close{margin-left:auto;background:var(--bg);height:44px;width:44px;border-radius:50%;padding:0;flex-shrink:0}
+.st-dialog .se-close svg{width:20px;height:20px}
+.st-dialog .se-body{
+ background:var(--bg);display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;gap:12px;
+ padding:16px;min-height:0;overflow:auto;overscroll-behavior:contain
+}
+.st-dialog .se-section{
+ display:grid;grid-template-columns:minmax(0,1fr);gap:12px;
+ background:var(--card);margin:0;border:1px solid var(--border);border-radius:14px;
+ box-shadow:0 2px 10px rgba(9,24,52,.025);padding:16px
+}
+.st-dialog .se-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.st-dialog .se-section .field{display:flex;flex-direction:column;min-width:0;margin:0;font-size:13px;font-weight:550;color:var(--muted);line-height:1.3;gap:0}
+.st-dialog .se-section .field input,.st-dialog .se-section .field select{
+ margin:5px 0 0;min-width:0;width:100%;height:44px;min-height:44px;
+ font-size:16px;font-weight:400;border-radius:10px;background:var(--field);color:var(--text);padding:8px 10px
+}
+.st-dialog .se-section h3{display:flex;align-items:center;font-size:16px;font-weight:650;margin:0;line-height:1.3}
+.st-dialog .se-section h3 svg{color:#e78621;margin-right:7px}
+.st-dialog .se-section output{font-size:13px;font-weight:600;color:var(--accent);margin-left:auto;text-align:right}
+.st-dialog .se-section p{color:var(--muted);font-size:12.5px;line-height:1.45;margin:0}
+.st-dialog details.se-section{display:block;padding:0}
+.st-dialog .se-coords summary{gap:0}
+.st-dialog .se-coords summary svg{margin-right:8px}
+.st-dialog .se-coords summary small{color:var(--muted);margin-left:auto;font-size:12px;font-weight:500}
+.st-dialog .se-coords .se-pair{padding:0 16px 16px}
+.st-dialog .se-amount{position:relative;display:block}
+.st-dialog .se-amount #fAmount{
+ background:var(--field);background:color-mix(in srgb,#15aa70 6%,var(--field));
+ font-size:21px;font-weight:650;letter-spacing:-.015em;border-color:#41a380;height:50px;padding:8px 40px 8px 12px
+}
+.st-dialog .se-amount b{position:absolute;right:14px;top:50%;transform:translateY(-42%);font-size:19px;color:var(--text);pointer-events:none}
+.st-dialog .se-footer{border-top:1px solid var(--border);justify-content:flex-end;padding:13px 18px}
+.st-dialog .se-footer svg{margin-right:6px}
+.st-dialog .se-delete{border:1px solid transparent;color:var(--danger);background:transparent;padding-inline:8px;margin-right:auto}
+.st-dialog .se-delete:hover,.st-dialog .se-delete:focus-visible{background:var(--errorbg)}
+.st-dialog .se-footer .primary{margin-left:10px;background:#155eef;border-color:#155eef;color:#fff;padding-inline:18px}
+@media(max-width:480px),(max-height:620px){
+ dialog.st-dialog{width:calc(100% - 16px);border-radius:16px}
+ .st-dialog .se-header{padding:12px}
+ .st-dialog .se-header .home-icon{width:34px;height:34px;margin-right:9px}
+ .st-dialog .se-header h2{font-size:18px}
+ .st-dialog .se-header small{font-size:11px}
+ .st-dialog .se-body{padding:10px;gap:9px}
+ .st-dialog .se-section{padding:12px;gap:10px}
+ .st-dialog .se-footer{padding:9px 10px}
+ .st-dialog .se-pair{gap:8px}
+ .st-dialog .se-coords .se-pair{padding:0 12px 12px}
+ .st-dialog .se-section .field{font-size:12.5px}
+ .st-dialog .se-section h3{font-size:14px}
+ .st-dialog .se-section output{font-size:12px}
+ .st-dialog .se-footer .btn{font-size:13px;padding:8px 10px}
+ .st-dialog .se-footer .primary{margin-left:7px}
+ .st-dialog .se-delete span{display:none}
+ .st-dialog .se-delete{min-width:44px}
+ .st-dialog .se-delete svg{margin:0;width:19px;height:19px}
+}
+@media(max-width:359px){
+ .st-dialog .se-header .home-icon,.st-dialog .se-footer .primary svg{display:none}
+ .st-dialog .se-section h3{flex-wrap:wrap}
+ .st-dialog .se-section .field{font-size:12px}
+}
+
+</style>
 </head>
 <body>
 <div id="appScroll">
 <div class="wrap">
   <h1 style="margin:0 0 4px">Schiedsrichter-Verwaltung</h1>
-  <div class="muted" style="margin-bottom:14px">Version 7.9.0 PWA · Einsätze & Abrechnung</div>
+  <div class="muted" style="margin-bottom:14px">Version 7.9.1 PWA · Einsätze & Abrechnung</div>
 
   <div id="navMarker" aria-hidden="true"></div>
   <div id="navDock"><div class="top">
@@ -1502,7 +1683,7 @@ html:has(#gameDlg[open]){overflow:hidden}
 <div class="card st-card "><div class="st-head"><h3 class="home-title"><span class="home-icon ink-teal"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2c2 2 5 3 8 3v6c0 5-3 9-8 11-5-2-8-6-8-11V5c3 0 6-1 8-3ZM8.5 12l2.5 2.5 4.5-5"/></svg></span>Systemprüfung</h3><button type="button" class="btn st-link" id="runSelfCheck"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg>Prüfung starten</button></div><div class="muted">Prüft die Datenstruktur, die Gebührentabellen und wichtige Bedienelemente.</div><div id="selfCheckResult" role="status"></div></div>
 </div>
 </div></div></section>
-  <div class="muted" style="text-align:center;margin:22px 0 8px">Schiedsrichter-Verwaltung 7.9.0 PWA · lokal + optional verschlüsselte Konto-Anmeldung für Cloud-Sync</div>
+  <div class="muted" style="text-align:center;margin:22px 0 8px">Schiedsrichter-Verwaltung 7.9.1 PWA · lokal + optional verschlüsselte Konto-Anmeldung für Cloud-Sync</div>
 </div>
 </div>
 
@@ -1646,41 +1827,115 @@ html:has(#gameDlg[open]){overflow:hidden}
  </form>
 </dialog>
 
-<dialog id="hallDlg" class="st-dialog" aria-labelledby="hallTitle"><form method="dialog" id="hallForm" class="modal">
-<div class="modaltop"><strong id="hallTitle">Halle bearbeiten</strong><button type="button" class="btn" id="closeHall">Schließen</button></div>
-<input type="hidden" id="hId"><div class="formgrid">
-<label class="field">Name<input id="hName" required></label><label class="field">Adresse<input id="hAddress"></label>
-<label class="field">km einfach<input type="number" min="0" step="0.1" id="hKm"></label>
-<label class="field">Fahrzeit einfach (Min.)<input type="number" min="0" step="1" id="hMin"></label>
-<label class="field">Breitengrad<input type="number" step="0.000001" id="hLat" placeholder="automatisch"></label>
-<label class="field">Längengrad<input type="number" step="0.000001" id="hLon" placeholder="automatisch"></label>
-</div><button class="btn primary" style="margin-top:12px">Speichern</button>
-</form></dialog>
 
+<dialog id="hallDlg" class="st-dialog insights" aria-labelledby="hallTitle">
+<form method="dialog" id="hallForm" class="modal">
+<header class="se-header">
+ <span class="home-icon ink-blue"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21S4.5 14 4.5 10A7.5 7.5 0 1 1 19.5 10C19.5 14 12 21 12 21ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg></span>
+ <div><small>Fahrten &amp; Routen · Eishallen</small><h2 id="hallTitle">Halle bearbeiten</h2></div>
+ <button type="button" class="btn se-close" id="closeHall" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+</header>
+<div class="se-body">
 
-<dialog id="routeDlg" class="st-dialog" aria-labelledby="routeTitle"><form method="dialog" id="routeForm" class="modal">
-<div class="modaltop"><strong id="routeTitle">Strecke zwischen Hallen</strong><button type="button" class="btn" id="closeRoute">Schließen</button></div>
-<input type="hidden" id="rId"><div class="formgrid">
-<label class="field">Von Halle<select id="rFrom" required></select></label>
-<label class="field">Nach Halle<select id="rTo" required></select></label>
-<label class="field">Entfernung km<input type="number" min="0" step="0.1" id="rKm" required></label>
-<label class="field">Fahrzeit Min.<input type="number" min="0" step="1" id="rMin" required></label>
+<input type="hidden" id="hId">
+<section class="se-section">
+ <label class="field">Name der Halle<input id="hName" required autocomplete="off"></label>
+ <label class="field">Adresse<input id="hAddress" required placeholder="Straße, Hausnummer, PLZ und Ort"></label>
+</section>
+
+<section class="se-section">
+ <h3><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10 6 5a2 2 0 0 1 2-1h8a2 2 0 0 1 2 1l2 5M4 10h16l2 3v5H2v-5l2-3Zm0 8v2m16-2v2M6 14h2m8 0h2"/></svg> Strecke &amp; Fahrzeit <output id="hDuration" for="hMin"></output></h3>
+ <div class="se-pair">
+  <label class="field">Entfernung (km)<input type="number" inputmode="decimal" min="0" step="0.1" id="hKm" ></label>
+  <label class="field">Fahrzeit (Min.)<input type="number" inputmode="numeric" min="0" step="1" id="hMin" ></label>
+ </div>
+ <p>Einfache Strecke von deiner Startadresse. Beim Speichern berechnet die App Entfernung und Fahrzeit nach Möglichkeit online neu.</p>
+</section>
+
+<details class="se-section se-coords" id="hallCoordinates">
+ <summary><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg>Koordinaten <small>Optional</small></summary>
+ <div class="se-pair">
+  <label class="field">Breitengrad<input type="number" min="-90" max="90" step="any" id="hLat" placeholder="automatisch"></label>
+  <label class="field">Längengrad<input type="number" min="-180" max="180" step="any" id="hLon" placeholder="automatisch"></label>
+ </div>
+</details>
 </div>
-<div class="notice">Die Verbindung wird symmetrisch verwendet. Du musst also z. B. Deggendorf → Regensburg nur einmal anlegen.</div>
-<button class="btn primary" style="margin-top:12px">Speichern</button>
-</form></dialog>
+<footer class="se-footer">
+ <button type="button" class="btn se-delete" aria-label="Halle löschen" id="removeHall" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M9 6V3h6v3M5 6l1 14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1l1-14m-9 4v7m4-7v7"/></svg><span>Löschen</span></button>
+ <button type="button" class="btn se-cancel" id="cancelHall">Abbrechen</button>
+ <button type="submit" class="btn primary"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg>Speichern</button>
+</footer>
+</form>
+</dialog>
 
-<dialog id="feeDlg" class="st-dialog" aria-labelledby="feeTitle"><form method="dialog" id="feeForm" class="modal">
-<div class="modaltop"><strong id="feeTitle">Gebühr bearbeiten</strong><button type="button" class="btn" id="closeFee">Schließen</button></div>
-<input type="hidden" id="fId"><div class="formgrid">
-<label class="field">Saison<input id="fSeason" placeholder="2026/27" required></label>
-<label class="field">Verband<select id="fAssoc"><option>DEB</option><option>BEV</option></select></label>
-<label class="field">Liga<input id="fLeague" required></label>
-<label class="field">Funktion<select id="fRole"><option>LSR</option><option>HSR</option><option>SR</option></select></label>
-<label class="field">System<select id="fSystem"><option value="4">4-Mann</option><option value="3">3-Mann</option><option value="2">2-Mann</option><option value="*">beliebig</option></select></label>
-<label class="field">Betrag €<input type="number" min="0" step="0.01" id="fAmount" required></label>
-</div><button class="btn primary" style="margin-top:12px">Speichern</button>
-</form></dialog>
+<dialog id="routeDlg" class="st-dialog insights" aria-labelledby="routeTitle">
+<form method="dialog" id="routeForm" class="modal">
+<header class="se-header">
+ <span class="home-icon ink-orange"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm0 0h9a3 3 0 1 1 0 6H7a3 3 0 1 0 0 6h9m5 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/></svg></span>
+ <div><small>Fahrten &amp; Routen · Hallenstrecken</small><h2 id="routeTitle">Strecke bearbeiten</h2></div>
+ <button type="button" class="btn se-close" id="closeRoute" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+</header>
+<div class="se-body">
+
+<input type="hidden" id="rId">
+<section class="se-section">
+ <label class="field">Von Halle<select id="rFrom" required></select></label>
+ <label class="field">Nach Halle<select id="rTo" required></select></label>
+</section>
+
+<section class="se-section">
+ <h3><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10 6 5a2 2 0 0 1 2-1h8a2 2 0 0 1 2 1l2 5M4 10h16l2 3v5H2v-5l2-3Zm0 8v2m16-2v2M6 14h2m8 0h2"/></svg> Strecke &amp; Fahrzeit <output id="rDuration" for="rMin"></output></h3>
+ <div class="se-pair">
+  <label class="field">Entfernung (km)<input type="number" inputmode="decimal" min="0" step="0.1" id="rKm" required></label>
+  <label class="field">Fahrzeit (Min.)<input type="number" inputmode="numeric" min="0" step="1" id="rMin" required></label>
+ </div>
+ <p>Die Strecke gilt in beide Richtungen.</p>
+</section>
+
+</div>
+<footer class="se-footer">
+ <button type="button" class="btn se-delete" aria-label="Strecke löschen" id="removeRoute" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M9 6V3h6v3M5 6l1 14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1l1-14m-9 4v7m4-7v7"/></svg><span>Löschen</span></button>
+ <button type="button" class="btn se-cancel" id="cancelRoute">Abbrechen</button>
+ <button type="submit" class="btn primary"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg>Speichern</button>
+</footer>
+</form>
+</dialog>
+
+<dialog id="feeDlg" class="st-dialog insights" aria-labelledby="feeTitle">
+<form method="dialog" id="feeForm" class="modal">
+<header class="se-header">
+ <span class="home-icon ink-green"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 5a7.8 7.8 0 0 0-5-1.5C9.8 3.5 7 7 7 12s2.8 8.5 7 8.5A7.8 7.8 0 0 0 19 19M4 10h11M4 14h10"/></svg></span>
+ <div><small>Gebührentabellen</small><h2 id="feeTitle">Gebühr bearbeiten</h2></div>
+ <button type="button" class="btn se-close" id="closeFee" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+</header>
+<div class="se-body">
+
+<input type="hidden" id="fId">
+<section class="se-section">
+ <label class="field" for="fAmount">Betrag
+  <span class="se-amount"><input type="text" inputmode="decimal" id="fAmount" required autocomplete="off" placeholder="0,00" pattern="(?:[0-9]+(?:[.,][0-9]{1,2})?|[.,][0-9]{1,2})" title="Betrag mit höchstens zwei Nachkommastellen" aria-label="Betrag in Euro"><b>€</b></span>
+ </label>
+</section>
+<section class="se-section">
+ <div class="se-pair">
+  <label class="field">Saison<input id="fSeason" placeholder="2026/27" required></label>
+  <label class="field">Verband<select id="fAssoc"><option>DEB</option><option>BEV</option></select></label>
+ </div>
+ <label class="field">Liga<input id="fLeague" required></label>
+ <div class="se-pair">
+  <label class="field">Funktion<select id="fRole"><option>LSR</option><option>HSR</option><option>SR</option></select></label>
+  <label class="field">System<select id="fSystem"><option value="4">4-Mann</option><option value="3">3-Mann</option><option value="2">2-Mann</option><option value="*">Beliebig</option></select></label>
+ </div>
+ <p id="feeWildcard" hidden>Gilt für alle Systeme, für die keine eigene Gebühr hinterlegt ist.</p>
+</section>
+</div>
+<footer class="se-footer">
+ <button type="button" class="btn se-delete" aria-label="Gebühr löschen" id="removeFee" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M9 6V3h6v3M5 6l1 14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1l1-14m-9 4v7m4-7v7"/></svg><span>Löschen</span></button>
+ <button type="button" class="btn se-cancel" id="cancelFee">Abbrechen</button>
+ <button type="submit" class="btn primary"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg>Speichern</button>
+</footer>
+</form>
+</dialog>
 
 <script>
 const KEY='ref_tool_v31'; const OLDKEYS=['ref_tool_v30','ref_tool_v29','ref_tool_v28','ref_tool_v27','ref_tool_v26','ref_tool_v25','ref_tool_v24','ref_tool_v23','ref_tool_v22','ref_tool_v21','ref_tool_v20','ref_tool_v18','ref_tool_v17','ref_tool_v16','ref_tool_v15','ref_tool_v14'];
@@ -1806,11 +2061,13 @@ function makeDefaultFees(){
  return out;
 }
 function feeKey(f){return [f.season,f.assoc,f.league,f.role,f.system].join('|')}
-function mergeMissingStandardFees(){
+function mergeMissingStandardFees(restore=false){
+ if(restore&&state._meta)delete state._meta.removedStandardFees;
+ const removed=new Set(state._meta?.removedStandardFees||[]);
  const defaults=makeDefaultFees(),existing=new Set(state.fees.map(feeKey));
  let nextId=Math.max(0,...state.fees.map(f=>Number(f.id)||0))+1,added=0;
  for(const f of defaults){
-   if(!existing.has(feeKey(f))){
+   if(!removed.has(feeKey(f))&&!existing.has(feeKey(f))){
      state.fees.push({...f,id:nextId++});existing.add(feeKey(f));added++;
    }
  }
@@ -3113,8 +3370,7 @@ function settingActions(type,id,label){
  const ref=escapeHtml(JSON.stringify(id)),title=escapeHtml(label);
  return `<td class="st-last"><div class="st-row-actions">
    <button type="button" class="btn st-link" aria-label="${title} bearbeiten" onclick="open${type}(${ref})"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m4 15 11-11a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1 1-6Zm10-10 5 5M14 21h7"/></svg><span>Bearbeiten</span></button>
-   <button type="button" class="btn danger" aria-label="${title} löschen" title="Löschen" onclick="delete${type}(${ref})"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M9 6V3h6v3M5 6l1 14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1l1-14m-9 4v7m4-7v7"/></svg></button>
- </div></td>`;
+</div></td>`;
 }
 function settingTrips(entries,routes){
  const base=routes?'route':'hall',term=$(base+'Query').value;
@@ -3126,7 +3382,7 @@ function settingTrips(entries,routes){
    const address=routes?'':(item.address||'');
    if(!matchesSetting(term,label,address))continue;
    const km=item.km!=null&&item.km!==''?km1(item.km)+' km':'–';
-   const minutes=item.minutes!=null&&item.minutes!==''?escapeHtml(item.minutes)+' Min.':'–';
+   const minutes=travelTimeLabel(item.minutes);
    rows.push(`<tr><td class="st-main"><strong>${escapeHtml(label)}</strong>${routes?'':'<small>'+escapeHtml(address||'Keine Adresse hinterlegt')+'</small>'}</td>
      <td class="right">${km}</td><td class="right">${minutes}</td>${settingActions(routes?'Route':'Hall',item.id,label)}</tr>`);
  }
@@ -3153,6 +3409,60 @@ function renderRoutes(filterOnly=false){
 function sortedFees(){return [...state.fees].sort((a,b)=>seasonRank(b.season)-seasonRank(a.season)||assocRank(a.assoc)-assocRank(b.assoc)||a.league.localeCompare(b.league,'de',{numeric:true})||a.role.localeCompare(b.role,'de')||(Number(b.system)||0)-(Number(a.system)||0))}
 let selectedFeeSeason=null;
 
+// Jede Zelle verweist auf die vorhandene Regel. Eine allgemeine Gebühr bleibt eine einzige Regel.
+const feeFoldState=new Map();
+function feeSystemName(value){return value==='*'?'Beliebig':value+'-Mann'}
+function leagueMatrix(league,fees,expanded){
+ const key=escapeHtml(JSON.stringify([fees[0].season,fees[0].assoc,league]));
+ const systems=new Set(fees.map(f=>String(f.system)));
+ const columns=systems.size===1&&systems.has('*')?['*']:['2','3','4',...[...systems].filter(s=>!['2','3','4'].includes(s))];
+ const roles=[...new Set(fees.map(f=>f.role))];
+ const amounts=fees.map(f=>Number(f.amount)),low=Math.min(...amounts),high=Math.max(...amounts);
+ const range=low===high?money(low):money(low)+' – '+money(high);
+ const caption=escapeHtml(league);
+ function cell(role,system){
+   const entries=fees.filter(f=>f.role===role&&String(f.system)===system);
+   if(!entries.length)return '<td><span class="fm-dash" aria-label="Keine Gebühr hinterlegt">–</span></td>';
+   return '<td>'+entries.map(f=>{
+     const title=escapeHtml([league,role,feeSystemName(system),money(f.amount),'bearbeiten'].join(' · '));
+     return `<button type="button" class="fm-amount" data-fee-id="${escapeHtml(f.id)}" aria-label="${title}" onclick="openFee(${escapeHtml(JSON.stringify(f.id))})"><span>${money(f.amount)}</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m4 15 11-11a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1 1-6Zm10-10 5 5M14 21h7"/></svg></button>`
+   }).join('')+'</td>';
+ }
+ return `<details class="fm-league" data-group="${key}" ${expanded?'open':''}>
+   <summary><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg><strong>${caption}</strong><span class="fm-count">${fees.length} ${fees.length===1?'Gebühr':'Gebühren'}</span><span class="fm-range">${range}</span></summary>
+   <div class="fm-table-wrap"><table class="fm-table" aria-label="${caption}, ${fees[0].assoc}">
+     <thead><tr><th scope="col">Funktion</th>${columns.map(c=>'<th scope="col">'+escapeHtml(feeSystemName(c))+'</th>').join('')}</tr></thead>
+     <tbody>${roles.map(role=>`<tr><th scope="row">${escapeHtml(role)}</th>${columns.map(sys=>cell(role,sys)).join('')}</tr>`).join('')}</tbody>
+   </table></div></details>`;
+}
+function renderFeeMatrices(sorted){
+ const assoc=$('feeFilterAssoc').value, term=$('feeQuery').value.trim(),root=$('feeGroups');
+ // Beim Suchen die Treffer öffnen, die vorherige Auswahl beim Leeren wiederherstellen.
+ if(root.dataset.searching!=='yes'){
+    for(const d of root.querySelectorAll('details.fm-league'))feeFoldState.set(d.dataset.group,d.open);
+ }
+ root.dataset.searching=term?'yes':'no';
+ const active=sorted.filter(f=>f.season===selectedFeeSeason&&(!assoc||f.assoc===assoc)&&matchesSetting(term,f.league,f.role,feeSystemName(f.system),f.assoc));
+ let first=true;
+ root.innerHTML=['DEB','BEV'].map(a=>{
+   const items=active.filter(f=>f.assoc===a);
+   if(!items.length)return '';
+   const groups=new Map();
+   for(const f of items){
+     if(!groups.has(f.league))groups.set(f.league,[]);
+     groups.get(f.league).push(f);
+   }
+   const rows=[...groups].map(([league,fees])=>{
+      const key=JSON.stringify([selectedFeeSeason,a,league]);
+      const open=!!term||(feeFoldState.has(key)?feeFoldState.get(key):first);
+      first=false;
+      return leagueMatrix(league,fees,open);
+   }).join('');
+   return `<div class="st-assoc"><h4 class="ink-${a==='BEV'?'teal':'blue'}">${a}<small>${groups.size} ${groups.size===1?'Liga':'Ligen'} · ${items.length} ${items.length===1?'Gebühr':'Gebühren'}</small></h4>
+     <div class="fm-list">${rows}</div></div>`
+ }).join('')||'<div class="st-empty">'+(sorted.length?'Keine Gebühren für diese Auswahl.':'Noch keine Gebühren hinterlegt.')+'</div>';
+}
+
 function renderFees(filterOnly=false){
  const sorted=sortedFees(),seasons=[...new Set(sorted.map(f=>f.season))];
  if(!seasons.includes(selectedFeeSeason))selectedFeeSeason=seasons[0]||null;
@@ -3161,16 +3471,7 @@ function renderFees(filterOnly=false){
    const picker=$('feeSeasonSelect');
    if(picker)picker.addEventListener('change',e=>{selectedFeeSeason=e.target.value;renderFees(true)});
  }
- const assoc=$('feeFilterAssoc').value, term=$('feeQuery').value;
- const system=f=>f.system==='*'?'beliebig':f.system+'-Mann';
- const active=sorted.filter(f=>f.season===selectedFeeSeason&&(!assoc||f.assoc===assoc)&&matchesSetting(term,f.league,f.role,system(f),f.assoc));
- $('feeGroups').innerHTML=['DEB','BEV'].map(a=>{
-   const items=active.filter(f=>f.assoc===a);
-   if(!items.length)return '';
-   return `<div class="st-assoc"><h4 class="ink-${a==='BEV'?'teal':'blue'}">${a}<small>${items.length} ${items.length===1?'Gebühr':'Gebühren'}</small></h4>
-    <div class="st-list"><table class="st-fees" aria-label="Gebühren ${a}"><thead><tr><th>Liga</th><th>Funktion</th><th>System</th><th class="right">Betrag</th><th>Aktionen</th></tr></thead><tbody>${items.map(f=>`<tr>
-      <td class="st-main"><strong>${escapeHtml(f.league)}</strong></td><td>${escapeHtml(f.role)}</td><td>${escapeHtml(system(f))}</td><td class="right"><strong>${money(f.amount)}</strong></td>${settingActions('Fee',f.id,[f.league,f.role,system(f)].join(' '))}</tr>`).join('')}</tbody></table></div></div>`
- }).join('')||'<div class="st-empty">'+(sorted.length?'Keine Gebühren für diese Auswahl.':'Noch keine Gebühren hinterlegt.')+'</div>';
+ renderFeeMatrices(sorted);
 }
 
 function fillHallSelect(){$('gHall').innerHTML='<option value="">Keine Halle</option>'+state.halls.map(h=>`<option value="${h.id}">${h.name}</option>`).join('')}
@@ -3855,7 +4156,7 @@ function calculateTimes(){
 }
 
 if($('mergeDefaultFees'))$('mergeDefaultFees').onclick=()=>{
- const n=mergeMissingStandardFees();save();renderFees();
+ const n=mergeMissingStandardFees(true);save();renderFees();
  alert(n?`${n} fehlende Standardgebühr(en) ergänzt.`:'Alle hinterlegten Standardgebühren sind bereits vorhanden.');
 };
 function renderAll(){syncAllImportReviews();reconcileBilling();refreshSeasonOptions();updateStatisticsFilters();renderDash();renderGames();renderHalls();renderRoutes();renderFees();renderPersonal();renderReport();renderStatistics();renderTax();renderTeamAliases();updateStorageStatus()}
@@ -3968,17 +4269,22 @@ window.deleteGame=function(id){
 window.deleteHall=function(id){
  const h=state.halls.find(x=>x.id===id);if(!h)return;
  if(state.games.some(g=>Number(g.hallId)===Number(id))){alert('Diese Halle wird noch von Spielen verwendet und kann deshalb nicht gelöscht werden.');return}
- if(!confirm(`Halle "${h.name}" wirklich löschen?`))return;
- state.halls=state.halls.filter(x=>x.id!==id);state.routes=state.routes.filter(r=>Number(r.from)!==Number(id)&&Number(r.to)!==Number(id));save();renderAll();
+ const linked=state.routes.filter(r=>Number(r.from)===Number(id)||Number(r.to)===Number(id)).length;
+ if(!confirm(`Halle „${h.name}“ wirklich löschen?${linked?'\nZugehörige Hallenstrecken werden ebenfalls gelöscht ('+linked+').':''}`))return;
+ state.halls=state.halls.filter(x=>x.id!==id);state.routes=state.routes.filter(r=>Number(r.from)!==Number(id)&&Number(r.to)!==Number(id));save();renderAll();return true;
 }
 window.deleteRoute=function(id){
  if(!confirm('Diese Hallenstrecke wirklich löschen?'))return;
- state.routes=state.routes.filter(x=>x.id!==id);save();renderAll();
+ state.routes=state.routes.filter(x=>x.id!==id);save();renderAll();return true;
 }
 window.deleteFee=function(id){
  const f=state.fees.find(x=>x.id===id);if(!f)return;
- if(!confirm(`Gebühr "${f.league} / ${f.role}" wirklich löschen?`))return;
- state.fees=state.fees.filter(x=>x.id!==id);save();renderAll();
+ if(!confirm(`Gebühr „${f.league} · ${f.role} · ${feeSystemName(f.system)}“ für ${f.season} wirklich löschen?`))return;
+ if(makeDefaultFees().some(x=>feeKey(x)===feeKey(f))){
+   state._meta=state._meta||{};
+   state._meta.removedStandardFees=[...new Set([...(state._meta.removedStandardFees||[]),feeKey(f)])];
+ }
+ state.fees=state.fees.filter(x=>x.id!==id);save();renderAll();return true;
 }
 
 function updateGameLeagueOptions(preferred='',resetInvalid=false){
@@ -4290,12 +4596,106 @@ $('gameForm').onsubmit=async e=>{
  }finally{if(forInvoice)setEditorBusy(false)}
 };
 
-window.openHall=function(id){$('hallTitle').textContent=id?'Halle bearbeiten':'Halle hinzufügen';$('hallForm').reset();$('hId').value='';if(id){const h=state.halls.find(x=>x.id===id);$('hId').value=id;$('hName').value=h.name;$('hAddress').value=h.address;$('hKm').value=h.km;$('hMin').value=h.minutes;$('hLat').value=h.lat??'';$('hLon').value=h.lon??''}$('hallDlg').showModal()}
+function travelTimeLabel(value){
+ if(value==null||String(value).trim()===''||!Number.isFinite(Number(value))||Number(value)<0)return '–';
+ const n=Math.round(Number(value)),h=Math.floor(n/60),m=n%60;
+ return h?h+' Std.'+(m?' '+m+' Min.':''):m+' Min.';
+}
+function refreshTravelTime(prefix){
+ const value=$(prefix+'Min').value,label=travelTimeLabel(value);
+ $(prefix+'Duration').textContent=Number(value)>=60&&label!=='–'?label:'';
+}
+for(const prefix of ['h','r'])$(prefix+'Min').oninput=()=>refreshTravelTime(prefix);
+function showSettingEditor(name,record,focusId){
+ const dialog=$(name+'Dlg'),cap=name[0].toUpperCase()+name.slice(1);
+ const remove=$('remove'+cap),close=()=>dialog.close();
+ $('close'+cap).onclick=close;
+ $('cancel'+cap).onclick=close;
+ remove.hidden=!record;
+ remove.onclick=()=>{if(record&&window['delete'+cap](record.id))close()};
+ dialog.showModal();
+ const field=$(focusId);
+ field.focus();
+ if(field=== $('fAmount')&&record)field.select();
+ dialog.querySelector('.se-body').scrollTop=0;
+}
+window.openHall=function(id){
+ const h=state.halls.find(x=>x.id===id);
+ if(id!=null&&!h)return;
+ $('hallTitle').textContent=h?'Halle bearbeiten':'Halle hinzufügen';
+ $('hallForm').reset();$('hallCoordinates').open=false;
+ $('hId').value=h?h.id:'';
+ if(h){
+   $('hName').value=h.name;$('hAddress').value=h.address||'';
+   $('hKm').value=h.km??'';$('hMin').value=h.minutes??'';
+   $('hLat').value=h.lat??'';$('hLon').value=h.lon??'';
+ }
+ refreshTravelTime('h');
+ showSettingEditor('hall',h,'hName');
+};
+window.openRoute=function(id){
+ const r=state.routes.find(x=>x.id===id);
+ if(id!=null&&!r)return;
+ $('routeTitle').textContent=r?'Strecke bearbeiten':'Strecke hinzufügen';
+ $('routeForm').reset();$('rId').value=r?r.id:'';
+ fillRouteHallSelects();
+ if(r){
+   $('rFrom').value=r.from;$('rTo').value=r.to;
+   $('rKm').value=r.km??'';$('rMin').value=r.minutes??'';
+ }
+ refreshTravelTime('r');
+ showSettingEditor('route',r,r?'rKm':'rFrom');
+};
+function feeSystemHint(){$('feeWildcard').hidden=$('fSystem').value!=='*'}
+$('fSystem').onchange=feeSystemHint;
+window.openFee=function(id){
+ const f=state.fees.find(x=>x.id===id);
+ if(id!=null&&!f)return;
+ $('feeTitle').textContent=f?'Gebühr bearbeiten':'Gebühr hinzufügen';
+ $('feeForm').reset();$('fId').value=f?f.id:'';
+ $('fSeason').value=f?f.season:selectedFeeSeason||'2026/27';
+ $('fAssoc').value=f?f.assoc:$('feeFilterAssoc').value||'DEB';
+ $('fLeague').value=f?f.league:'';
+ $('fRole').value=f?f.role:'LSR';
+ $('fSystem').value=f?f.system:'4';
+ $('fAmount').value=f?Number(f.amount).toFixed(2).replace('.',','):'';
+ feeSystemHint();
+ showSettingEditor('fee',f,'fAmount');
+};
+$('addFee').onclick=()=>openFee();
+$('feeForm').onsubmit=e=>{
+ e.preventDefault();
+ const amount=Number($('fAmount').value.trim().replace(',','.'));
+ if(!$('fAmount').value.trim()||!Number.isFinite(amount)||amount<0||!$('fAmount').checkValidity()){
+   alert('Bitte einen gültigen Betrag mit höchstens zwei Nachkommastellen eingeben.');$('fAmount').focus();return;
+ }
+ const key=$('fId').value;
+ const old=key?state.fees.find(f=>String(f.id)===key):null;
+ if(key&&!old){alert('Diese Gebühr ist nicht mehr vorhanden. Bitte die Tabelle neu öffnen.');return}
+ const f={...old,id:old?old.id:Date.now(),season:$('fSeason').value.trim(),assoc:$('fAssoc').value,league:$('fLeague').value.trim(),role:$('fRole').value,system:$('fSystem').value,amount,source:'custom'};
+ if(!f.season||!f.league||!f.role||!f.system){alert('Bitte Saison, Liga, Funktion und System angeben.');return}
+ const duplicate=state.fees.find(x=>x!==old&&feeKey(x)===feeKey(f));
+ if(duplicate&&(!old||feeKey(old)!==feeKey(f))&&!confirm('Für diese Kombination existiert bereits eine Gebühr. Trotzdem als zweite Regel speichern?'))return;
+ if(old)state.fees[state.fees.indexOf(old)]=f;else state.fees.push(f);
+ selectedFeeSeason=f.season;
+ if($('feeFilterAssoc').value&&$('feeFilterAssoc').value!==f.assoc)$('feeFilterAssoc').value=f.assoc;
+ if(!matchesSetting($('feeQuery').value,f.league,f.role,feeSystemName(f.system),f.assoc))$('feeQuery').value='';
+ save();$('feeDlg').close();renderAll();
+ const cell=Array.from($('feeGroups').querySelectorAll('button.fm-amount')).find(b=>b.dataset.feeId===String(f.id));
+ if(cell){
+   cell.closest('details').open=true;
+   cell.focus({preventScroll:true});
+   const rect=cell.getBoundingClientRect();
+   const edge=Math.max($('navDock').getBoundingClientRect().bottom,$('settingsArea').getBoundingClientRect().bottom);
+   if(rect.bottom>innerHeight||rect.top<edge)cell.scrollIntoView({block:'center'});
+ }
+};
+
 $('addHall').onclick=()=>openHall();$('closeHall').onclick=()=>$('hallDlg').close();$('hallForm').onsubmit=async e=>{
  e.preventDefault();
- const id=Number($('hId').value)||Date.now(),i=state.halls.findIndex(x=>x.id===id),old=i>=0?state.halls[i]:null;
+ const id=state.halls.find(x=>String(x.id)===$('hId').value)?.id??Date.now(),i=state.halls.findIndex(x=>x.id===id),old=i>=0?state.halls[i]:null;
  const address=$('hAddress').value.trim(),addressChanged=old&&String(old.address||'').trim()!==address;
- const h={id,name:$('hName').value.trim(),address,km:Number($('hKm').value)||0,minutes:Number($('hMin').value)||0,
+ const h={...old,id,name:$('hName').value.trim(),address,km:Number($('hKm').value)||0,minutes:Number($('hMin').value)||0,
    lat:addressChanged?null:($('hLat').value?Number($('hLat').value):null),
    lon:addressChanged?null:($('hLon').value?Number($('hLon').value):null)};
  if(!h.name){alert('Bitte einen Hallennamen eingeben.');return}
@@ -4309,38 +4709,24 @@ $('addHall').onclick=()=>openHall();$('closeHall').onclick=()=>$('hallDlg').clos
    await calculateHallFromHome(h);
    await recalcDatesUsingHall(h.id);
    save();renderAll();
-   if(st)st.textContent=`${h.name}: ${h.km.toFixed(1).replace('.',',')} km einfach, ca. ${h.minutes} Min. – zugehörige Spiele wurden neu berechnet.`;
+   if(st)st.textContent=`${h.name}: ${h.km.toFixed(1).replace('.',',')} km einfach, ca. ${travelTimeLabel(h.minutes)} – zugehörige Spiele wurden neu berechnet.`;
  }catch(err){
    if(st)st.textContent='Automatische Berechnung nicht möglich: '+err.message;
    alert('Halle wurde gespeichert, aber Kilometer/Fahrzeit konnten nicht automatisch berechnet werden:\n\n'+err.message+'\n\nDu kannst km und Fahrzeit weiterhin manuell eintragen.');
  }
 };
 
-window.openRoute=function(id){$('routeTitle').textContent=id?'Strecke bearbeiten':'Strecke hinzufügen';
- $('routeForm').reset();$('rId').value='';fillRouteHallSelects();
- if(id){const r=state.routes.find(x=>x.id===id);$('rId').value=id;$('rFrom').value=r.from;$('rTo').value=r.to;$('rKm').value=r.km;$('rMin').value=r.minutes}
- $('routeDlg').showModal()
-}
 $('addRoute').onclick=()=>openRoute();$('closeRoute').onclick=()=>$('routeDlg').close();
 $('routeForm').onsubmit=e=>{
  e.preventDefault();
  const from=Number($('rFrom').value),to=Number($('rTo').value);
  if(!from||!to||from===to){alert('Bitte zwei verschiedene Hallen wählen.');return}
- const id=Number($('rId').value)||Date.now(),r={id,from,to,km:Number($('rKm').value)||0,minutes:Number($('rMin').value)||0};
+ const id=state.routes.find(x=>String(x.id)===$('rId').value)?.id??Date.now(),r={id,from,to,km:Number($('rKm').value)||0,minutes:Number($('rMin').value)||0};
  const dup=state.routes.find(x=>x.id!==id&&((Number(x.from)===from&&Number(x.to)===to)||(Number(x.from)===to&&Number(x.to)===from)));
- if(dup){dup.km=r.km;dup.minutes=r.minutes}else{const i=state.routes.findIndex(x=>x.id===id);if(i>=0)state.routes[i]=r;else state.routes.push(r)}
+ if(dup){alert('Diese Strecke ist bereits vorhanden. Bitte die bestehende Strecke bearbeiten.');return}else{const i=state.routes.findIndex(x=>x.id===id);if(i>=0)state.routes[i]=r;else state.routes.push(r)}
  save();$('routeDlg').close();renderAll()
 };
 
-window.openFee=function(id){$('feeTitle').textContent=id?'Gebühr bearbeiten':'Gebühr hinzufügen';$('feeForm').reset();$('fId').value='';$('fSeason').value=selectedFeeSeason||'2026/27';$('fAssoc').value=$('feeFilterAssoc').value||'DEB';$('fRole').value='LSR';$('fSystem').value='4';if(id){const f=state.fees.find(x=>x.id===id);$('fId').value=id;$('fSeason').value=f.season;$('fAssoc').value=f.assoc;$('fLeague').value=f.league;$('fRole').value=f.role;$('fSystem').value=f.system;$('fAmount').value=f.amount}$('feeDlg').showModal()}
-$('addFee').onclick=()=>openFee();$('closeFee').onclick=()=>$('feeDlg').close();$('feeForm').onsubmit=e=>{e.preventDefault();
- const id=Number($('fId').value)||Date.now(),f={id,season:$('fSeason').value.trim(),assoc:$('fAssoc').value,league:$('fLeague').value.trim(),role:$('fRole').value,system:$('fSystem').value,amount:Number($('fAmount').value)||0,source:'custom'};
- if(!f.season||!f.league){alert('Bitte Saison und Liga angeben.');return}
- const duplicate=state.fees.find(x=>x.id!==id&&feeKey(x)===feeKey(f));
- if(duplicate&&!confirm('Für diese Kombination existiert bereits eine Gebühr. Trotzdem als zweite Regel speichern?'))return;
- const i=state.fees.findIndex(x=>x.id===id);if(i>=0)state.fees[i]=f;else state.fees.push(f);
- save();$('feeDlg').close();renderAll()
-};
 
 renderSyncConfig();
 const startupCleanup=reconcileImportedHalls();const repairedTeams=repairExistingEasyRefTeams()+updateUneditedImportedTeams();if(startupCleanup.merged||repairedTeams)save();
@@ -4367,7 +4753,7 @@ setTimeout(async()=>{await cloudStartupSync();if(!billingReady){billingReady=tru
 <script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=7.9.0', {updateViaCache:'none'}).then(reg => reg.update()).catch(err => console.warn('Service Worker:', err));
+    navigator.serviceWorker.register('./sw.js?v=7.9.1', {updateViaCache:'none'}).then(reg => reg.update()).catch(err => console.warn('Service Worker:', err));
   });
 }
 (() => {
