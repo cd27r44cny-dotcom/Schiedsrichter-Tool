@@ -1,4 +1,4 @@
-const CACHE='sr-tool-v7.10.0-20261226';
+const CACHE='sr-tool-v7.10.1-20261227';
 const CORE=['./','./index.html','./invoice.html','./invoice.js','./deb-rechnung-vorlage.png','./manifest.webmanifest','./icons/icon-180.png','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
