@@ -1196,7 +1196,7 @@ html:has(#gameDlg[open]){overflow:hidden}
  #lookChoices button span>svg{display:none}
  .st-actions .btn{flex:1 0 auto;max-width:100%}
  #tax .insight-filters{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;width:100%}
- #tax #exportTaxCsv{grid-column:1/-1;justify-content:center}
+ 
  #tax .metric-label{overflow-wrap:anywhere;align-content:flex-start;min-height:4.7em;line-height:1.3;row-gap:5px}
 }
 @media(max-width:420px){
@@ -1403,12 +1403,129 @@ dialog.st-dialog::backdrop{background:rgba(13,25,48,.46);-webkit-backdrop-filter
 }
 
 </style>
+<style id="tax-v7100">
+#tax,#taxMonths{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;min-width:0;font-variant-numeric:tabular-nums}
+#tax .card{margin:0;min-width:0}
+#tax .tx-top,#tax .tx-controls,#tax .tx-exports,#tax .tx-heading,#tax .tx-note,#tax .tx-rate,#tax .tx-row,#tax .tx-entry{display:flex;align-items:center;gap:9px}
+#tax .tx-top,#tax .tx-rate,#tax .tx-row{justify-content:space-between}
+#tax .tx-top{padding:14px 18px;flex-wrap:wrap}
+#tax .tx-top .home-title{margin:0}
+#tax .tx-controls{flex-wrap:wrap;gap:12px}
+#tax .tx-exports{gap:7px}
+#tax #taxYear{min-width:122px;width:auto;min-height:44px;font-weight:600;font-size:15px}
+#tax .tx-metrics,#tax .tx-pair{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#tax .tx-pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+#tax .tx-metrics .card{padding:15px 14px;display:flex;flex-direction:column}
+#tax .tx-heading{font-size:14px;line-height:1.25;font-weight:600}
+#tax .tx-metrics strong{font-size:clamp(21px,1.92vw,29px);line-height:1.2;letter-spacing:-.035em;margin:11px 0 6px;font-weight:760;overflow-wrap:anywhere}
+#tax small,#tax .tx-period,#tax .tx-note,#tax .tx-empty{display:block;color:var(--muted);font-size:12px;font-weight:400;line-height:1.42}
+#tax .tx-period{font-size:14px;font-weight:600}
+#tax .tx-note{display:flex;align-items:flex-start;gap:7px;font-size:13px}
+#tax .tx-note svg,#tax .tx-entry svg{width:16px;height:16px;flex:none;margin-top:1px}
+#tax .tx-table{border-radius:12px;border:1px solid var(--border);overflow-x:auto}
+#tax table{width:100%;margin:0;min-width:0;table-layout:auto;border-collapse:collapse;font-size:14px}
+#tax th,#tax td{position:static;background:var(--card);color:var(--text);text-align:right;padding:13px 10px;line-height:1.35;white-space:nowrap;font-size:inherit;border:0;border-bottom:1px solid var(--border)}
+#tax th:first-child{text-align:left;padding-left:14px}
+#tax td:last-child,#tax th:last-child{padding-right:14px}
+#tax thead th{background:var(--tablehead);color:var(--muted);font-weight:600;font-size:12.5px}
+#tax tbody th{font-weight:550}
+#tax tbody td:nth-child(3){font-weight:650}
+#tax tbody td:last-child{color:var(--muted)}
+#tax tfoot th,#tax tfoot td{background:var(--bg);border-bottom:0;font-weight:700}
+#tax .tx-row,#tax .tx-rate{padding:10px 0;font-size:14px;line-height:1.45;color:var(--muted);border-bottom:1px solid var(--border)}
+#tax .tx-row:first-child{padding-top:0}
+#tax .tx-row strong{color:var(--text);white-space:nowrap;text-align:right}
+#tax .tx-rate{padding:0;border:0}
+#tax .tx-rate span{white-space:nowrap}
+#tax .tx-rate input{padding:9px;width:94px;min-height:44px;font-size:16px;margin-right:4px;text-align:right}
+#tax .tx-rate input:invalid{border-color:var(--danger)}
+#tax .tx-sum{font-weight:650;color:var(--text)}
+#tax .tx-empty{text-align:center;background:var(--bg);margin:0;padding:20px 10px;border-radius:10px;font-size:14px}
+#tax #taxExpenseDetails .tx-empty{margin-top:12px}
+#tax .tx-entry{width:100%;text-align:left;color:var(--text);border:0;border-bottom:1px solid var(--border);font-size:14px;min-height:52px;background:transparent;padding:9px 0}
+#tax .tx-entry span{min-width:0;overflow-wrap:anywhere;font-weight:550;flex:1}
+#tax .tx-entry b{white-space:nowrap;font-weight:600}
+#tax .tx-entry svg{color:var(--accent)}
+#tax .tx-entry:hover{background:var(--tablehead)}
+#tax .tx-secondary{justify-self:start}
+#tax .tx-list{max-height:335px;overflow:auto}
+@media(min-width:901px) and (max-width:1180px),(max-width:850px){
+ #tax .tx-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #tax .tx-pair{grid-template-columns:minmax(0,1fr)}
+ #tax .tx-top{display:grid;grid-template-columns:minmax(0,1fr)}
+ #tax .tx-controls{justify-content:space-between}
+ #tax th,#tax td{font-size:13px;padding:12px 6px}
+}
+@media(min-width:901px) and (max-width:1080px),(max-width:750px){
+ #tax .tx-table{border:none;overflow:visible}
+ #tax table,#tax tbody,#tax tfoot{display:block}
+ #tax thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #tax tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:12px 0;gap:9px 6px;border-bottom:1px solid var(--border)}
+ #tax tbody tr:first-child{padding-top:0}
+ #tax tr th:first-child{grid-column:1/-1;font-size:15px;padding:0}
+ #tax tr td,#tax tr td:last-child,#tax tr th{white-space:normal;overflow-wrap:anywhere;font-size:14px;padding:0;border:0;text-align:left;background:transparent}
+ #tax td:before{display:block;content:attr(data-label);font-size:12px;color:var(--muted);font-weight:400;margin-bottom:2px}
+ #tax tfoot tr{border:0;padding-bottom:0}
+ #tax tfoot tr th:first-child{color:var(--accent)}
+}
+@media(max-width:600px){
+ #tax,#taxMonths,#tax .tx-pair{gap:10px}
+ #tax .tx-metrics{gap:8px}
+ #tax .tx-metrics .card{padding:11px}
+ #tax .tx-heading{gap:6px;font-size:13px}
+ #tax .tx-heading .home-icon{width:24px;height:24px;border-radius:8px}
+ #tax .tx-heading svg{width:15px;height:15px}
+ #tax .tx-metrics strong{font-size:clamp(17px,5vw,23px)}
+ #tax .tx-controls,#tax .tx-top{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+ #tax .tx-top{padding:12px}
+ #tax #taxYear{width:100%;font-size:16px}
+ #tax .tx-exports{display:grid;grid-template-columns:1fr 1fr 1.28fr}
+ #tax .tx-exports .btn,#tax #addExpense{padding:8px 4px;font-size:13px;gap:4px}
+ #tax .tx-period{font-size:12px}
+ #tax .tx-rate,#tax .tx-row,#tax .tx-entry,#tax .tx-secondary{font-size:13px}
+ #tax .tx-secondary{width:100%}
+}
+@media(max-width:460px){
+ #tax tr{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #tax .st-head{flex-wrap:wrap}
+}
+@media(max-width:365px){
+ #tax .tx-heading .home-icon{display:none}
+ #tax .tx-metrics .card{padding:9px 7px}
+ #tax .tx-exports .btn svg{display:none}
+ #expenseDialog .se-pair{grid-template-columns:minmax(0,1fr)}
+}
+@media print{
+ @page{size:A4 portrait;margin:0}
+ html.tx-print,html.tx-print body{margin:0!important;padding:0!important;overflow:visible!important;height:auto!important;max-height:none!important;background:white!important;display:block!important;position:static!important;color-scheme:light}
+ html.tx-print body>*:not(#taxPaper){display:none!important}
+ html.tx-print #taxPaper{display:block!important;position:static!important;background:white;color:#182538;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #taxPaper svg{display:block;width:100%;max-width:209mm;height:auto;max-height:295mm;page-break-inside:avoid;break-inside:avoid;margin:auto}
+ #taxPaper svg+svg{page-break-before:always;break-before:page}
+}
+@media screen and (max-width:480px){#expenseDialog .se-pair{grid-template-columns:minmax(0,1fr)}}
+</style>
 </head>
 <body>
+<dialog id="expenseDialog" class="st-dialog insights" aria-labelledby="expenseTitle">
+<form id="expenseForm" class="modal">
+<header class="se-header"><span class="home-icon ink-violet"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 8V4H5a2 2 0 0 0 0 4h16v13H5a2 2 0 0 1-2-2V6m18 7h-5a1 1 0 0 0 0 4h5"/></svg></span><h2 id="expenseTitle">Ausgabe hinzufügen</h2><button type="button" class="btn se-close" id="closeExpense" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M6 18 18 6"/></svg></button></header>
+<div class="se-body"><div class="se-section">
+  <label class="field">Bezeichnung<input id="expenseName" type="text" required maxlength="120" placeholder="z. B. Ausrüstung oder Lehrgang" pattern=".*\S.*"></label>
+  <div class="se-pair">
+    <label class="field">Datum<input type="date" id="expenseDate" min="1000-01-01" max="9999-12-31" required></label>
+    <label class="field">Betrag in €<input id="expenseAmount" type="text" inputmode="decimal" required maxlength="12" pattern="[0-9]+([.,][0-9]{1,2})?" placeholder="0,00" title="Betrag mit höchstens zwei Nachkommastellen"></label>
+  </div>
+  <p>Die Ausgabe erscheint im Kalenderjahr des eingetragenen Datums.</p>
+</div></div>
+<footer class="se-footer"><button type="button" class="btn se-delete" id="deleteExpense" aria-label="Ausgabe löschen"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M9 6V3h6v3m-10 0 1 15h12l1-15m-9 4v7m4-7v7"/></svg><span>Löschen</span></button><button type="button" class="btn" id="cancelExpense">Abbrechen</button><button type="submit" class="btn primary">Speichern</button></footer>
+</form>
+</dialog><div id="taxPaper" hidden aria-hidden="true"></div>
+
 <div id="appScroll">
 <div class="wrap">
   <h1 style="margin:0 0 4px">Schiedsrichter-Verwaltung</h1>
-  <div class="muted" style="margin-bottom:14px">Version 7.9.1 PWA · Einsätze & Abrechnung</div>
+  <div class="muted" style="margin-bottom:14px">Version 7.10.0 PWA · Einsätze & Abrechnung</div>
 
   <div id="navMarker" aria-hidden="true"></div>
   <div id="navDock"><div class="top">
@@ -1629,25 +1746,59 @@ dialog.st-dialog::backdrop{background:rgba(13,25,48,.46);-webkit-backdrop-filter
     </div>
   </section>
 
-  <section id="tax" class="view insights">
-<div class="pageheading"><h2>Steuerübersicht</h2><div class="insight-filters"><a href="#settings" class="btn st-link"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 6-6 6 6 6"/></svg>Einstellungen</a><select id="taxYear" aria-label="Kalenderjahr" class="btn"><option value="all">Alle Kalenderjahre</option></select><button type="button" class="btn st-link" id="exportTaxCsv"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 13v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6M12 3v12m-5-5 5 5 5-5"/></svg>Als CSV exportieren</button></div></div>
-<div class="hero-grid"><div class="card metric-card"><div class="metric-label"><span class="home-icon ink-green"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 5a7.8 7.8 0 0 0-5-1.5C9.8 3.5 7 7 7 12s2.8 8.5 7 8.5A7.8 7.8 0 0 0 19 19M4 10h11M4 14h10"/></svg></span>Gebühren verdient</div><div class="metric-value" id="taxIncome">–</div></div><div class="card metric-card"><div class="metric-label"><span class="home-icon ink-orange"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm0 0h9a3 3 0 1 1 0 6H7a3 3 0 1 0 0 6h9m5 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/></svg></span>Kilometer gefahren</div><div class="metric-value" id="taxKm">–</div></div><div class="card metric-card"><div class="metric-label"><span class="home-icon ink-blue"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 2h12a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Zm3 5h6m-6 5h.2m5.8 0h.2M9 17h.2m5.8 0h.2"/></svg></span>Kilometer&shy;pauschale</div><div class="metric-value" id="taxKmValue">–</div></div><div class="card metric-card"><div class="metric-label"><span class="home-icon ink-teal"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Verpflegungs&shy;pauschalen</div><div class="metric-value" id="taxMeal">–</div></div></div><div class="st-tax-grid"><div class="card st-card "><div class="st-head"><h3 class="home-title"><span class="home-icon ink-blue"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M7 14h2m3 0h2m-7 3h2"/></svg></span>Jahresübersicht</h3></div><div id="taxDetails"></div></div>
-<div class="card st-card "><div class="st-head"><h3 class="home-title"><span class="home-icon ink-teal"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 2h12a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Zm3 5h6m-6 5h.2m5.8 0h.2M9 17h.2m5.8 0h.2"/></svg></span>Berechnungsgrundlage</h3></div><label class="field">Interner Kilometersatz in €/km<input id="taxKmRate" type="number" min="0" step="0.01" value="0.30" inputmode="decimal"></label><div class="muted">Die Kennzahlen berücksichtigen nur abgeschlossene Spiele. Der Kilometersatz dient als interne Rechenhilfe. Ob und in welcher Höhe du Fahrten steuerlich ansetzen kannst, hängt vom Einzelfall ab.</div></div>
-</div></section>
-<section id="settings" class="view insights">
-<div class="pageheading"><h2>Einstellungen</h2><a href="#tax" class="btn st-link"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 2h12a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Zm3 5h6m-6 5h.2m5.8 0h.2M9 17h.2m5.8 0h.2"/></svg>Steuer &amp; Export</a></div>
+  <section id="settings" class="view insights">
+<div class="pageheading"><h2>Einstellungen</h2></div>
 <div class="settings-layout">
 <div class="settings-sidebar card" role="tablist" aria-label="Einstellungen" aria-orientation="vertical"><div class="st-group" aria-hidden="true">Spielbetrieb</div><button type="button" role="tab" class="settings-tab" id="st-tab-rides" data-settings-tab="rides" aria-controls="settings-panel-rides"><span class="home-icon ink-orange"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10 6 5a2 2 0 0 1 2-1h8a2 2 0 0 1 2 1l2 5M4 10h16l2 3v5H2v-5l2-3Zm0 8v2m16-2v2M6 14h2m8 0h2"/></svg></span><span>Fahrten &amp; Routen</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button>
 <button type="button" role="tab" class="settings-tab" id="st-tab-fees" data-settings-tab="fees" aria-controls="settings-panel-fees"><span class="home-icon ink-green"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 5a7.8 7.8 0 0 0-5-1.5C9.8 3.5 7 7 7 12s2.8 8.5 7 8.5A7.8 7.8 0 0 0 19 19M4 10h11M4 14h10"/></svg></span><span>Gebühren</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button>
 <button type="button" role="tab" class="settings-tab" id="st-tab-personal" data-settings-tab="personal" aria-controls="settings-panel-personal"><span class="home-icon ink-blue"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></span><span>Persönliche Daten</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button>
 <button type="button" role="tab" class="settings-tab" id="st-tab-time" data-settings-tab="time" aria-controls="settings-panel-time"><span class="home-icon ink-violet"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span>Zeitautomatik</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button>
-<div class="st-group" aria-hidden="true">Daten &amp; App</div><button type="button" role="tab" class="settings-tab" id="st-tab-import" data-settings-tab="import" aria-controls="settings-panel-import"><span class="home-icon ink-violet"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M7 14h2m3 0h2m-7 3h2"/></svg></span><span>easyRef-Import</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button>
+<div class="st-group" aria-hidden="true">Daten &amp; App</div><button type="button" role="tab" class="settings-tab" id="st-tab-tax" data-settings-tab="tax" aria-controls="settings-panel-tax"><span class="home-icon ink-teal"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 7h6m-6 5h.2m5.8 0h.2M9 17h.2m5.8 0h.2"/></svg></span>Steuer &amp; Export<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button><button type="button" role="tab" class="settings-tab" id="st-tab-import" data-settings-tab="import" aria-controls="settings-panel-import"><span class="home-icon ink-violet"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M7 14h2m3 0h2m-7 3h2"/></svg></span><span>easyRef-Import</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button>
 <button type="button" role="tab" class="settings-tab" id="st-tab-cloud" data-settings-tab="cloud" aria-controls="settings-panel-cloud"><span class="home-icon ink-blue"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18a4.5 4.5 0 0 1-1-8.9A7 7 0 0 1 18.5 10 4 4 0 0 1 18 18H6Z"/></svg></span><span>Cloud &amp; Sync</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button>
 <button type="button" role="tab" class="settings-tab" id="st-tab-backup" data-settings-tab="backup" aria-controls="settings-panel-backup"><span class="home-icon ink-teal"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 13v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6M12 3v12m-5-5 5 5 5-5"/></svg></span><span>Datensicherung</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button>
 <button type="button" role="tab" class="settings-tab" id="st-tab-display" data-settings-tab="display" aria-controls="settings-panel-display"><span class="home-icon ink-orange"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18Zm0 0v18m0-14h6m-6 4h8m-8 4h7m-7 3h5"/></svg></span><span>Darstellung</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button>
 </div>
-<label class="st-mobile"><select class="btn" aria-label="Einstellungsbereich" id="settingsArea"><option value="rides">Fahrten &amp; Routen</option><option value="fees">Gebühren</option><option value="personal">Persönliche Daten</option><option value="time">Zeitautomatik</option><option value="import">easyRef-Import</option><option value="cloud">Cloud &amp; Sync</option><option value="backup">Datensicherung</option><option value="display">Darstellung</option></select></label>
-<div class="settings-main"><div class="settings-panel" id="settings-panel-rides" role="tabpanel" aria-labelledby="st-tab-rides" >
+<label class="st-mobile"><select class="btn" aria-label="Einstellungsbereich" id="settingsArea"><option value="rides">Fahrten &amp; Routen</option><option value="fees">Gebühren</option><option value="personal">Persönliche Daten</option><option value="time">Zeitautomatik</option><option value="tax">Steuer &amp; Export</option><option value="import">easyRef-Import</option><option value="cloud">Cloud &amp; Sync</option><option value="backup">Datensicherung</option><option value="display">Darstellung</option></select></label>
+<div class="settings-main"><div class="settings-panel" id="settings-panel-tax" role="tabpanel" aria-labelledby="st-tab-tax" hidden>
+<div id="tax">
+  <div class="card tx-top">
+    <h3 class="home-title"><span class="home-icon ink-blue"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 7h6m-6 5h.2m5.8 0h.2M9 17h.2m5.8 0h.2"/></svg></span>Steuer &amp; Export</h3>
+    <div class="tx-controls">
+      <select class="btn" aria-label="Kalenderjahr" id="taxYear"></select>
+      <div class="tx-exports">
+        <button type="button" class="btn st-link" id="exportTaxCsv" aria-label="Monatsübersicht als CSV herunterladen"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 14v6h16v-6"/></svg>CSV</button>
+        <button type="button" class="btn primary" id="exportTaxPdf" aria-label="Jahresübersicht als PDF herunterladen"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 14v6h16v-6"/></svg>PDF</button>
+        <button type="button" class="btn" id="printTax" aria-label="Jahresübersicht drucken"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h.5"/></svg>Drucken</button>
+      </div>
+    </div>
+  </div>
+  <div class="tx-metrics" aria-live="polite">
+    <div class="card"><div class="tx-heading"><span class="home-icon ink-green"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 5a7.8 7.8 0 0 0-5-1.5C9.8 3.5 7 7 7 12s2.8 8.5 7 8.5A7.8 7.8 0 0 0 19 19M4 10h11M4 14h10"/></svg></span>Einnahmen</div><strong id="taxIncome"></strong><small id="taxIncomeNote"></small></div>
+    <div class="card"><div class="tx-heading"><span class="home-icon ink-orange"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10 6 5a2 2 0 0 1 2-1h8a2 2 0 0 1 2 1l2 5M4 10h16l2 3v5H2v-5l2-3Zm0 8v2m16-2v2M6 14h2m8 0h2"/></svg></span>Kilometer</div><strong id="taxKm"></strong><small>Interner Wert <span id="taxKmValue"></span></small></div>
+    <div class="card"><div class="tx-heading"><span class="home-icon ink-teal"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 3v5a3 3 0 0 0 6 0V3M7 3v18m12 0V3c-3 1-4 5-4 10h4"/></svg></span>Verpflegung</div><strong id="taxMeal"></strong><small id="taxMealNote"></small></div>
+    <div class="card"><div class="tx-heading"><span class="home-icon ink-violet"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 8V4H5a2 2 0 0 0 0 4h16v13H5a2 2 0 0 1-2-2V6m18 7h-5a1 1 0 0 0 0 4h5"/></svg></span>Ausgaben</div><strong id="taxExpenses"></strong><small>BEV-Abgaben und eigene Ausgaben</small></div>
+  </div>
+  <div class="card st-card">
+    <div class="st-head"><h3 class="home-title"><span class="home-icon ink-blue"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M7 14h2m3 0h2m-7 3h2"/></svg></span>Monatsübersicht</h3><span class="tx-period" id="taxPeriod"></span></div>
+    <div id="taxMonths"></div>
+    <div class="tx-note"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg><span>Für Einnahmen zählt das Spieldatum, auch wenn die Zahlung noch aussteht. Geplante Gebühren sind separat ausgewiesen.</span></div>
+  </div>
+  <div class="tx-pair">
+    <div class="card st-card">
+      <div class="st-head"><h3 class="home-title"><span class="home-icon ink-green"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm7 0v6h6M8 12h7m-7 4h5"/></svg></span><span id="taxSummaryTitle">Jahresübersicht</span></h3></div>
+      <div id="taxDetails"></div>
+      <label class="tx-rate" for="taxKmRate">Interner Kilometersatz <span><input id="taxKmRate" type="number" step="0.01" min="0" value="0.30" inputmode="decimal" required> €/km</span></label>
+      <button type="button" class="btn st-link tx-secondary" id="taxGameCSV"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 14v6h16v-6"/></svg>Spiele inkl. Planung als CSV</button>
+    </div>
+    <div class="card st-card">
+      <div class="st-head"><h3 class="home-title"><span class="home-icon ink-violet"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 8V4H5a2 2 0 0 0 0 4h16v13H5a2 2 0 0 1-2-2V6m18 7h-5a1 1 0 0 0 0 4h5"/></svg></span>Ausgaben</h3><button type="button" class="btn st-link" id="addExpense"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>Ausgabe</button></div>
+      <div id="taxExpenseDetails"></div>
+      <div class="tx-note"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg><span>BEV-Spielabgaben werden automatisch erfasst. Trage hier nur zusätzliche Ausgaben ein. Kilometerwert und Verpflegung bleiben separat.</span></div>
+      <button type="button" class="btn st-link tx-secondary" id="taxExpenseCSV"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 14v6h16v-6"/></svg>Ausgaben als CSV</button>
+    </div>
+  </div>
+</div></div>
+<div class="settings-panel" id="settings-panel-rides" role="tabpanel" aria-labelledby="st-tab-rides" >
 <div class="card st-card "><div class="st-origin"><span class="home-icon ink-blue"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 11 12 3l10 8M5 9v12h14V9M9 21v-7h6v7"/></svg></span><div><label for="pStart">Start- und Zieladresse</label>
 <input id="pStart" readonly placeholder="Noch keine Adresse hinterlegt"></div><button type="button" class="btn st-link" id="saveRideStart"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m4 15 11-11a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1 1-6Zm10-10 5 5M14 21h7"/></svg>Adresse ändern</button></div></div>
 <div class="card st-card st-tripcard"><div class="st-switch" role="tablist" aria-label="Fahrten &amp; Routen"><button type="button" id="trip-halls" role="tab" aria-controls="trip-pane-halls" data-trip-tab="halls"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21S4.5 14 4.5 10A7.5 7.5 0 1 1 19.5 10C19.5 14 12 21 12 21ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg><span>Eishallen</span><b id="stHallCount">0</b></button><button type="button" id="trip-routes" role="tab" aria-controls="trip-pane-routes" data-trip-tab="routes"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm0 0h9a3 3 0 1 1 0 6H7a3 3 0 1 0 0 6h9m5 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/></svg><span>Hallenstrecken</span><b id="stRouteCount">0</b></button><button type="button" id="trip-tools" role="tab" aria-controls="trip-pane-tools" data-trip-tab="tools"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7h3m5 0h10M3 17h10m5 0h3M11 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Zm7 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Z"/></svg><span>Optionen</span></button></div><div class="st-trip-pane" id="trip-pane-halls" role="tabpanel" aria-labelledby="trip-halls" ><div class="st-tools"><label class="st-search"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"/></svg><input type="search" id="hallQuery" placeholder="Halle oder Adresse suchen …" aria-label="Halle oder Adresse suchen"></label><button type="button" class="btn primary" id="addHall"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg>Halle hinzufügen</button></div><div class="st-caption"><span id="hallHits" role="status"></span><span>Entfernung und Fahrzeit je einfache Strecke</span></div><div class="st-list"><table class="st-trips"><thead><tr><th>Halle &amp; Adresse</th><th class="right">Strecke</th><th class="right">Fahrzeit</th><th>Aktionen</th></tr></thead><tbody id="hallsBody"></tbody></table></div></div><div class="st-trip-pane" id="trip-pane-routes" role="tabpanel" aria-labelledby="trip-routes" hidden><div class="st-tools"><label class="st-search"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"/></svg><input type="search" id="routeQuery" placeholder="Start- oder Zielhalle suchen …" aria-label="Start- oder Zielhalle suchen"></label><button type="button" class="btn primary" id="addRoute"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg>Strecke hinzufügen</button></div><div class="st-caption"><span id="routeHits" role="status"></span><span>Die Strecke gilt in beide Richtungen.</span></div><div class="st-list"><table class="st-trips"><thead><tr><th>Verbindung</th><th class="right">Strecke</th><th class="right">Fahrzeit</th><th>Aktionen</th></tr></thead><tbody id="routesBody"></tbody></table></div></div><div class="st-trip-pane" id="trip-pane-tools" role="tabpanel" aria-labelledby="trip-tools" hidden><div class="st-head"><h3 class="home-title"><span class="home-icon ink-orange"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm0 0h9a3 3 0 1 1 0 6H7a3 3 0 1 0 0 6h9m5 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/></svg></span>Routenberechnung</h3></div><div class="muted">Bei mehreren Einsätzen am selben Tag verbindet die App die Hallen in zeitlicher Reihenfolge. Die Route beginnt und endet an deiner Heimadresse. Für die Online-Berechnung werden Adressen oder Koordinaten an öffentliche Kartendienste übermittelt. Du kannst Strecke und Fahrzeit auch manuell eintragen.</div><div class="st-actions"><button type="button" class="btn " id="autoGeocodeHalls">Hallenadressen prüfen</button><button type="button" class="btn " id="resetGeoCache">Koordinaten neu ermitteln</button><button type="button" class="btn primary" id="autoRouteVisible"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm0 0h9a3 3 0 1 1 0 6H7a3 3 0 1 0 0 6h9m5 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/></svg>Sichtbare Tagesrouten berechnen</button></div><div class="muted" role="status" id="routeServiceStatus"></div><div class="st-divider"></div><div class="st-head"><h3 class="home-title"><span class="home-icon ink-violet"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21S4.5 14 4.5 10A7.5 7.5 0 1 1 19.5 10C19.5 14 12 21 12 21ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg></span>Doppelte Eishallen</h3></div><div class="muted">Eindeutige Duplikate aus Importen werden beim Bereinigen zusammengeführt. Bei mehreren möglichen Treffern entscheidest du selbst.</div><div class="st-actions"><button type="button" class="btn " id="cleanupImportedHalls">Import-Hallen prüfen und bereinigen</button></div><div class="muted" role="status" id="hallCleanupStatus"></div><div id="hallCleanupReview"></div></div></div>
@@ -1683,7 +1834,7 @@ dialog.st-dialog::backdrop{background:rgba(13,25,48,.46);-webkit-backdrop-filter
 <div class="card st-card "><div class="st-head"><h3 class="home-title"><span class="home-icon ink-teal"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2c2 2 5 3 8 3v6c0 5-3 9-8 11-5-2-8-6-8-11V5c3 0 6-1 8-3ZM8.5 12l2.5 2.5 4.5-5"/></svg></span>Systemprüfung</h3><button type="button" class="btn st-link" id="runSelfCheck"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg>Prüfung starten</button></div><div class="muted">Prüft die Datenstruktur, die Gebührentabellen und wichtige Bedienelemente.</div><div id="selfCheckResult" role="status"></div></div>
 </div>
 </div></div></section>
-  <div class="muted" style="text-align:center;margin:22px 0 8px">Schiedsrichter-Verwaltung 7.9.1 PWA · lokal + optional verschlüsselte Konto-Anmeldung für Cloud-Sync</div>
+  <div class="muted" style="text-align:center;margin:22px 0 8px">Schiedsrichter-Verwaltung 7.10.0 PWA · lokal + optional verschlüsselte Konto-Anmeldung für Cloud-Sync</div>
 </div>
 </div>
 
@@ -2895,7 +3046,7 @@ $('markPaid').onclick=()=>{
 
 function showHashView(){
  const raw=(location.hash||'#dashboard').slice(1);
- const id=['dashboard','games','report','statistics','tax','settings'].includes(raw)?raw:'dashboard';
+ const id=raw==='tax'?'settings':['dashboard','games','report','statistics','settings'].includes(raw)?raw:'dashboard';
  document.querySelectorAll('.view').forEach(el=>{
    const visible=el.id===id;
    el.classList.toggle('active',visible);
@@ -2915,7 +3066,7 @@ function refreshSeasonOptions(){
  const today=new Date(), todayLocal=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`, currentSeason=seasonFromDate(todayLocal);
  ['dashSeason','gameSeasonFilter','reportSeason'].forEach(id=>{const el=$(id),first=!el.dataset.seasonInit,v=el.value||'all';el.innerHTML='<option value="all">Alle Saisons</option>'+seasons.map(s=>`<option>${s}</option>`).join(''); const target=first&&seasons.includes(currentSeason)?currentSeason:v; if([...el.options].some(o=>o.value===target))el.value=target; else el.value='all'; el.dataset.seasonInit='1'});
  const years=[...new Set(state.games.map(g=>(g.date||'').slice(0,4)).filter(Boolean))].sort((a,b)=>Number(b)-Number(a));
- ['dashYear','gameYearFilter','taxYear','reportYear'].forEach(id=>{const el=$(id),v=el.value||'all';el.innerHTML='<option value="all">Alle Kalenderjahre</option>'+years.map(y=>`<option>${y}</option>`).join('');if([...el.options].some(o=>o.value===v))el.value=v})
+ ['dashYear','gameYearFilter','reportYear'].forEach(id=>{const el=$(id),v=el.value||'all';el.innerHTML='<option value="all">Alle Kalenderjahre</option>'+years.map(y=>`<option>${y}</option>`).join('');if([...el.options].some(o=>o.value===v))el.value=v})
 }
 // Der Zeitraum eines Spiels und seine Importprüfung können sich überschneiden.
 function gameMatchesStatus(g,status){
@@ -4049,47 +4200,272 @@ function taxGames(){
  const y=$('taxYear')?$('taxYear').value:'all';
  return state.games.filter(g=>(y==='all'||(g.date||'').slice(0,4)===y)&&(!g.cancelled||cancellationAmount(g)>0));
 }
-function renderTax(){
- if(!$('taxIncome'))return;
- const games=taxGames();
- const completed=games.filter(g=>hasEnded(g));
- const future=games.filter(g=>!hasEnded(g));
+// Steuer & Export: Kalenderjahr nach Spiel- bzw. Ausgabedatum.
+function taxEntries(){
+ return (Array.isArray(state.expenses)?state.expenses:[]).filter(e=>e&&/^\d{4}-\d\d-\d\d$/.test(e.date)&&Number.isFinite(Number(e.amount)));
+}
+function taxYears(){
+ const years=[localIsoDate().slice(0,4), ...state.games.map(g=>String(g.date||'').slice(0,4)), ...taxEntries().map(e=>e.date.slice(0,4))];
+ return [...new Set(years.filter(y=>/^\d{4}$/.test(y)))].sort().reverse();
+}
+function taxSelect(year){
+ const years=taxYears();
+ const val=year||$('taxYear').value;
+ const options=years.map(y=>`<option value="${y}">${y}</option>`).join('')+'<option value="all">Alle Kalenderjahre</option>';
+ if($('taxYear').innerHTML!==options)$('taxYear').innerHTML=options;
+ $('taxYear').value=val==='all'||years.includes(val)?val:localIsoDate().slice(0,4);
+}
+function taxDuration(minutes){
+ return Math.floor(minutes/60)+':'+String(minutes%60).padStart(2,'0')+' h';
+}
+function taxMonthLabel(mm){
+ return ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'][Number(mm)-1];
+}
+function taxRollup(items,entries,rate){
+ const completed=items.filter(x=>x.ended).map(x=>x.g);
+ const future=items.filter(x=>!x.ended).map(x=>x.g);
  const income=completed.reduce((s,g)=>s+effectiveAmount(g),0);
  const planned=future.reduce((s,g)=>s+effectiveAmount(g),0);
  const km=completed.reduce((s,g)=>s+Number(g.km||0),0);
- const rate=Number($('taxKmRate').value||0.30);
  const meal=mealTotal(completed);
  const bev=completed.reduce((s,g)=>s+bevLevy(g),0);
- const absence=dayAbsence(completed);
- const minutes=Object.values(absence).reduce((s,x)=>s+(x.max-x.min),0);
- $('taxIncome').textContent=money(income);
- $('taxKm').textContent=km1(km)+' km';
- $('taxKmValue').textContent=money(km*rate);
- $('taxMeal').textContent=money(meal);
- $('taxDetails').innerHTML=`<div style="display:grid;gap:9px;max-width:620px">
-   <div style="display:flex;justify-content:space-between"><span class="muted">Spiele gesamt (inkl. geplant)</span><strong>${games.length}</strong></div>
-   <div style="display:flex;justify-content:space-between"><span class="muted">Gebühren absolvierter Spiele</span><strong>${money(income)}</strong></div>
-   <div style="display:flex;justify-content:space-between"><span class="muted">Geplante Gebühren zukünftiger Spiele</span><strong>${money(planned)}</strong></div>
-   <div style="display:flex;justify-content:space-between"><span class="muted">BEV-Spielabgaben</span><strong>${money(bev)}</strong></div>
-   <div style="display:flex;justify-content:space-between"><span class="muted">Gefahrene km (absolviert)</span><strong>${km1(km)} km</strong></div>
-   <div style="display:flex;justify-content:space-between"><span class="muted">Interner km-Wert (${rate.toFixed(2).replace('.',',')} €/km)</span><strong>${money(km*rate)}</strong></div>
-   <div style="display:flex;justify-content:space-between"><span class="muted">Gesamtabwesenheit</span><strong>${Math.floor(minutes/60)}:${String(minutes%60).padStart(2,'0')} h</strong></div>
-   <div style="display:flex;justify-content:space-between"><span class="muted">Verpflegungspauschalen</span><strong>${money(meal)}</strong></div>
- </div>`;
+ const minutes=Object.values(dayAbsence(completed)).reduce((s,x)=>s+(x.max-x.min),0);
+ const manual=entries.reduce((s,e)=>s+Math.round(Number(e.amount)*100),0)/100;
+ return {count:completed.length,upcoming:future.length,income,planned,km,rate,value:km*rate,meal,minutes,bev,manual,cost:bev+manual};
 }
+function taxReport(){
+ const selected=$('taxYear').value;
+ const rate=Number($('taxKmRate').value||0.30);
+ const items=taxGames().map(g=>({g,ended:hasEnded(g)}));
+ const entries=taxEntries().filter(e=>selected==='all'||e.date.startsWith(selected+'-')).sort((a,b)=>b.date.localeCompare(a.date));
+ const years=selected==='all'?taxYears().filter(y=>items.some(({g})=>g.date?.startsWith(y))||entries.some(e=>e.date.startsWith(y))):[selected];
+ if(!years.length)years.push(localIsoDate().slice(0,4));
+ const pages=years.map(year=>{
+   const games=items.filter(({g})=>g.date?.startsWith(year+'-'));
+   const expenses=entries.filter(e=>e.date.startsWith(year+'-'));
+   const months=[];
+   for(let i=1;i<=12;i++){
+     const mm=String(i).padStart(2,'0'),key=year+'-'+mm;
+     const gm=games.filter(({g})=>g.date.slice(0,7)===key),em=expenses.filter(e=>e.date.slice(0,7)===key);
+     if(gm.length||em.length)months.push({mm,label:taxMonthLabel(mm),...taxRollup(gm,em,rate)});
+   }
+   return {year,months,...taxRollup(games,expenses,rate)};
+ });
+ return {selected,items,entries,pages,total:taxRollup(items,entries,rate)};
+}
+function txRow(label,value,cls=''){
+ return `<div class="tx-row ${cls}"><span>${label}</span><strong>${value}</strong></div>`;
+}
+function txMonthTable(page,all){
+ const labels=['Spiele','Einnahmen','Kilometer','Verpflegung','Ausgaben','Geplant'];
+ const cells=row=>[row.count,money(row.income),km1(row.km)+' km',money(row.meal),money(row.cost),money(row.planned)].map((s,i)=>`<td data-label="${labels[i]}">${s}</td>`).join('');
+ if(!page.months.length)return '<p class="tx-empty">Für dieses Jahr sind keine Spiele oder Ausgaben eingetragen.</p>';
+ return `<div class="tx-table"><table aria-label="Monatsübersicht ${page.year}"><thead><tr><th scope="col">${all?page.year:'Monat'}</th>${labels.map(s=>'<th scope="col">'+s+'</th>').join('')}</tr></thead>
+ <tbody>${page.months.map(row=>`<tr><th scope="row">${row.label}${all?' '+page.year:''}</th>${cells(row)}</tr>`).join('')}</tbody>
+ <tfoot><tr><th scope="row">${page.year} gesamt</th>${cells(page)}</tr></tfoot></table></div>`;
+}
+function renderTax(){
+ if(!$('taxIncome'))return;
+ taxSelect();
+ const report=taxReport(), t=report.total,all=report.selected==='all';
+ const nGames=n=>n+(n===1?' Spiel':' Spiele');
+ $('taxPeriod').textContent=all?'Alle Kalenderjahre':report.selected;
+ $('taxSummaryTitle').textContent=all?'Gesamtübersicht':'Jahresübersicht '+report.selected;
+ $('taxIncome').textContent=money(t.income);
+ $('taxIncomeNote').textContent=nGames(t.count)+' abgeschlossen';
+ $('taxKm').textContent=km1(t.km)+' km';
+ $('taxKmValue').textContent=money(t.value);
+ $('taxMeal').textContent=money(t.meal);
+ $('taxMealNote').textContent='Abwesenheit '+taxDuration(t.minutes);
+ $('taxExpenses').textContent=money(t.cost);
+ $('taxMonths').innerHTML=report.pages.map(page=>txMonthTable(page,all)).join('');
+ $('taxDetails').innerHTML=txRow('Spiele insgesamt',t.count+t.upcoming)+txRow('Abgeschlossen',nGames(t.count))+txRow('Einnahmen',money(t.income))+
+ txRow('Geplant · '+nGames(t.upcoming),money(t.planned))+txRow('Abwesenheit',taxDuration(t.minutes))+txRow('Interner Kilometerwert',money(t.value));
+ $('taxExpenseDetails').innerHTML=txRow('BEV-Spielabgaben',money(t.bev))+txRow('Eigene Ausgaben',money(t.manual))+txRow('Ausgaben gesamt',money(t.cost),'tx-sum')+
+ (report.entries.length?`<div class="tx-list">${report.entries.map((e,i)=>`<button type="button" class="tx-entry" data-expense="${i}"><span>${escapeHtml(e.label||'Ausgabe')}<small>${escapeHtml(deDate(e.date))}</small></span><b>${money(Number(e.amount))}</b><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 21 5-1L21 7l-4-4L4 16zM14 6l4 4M12 21h9"/></svg></button>`).join('')}</div>`:'<p class="tx-empty">Noch keine eigenen Ausgaben erfasst.</p>');
+ $('taxExpenseDetails').querySelectorAll('[data-expense]').forEach(b=>b.onclick=()=>openExpense(report.entries[Number(b.dataset.expense)]));
+}
+function openExpense(entry){
+ const selected=$('taxYear').value,today=localIsoDate();
+ const dialog=$('expenseDialog'),amount=$('expenseAmount');
+ $('expenseTitle').textContent=entry?'Ausgabe bearbeiten':'Ausgabe hinzufügen';
+ $('expenseName').value=entry?.label||'';
+ $('expenseDate').value=entry?.date||(selected==='all'||today.startsWith(selected)?today:selected+'-01-01');
+ amount.value=entry?Number(entry.amount).toFixed(2).replace('.',','):'';
+ amount.setCustomValidity('');
+ amount.oninput=()=>amount.setCustomValidity('');
+ $('deleteExpense').hidden=!entry;
+ $('closeExpense').onclick=$('cancelExpense').onclick=()=>dialog.close();
+ function commit(next){
+   const list=Array.isArray(state.expenses)?state.expenses.slice():[];
+   if(entry){
+     const idx=list.indexOf(entry);
+     if(idx<0){alert('Der Datenstand hat sich geändert. Bitte öffne die Ausgabe erneut.');dialog.close();renderTax();return}
+     if(next)list[idx]=next;else list.splice(idx,1);
+   }else list.push(next);
+   state.expenses=list;
+   const stored=save();
+   dialog.close();
+   if(next&&selected!=='all')taxSelect(next.date.slice(0,4));
+   renderTax();
+   if(!stored)alert('Die Änderung konnte auf diesem Gerät nicht gespeichert werden. Bitte sichere deine Daten.');
+ }
+ $('deleteExpense').onclick=()=>{if(entry&&confirm('Ausgabe „'+entry.label+'“ wirklich löschen?'))commit(null)};
+ $('expenseForm').onsubmit=event=>{
+   event.preventDefault();
+   const value=Number(amount.value.replace(',','.'));
+   if(!Number.isFinite(value)||value<=0){amount.setCustomValidity('Bitte gib einen positiven Betrag ein.');amount.reportValidity();return}
+   commit({...entry,id:entry?.id||Date.now(),date:$('expenseDate').value,label:$('expenseName').value.trim(),amount:value});
+ };
+ dialog.showModal();
+}
+function taxFile(label,blob){
+ const anchor=document.createElement('a'),url=URL.createObjectURL(blob);
+ anchor.href=url;
+ anchor.download=label+'_'+($('taxYear').value==='all'?'alle_jahre':$('taxYear').value)+(blob.type==='application/pdf'?'.pdf':'.csv');
+ document.body.appendChild(anchor);anchor.click();anchor.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+function taxCSV(label,rows){
+ const quote=v=>{
+   let s=String(v??'');
+   if(/^\s*[=+@-]/.test(s)&&!/^-\d+([.,]\d+)?$/.test(s))s="'"+s;
+   return '"'+s.replace(/"/g,'""')+'"';
+ };
+ const csv='\uFEFF'+rows.map(row=>row.map(quote).join(';')).join('\r\n');
+ taxFile(label,new Blob([csv],{type:'text/csv;charset=utf-8'}));
+}
+function taxDecimal(v,n=2){return Number(v).toLocaleString('de-DE',{minimumFractionDigits:n,maximumFractionDigits:n,useGrouping:false})}
 function exportTaxCsv(){
+ if(!$('taxKmRate').reportValidity())return;
+ const rows=[['Kalenderjahr','Zeitraum','Abgeschlossene Spiele','Einnahmen EUR','Kilometer','Satz EUR/km','Interner Kilometerwert EUR','Abwesenheit Minuten','Verpflegungspauschalen EUR','BEV-Spielabgaben EUR','Eigene Ausgaben EUR','Ausgaben gesamt EUR','Geplante Spiele','Geplante Gebühren EUR']];
+ for(const page of taxReport().pages){
+   for(const r of [...page.months,page]){
+     rows.push([page.year,r.label||'Jahr gesamt',r.count,taxDecimal(r.income),taxDecimal(r.km,1),taxDecimal(r.rate),taxDecimal(r.value),r.minutes,taxDecimal(r.meal),taxDecimal(r.bev),taxDecimal(r.manual),taxDecimal(r.cost),r.upcoming,taxDecimal(r.planned)]);
+   }
+ }
+ taxCSV('Jahresuebersicht',rows);
+}
+function exportTaxExpenses(){
+ const {items,entries}=taxReport();
+ const rows=entries.map(e=>[e.date,'Eigene Ausgabe',e.label,taxDecimal(e.amount)]);
+ for(const {g,ended} of items)if(ended&&bevLevy(g))rows.push([g.date,'BEV-Spielabgabe',[g.home,g.away].filter(Boolean).join(' – '),taxDecimal(bevLevy(g))]);
+ rows.sort((a,b)=>a[0].localeCompare(b[0]));
+ taxCSV('Ausgaben',[['Datum','Art','Bezeichnung','Betrag EUR'],...rows]);
+}
+function exportTaxGames(){
  const games=taxGames();
  const rows=[['Datum','Verband','Liga','Heim','Gast','Funktion','System','Tatsächlich EUR','km','Abfahrt','Rückkehr','Status','Abgerechnet am','Bezahlt am','BEV-Spielabgabe EUR']];
  games.sort((a,b)=>(a.date||'').localeCompare(b.date||'')).forEach(g=>rows.push([
    g.date||'',g.assoc||'',g.league||'',g.home||'',g.away||'',g.role||'',g.system||'',
    effectiveAmount(g).toFixed(2),Number(g.km||0).toFixed(1),g.depart||'',g.return||'',g.billingStatus||'offen',g.billedDate||'',g.paidDate||'',bevLevy(g).toFixed(2)
  ]));
- const csv='\uFEFF'+rows.map(r=>r.map(v=>`"${String(v).replaceAll('"','""')}"`).join(';')).join('\r\n');
- const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');
- a.href=URL.createObjectURL(blob);a.download='steueruebersicht_'+($('taxYear').value==='all'?'alle_jahre':$('taxYear').value)+'.csv';
- document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ taxCSV('steueruebersicht',rows);
 }
-
+// Ein gemeinsames A4-Layout für lokalen PDF-Download und Browserdruck.
+function taxSheet(page,index,total){
+ const ops=[], ink='#162338',muted='#50627b',blue='#2057c5',line='#e0e7f1';
+ const box=(x,y,w,h,c)=>ops.push({x,y,w,h,c});
+ const text=(x,y,s,size=10,b=false,c=ink,end=false)=>ops.push({x,y,s:String(s).replace(/[\u00a0\u202f]/g,' '),size,b,c,end});
+ const right=(x,y,s,size,b,c)=>text(x,y,s,size,b,c,true);
+ const fit=(n,s,w)=>Math.min(n,w/(0.56*String(s).length));
+ box(35,34,525,3,blue);
+ text(35,58,'SCHIEDSRICHTER-VERWALTUNG',9,true,blue);
+ right(560,58,'Stand '+deDate(localIsoDate()),9,false,muted);
+ text(35,96,'Jahresübersicht '+page.year,23,true);
+ text(35,116,'Gebühren und Fahrten nach Spieldatum  /  Ausgaben nach Belegdatum',10,false,muted);
+ const cards=[['Einnahmen',money(page.income),'#127853'],['Kilometer',km1(page.km)+' km',blue],['Verpflegung',money(page.meal),'#097979'],['Ausgaben',money(page.cost),'#7343bb']];
+ cards.forEach(([label,value,color],i)=>{
+    const x=35+i*133;
+    box(x,139,126,60,'#f3f6fb');box(x,139,126,2,color);
+    text(x+9,160,label,9,true,muted);text(x+9,184,value,fit(14,value,108),true);
+ });
+ text(35,232,'Monatsübersicht',14,true);
+ const xs=[43,150,236,314,394,474,552];
+ function row(y,values,b,c,size){
+   values.forEach((v,i)=>text(xs[i],y,v,fit(size,v,i===0?68:i===1?38:70),b,c,i>0));
+ }
+ box(35,246,525,24,'#eaf0fa');
+ row(262,['Monat','Spiele','Einnahmen','Kilometer','Verpflegung','Ausgaben','Geplant'],true,ink,9);
+ const values=r=>[r.count,money(r.income),km1(r.km)+' km',money(r.meal),money(r.cost),money(r.planned)];
+ for(let i=1;i<=12;i++){
+   const r=page.months.find(m=>Number(m.mm)===i),y=270+(i-1)*23;
+   row(y+15,[taxMonthLabel(i),...(r?values(r):Array(6).fill('–'))],false,r?ink:muted,9.5);
+   box(35,y+22.5,525,.5,line);
+ }
+ box(35,546,525,27,'#eaf0fa');
+ row(563,['Gesamt',...values(page)],true,ink,10);
+ const detail=(x,title,rows)=>{
+   text(x,605,title,13,true);
+   rows.forEach(([k,v],i)=>{
+     const y=630+i*22;
+     text(x,y,k,9.5,false,muted);right(x+246,y,v,fit(10,v,99),true);box(x,y+7,246,.5,line);
+   });
+ };
+ detail(35,'Einsätze und Fahrten',[['Abgeschlossene Spiele',page.count],['Geplante Spiele',page.upcoming],['Abwesenheit',taxDuration(page.minutes)],['Interner Kilometerwert',money(page.value)]]);
+ detail(314,'Kosten und Pauschalen',[['BEV-Spielabgaben',money(page.bev)],['Eigene Ausgaben',money(page.manual)],['Verpflegungspauschalen',money(page.meal)],['Interner Kilometersatz',money(page.rate)+'/km']]);
+ text(35,734,'Die Einnahmen enthalten auch ausstehende Zahlungen. Geplante Gebühren sind separat ausgewiesen.',9,false,muted);
+ text(35,750,'Die Ausgaben umfassen BEV-Spielabgaben und eigene Einträge. Kilometerwert und Verpflegung stehen separat.',9,false,muted);
+ box(35,778,525,1,line);
+ text(35,797,'Steuer & Export   /   '+page.year,9,true,blue);
+ right(560,797,'Seite '+(index+1)+' von '+total,9,false,muted);
+ return ops;
+}
+function taxSVG(ops){
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 595 842" font-family="Helvetica,Arial,sans-serif">'+ops.map(o=>
+   o.w?`<rect x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}" fill="${o.c}"/>`:
+   `<text x="${o.x}" y="${o.y}" font-size="${o.size}" text-anchor="${o.end?'end':'start'}" fill="${o.c}" font-weight="${o.b?700:400}">${escapeHtml(o.s)}</text>`
+ ).join('')+'</svg>';
+}
+// Nur feste Beschriftungen, Datumsangaben und Zahlen. WinAnsi für die PDF-Standardschriften.
+function taxPDF(sheets){
+ const objects=['','<< /Type /Catalog /Pages 2 0 R >>','',
+   '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
+   '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'];
+ const kids=[];
+ const color=c=>c.slice(1).match(/../g).map(h=>(parseInt(h,16)/255).toFixed(3)).join(' ')+' rg ';
+ const encode=s=>s.replace(/€/g,'\x80').replace(/–/g,'\x96').replace(/−/g,'-').replace(/[^\x20-\xff]/g,'?').replace(/[\\()]/g,'\\$&');
+ function width(o){
+   const w={' ':278,'.':278,',':278,'-':333,'/':278,':':o.b?333:278,k:o.b?556:500,m:o.b?889:833,h:o.b?611:556,
+     S:667,e:556,i:o.b?278:222,t:o.b?333:278,a:556,n:o.b?611:556,d:o.b?611:556,v:500,o:o.b?611:556};
+   return [...o.s].reduce((n,ch)=>n+(w[ch]||556),0)*o.size/1000;
+ }
+ for(const ops of sheets){
+   const stream=ops.map(o=>{
+     if(o.w)return color(o.c)+`${o.x} ${842-o.y-o.h} ${o.w} ${o.h} re f\n`;
+     const x=o.end?o.x-width(o):o.x;
+     return color(o.c)+`BT /F${o.b?2:1} ${o.size.toFixed(2)} Tf ${x.toFixed(2)} ${842-o.y} Td (${encode(o.s)}) Tj ET\n`;
+   }).join('');
+   const pageId=objects.length;
+   kids.push(pageId+' 0 R');
+   objects.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${pageId+1} 0 R >>`);
+   objects.push(`<< /Length ${stream.length} >>\nstream\n${stream}endstream`);
+ }
+ objects[2]=`<< /Type /Pages /Count ${kids.length} /Kids [${kids.join(' ')}] >>`;
+ let doc='%PDF-1.4\n%\xe2\xe3\xcf\xd3\n',xref='xref\n0 '+objects.length+'\n0000000000 65535 f \n';
+ for(let i=1;i<objects.length;i++){
+   xref+=String(doc.length).padStart(10,'0')+' 00000 n \n';
+   doc+=i+' 0 obj\n'+objects[i]+'\nendobj\n';
+ }
+ const offset=doc.length;
+ doc+=xref+`trailer\n<< /Size ${objects.length} /Root 1 0 R >>\nstartxref\n${offset}\n%%EOF\n`;
+ return Uint8Array.from(doc,c=>c.charCodeAt(0));
+}
+function taxOutput(asPDF){
+ if(!$('taxKmRate').reportValidity())return;
+ const sheets=taxReport().pages.map((p,i,pages)=>taxSheet(p,i,pages.length));
+ if(asPDF){
+   taxFile('Jahresuebersicht',new Blob([taxPDF(sheets)],{type:'application/pdf'}));
+ }else{
+   $('taxPaper').innerHTML=sheets.map(taxSVG).join('');
+   document.documentElement.classList.add('tx-print');
+   window.print();
+ }
+}
+window.addEventListener('afterprint',()=>{
+ document.documentElement.classList.remove('tx-print');
+ $('taxPaper').innerHTML='';
+});
 
 function resetGeoCache(){
  state.personal.homeLat=null;state.personal.homeLon=null;
@@ -4210,6 +4586,11 @@ window.addEventListener('hashchange',()=>closeGameTrips());
 $('statsVenuesToggle')?.addEventListener('click',()=>{statsShowAllVenues=!statsShowAllVenues;renderStatistics()});
 $('reportSeason').onchange=()=>{renderReport();renderStatistics()};$('reportYear').onchange=()=>{renderReport();renderStatistics()};$('reportAssoc').onchange=()=>{renderReport();renderStatistics()};$('exportGamesCsv').onclick=exportGamesCsv;
 $('taxYear').onchange=renderTax;$('taxKmRate').oninput=renderTax;$('exportTaxCsv').onclick=exportTaxCsv;
+$('taxGameCSV').onclick=exportTaxGames;
+$('taxExpenseCSV').onclick=exportTaxExpenses;
+$('addExpense').onclick=()=>openExpense();
+$('exportTaxPdf').onclick=()=>taxOutput(true);
+$('printTax').onclick=()=>taxOutput(false);
 $('gamesTableView').onclick=()=>setGameView('table');$('gamesCardView').onclick=()=>setGameView('cards');
 for(const id of ['dashSeason','dashYear','dashAssoc'])$(id).onchange=()=>{renderDash();renderDays()};$('gameSeasonFilter').onchange=renderGames;$('gameYearFilter').onchange=renderGames;$('gameAssocFilter').onchange=renderGames;$('gameStatusFilter').onchange=renderGames;$('gameSearch').oninput=renderGames;
 $('savePersonal').onclick=()=>{if(!$('pVatRate').reportValidity())return;state.personal={...state.personal,name:$('pName').value,street:$('pStreet').value.trim(),city:$('pCity').value.trim(),iban:$('pIban').value,bic:$('pBic').value,vatEnabled:$('pVatEnabled').checked,vatRate:Number($('pVatRate').value)||0};syncHomeStartAddress();state.personal.homeLat=null;state.personal.homeLon=null;save();renderPersonal();alert('Gespeichert – deine Heimadresse wird automatisch als Start- und Zieladresse verwendet.')};
@@ -4753,7 +5134,7 @@ setTimeout(async()=>{await cloudStartupSync();if(!billingReady){billingReady=tru
 <script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=7.9.1', {updateViaCache:'none'}).then(reg => reg.update()).catch(err => console.warn('Service Worker:', err));
+    navigator.serviceWorker.register('./sw.js?v=7.10.0', {updateViaCache:'none'}).then(reg => reg.update()).catch(err => console.warn('Service Worker:', err));
   });
 }
 (() => {
@@ -4825,7 +5206,12 @@ window.installPWA = async function(){
    return show;
  }
  const trip=setupTabs('[data-trip-tab]','tripTab','halls');
- const show=setupTabs('[data-settings-tab]','settingsTab','rides',key=>{area.value=key});
+ const show=setupTabs('[data-settings-tab]','settingsTab',location.hash==='#tax'?'tax':'rides',key=>{
+   area.value=key;
+   if(key==='tax')renderTax();
+   else if(location.hash==='#tax')history.replaceState(null,'','#settings');
+ });
+ window.addEventListener('hashchange',()=>{if(location.hash==='#tax')show('tax',true)});
  area.addEventListener('change',()=>show(area.value,true));
  document.querySelectorAll('a.nav-settings').forEach(a=>a.addEventListener('click',()=>{
    trip('halls');show('rides');requestAnimationFrame(()=>scrollAppTo(0));
