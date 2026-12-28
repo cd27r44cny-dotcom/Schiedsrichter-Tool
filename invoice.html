@@ -1,16 +1,210 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><title>DEB Schiedsrichter-Gebührenabrechnung</title>
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f7fb" id="themeColor">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Rechnungsvorschau · SR-Verwaltung</title>
+<script>
+try{document.documentElement.dataset.theme=localStorage.getItem('sr_tool_appearance_v1')||'auto'}catch(e){}
+</script>
 <style>
-@page{size:A4;margin:0}*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Arial,sans-serif;color:#111}body{background:#e5e7eb;padding-bottom:24px}.toolbar{position:sticky;top:0;z-index:20;height:58px;display:flex;align-items:center;justify-content:center;background:#fff;border-bottom:1px solid #ddd;padding-top:env(safe-area-inset-top)}.pdf{font:inherit;font-weight:600;padding:10px 18px;border:0;border-radius:22px;background:#eee;color:#111}.close{position:absolute;right:18px;top:9px;width:40px;height:40px;border-radius:50%;background:#eee;color:#111;font-size:27px;line-height:38px;text-align:center;text-decoration:none}.page{position:relative;width:210mm;height:297mm;margin:12px auto;background:#fff;overflow:hidden;box-shadow:0 2px 12px #999}.bg{position:absolute;inset:0;width:100%;height:100%}.v{position:absolute;z-index:2;font-size:4.55mm;line-height:1;white-space:nowrap}.money{text-align:right;width:28mm}.bold{font-weight:700}.error{display:none;margin:30px auto;max-width:600px;background:#fff;padding:20px;border-radius:12px}
-/* Exact overlay positions matched to the uploaded blank DEB original */
-#name{left:54mm;top:53.7mm}#street{left:54mm;top:64.4mm}#cityFull{left:54mm;top:75.0mm}#iban{left:27mm;top:86.1mm}#bic{left:153.2mm;top:86.1mm}
-#home{left:13mm;top:116.2mm;width:86mm}#away{left:113mm;top:116.2mm;width:86mm}#place{left:33.5mm;top:129.9mm}#gameDate{left:121.5mm;top:129.9mm}
-#fee{right:19.2mm;top:144.1mm}#travel{right:19.2mm;top:158.3mm}#invKm{left:61.0mm;top:172.7mm;width:10mm;text-align:center}#travel2{right:19.2mm;top:172.7mm}#hotel{right:19.2mm;top:187.0mm}#other{right:19.2mm;top:201.2mm}#total{right:19.2mm;top:215.6mm}
-#cityDen{left:14.5mm;top:258.9mm}#bottomDate{left:67.8mm;top:258.9mm}
-@media(max-width:850px){.page{transform-origin:top left;--s:calc((100vw - 24px)/793.7);transform:scale(var(--s));margin:12px;height:297mm;margin-bottom:calc((297mm * var(--s)) - 297mm + 12px)}}
-@media print{body{background:#fff}.toolbar{display:none}.page{margin:0;box-shadow:none;transform:none}}
-</style></head><body>
-<div class="toolbar"><button class="pdf" id="pdfBtn" type="button">PDF erstellen</button><a class="close" href="./#games" aria-label="Rechnung schließen" title="Schließen">×</a></div>
-<div class="error" id="error">Die Rechnungsdaten konnten nicht geladen werden. Bitte über „Spiele → Rechnung“ erneut öffnen.</div>
-<div class="page" id="invoicePage"><img class="bg" id="template" src="./deb-rechnung-vorlage.png" alt="DEB Rechnungsvorlage">
-<div class="v" id="name"></div><div class="v" id="street"></div><div class="v" id="cityFull"></div><div class="v" id="iban"></div><div class="v" id="bic"></div><div class="v" id="home"></div><div class="v" id="away"></div><div class="v" id="place"></div><div class="v" id="gameDate"></div><div class="v money" id="fee"></div><div class="v money" id="travel"></div><div class="v" id="invKm"></div><div class="v money" id="travel2"></div><div class="v money" id="hotel"></div><div class="v money" id="other"></div><div class="v money bold" id="total"></div><div class="v" id="cityDen"></div><div class="v" id="bottomDate"></div>
-</div><script src="./invoice.js?v=6.4.12" defer></script></body></html>
+:root{
+ color-scheme:light;--bg:#f4f7fb;--card:#fff;--line:#d7dfeb;--ink:#172033;--muted:#5e6d84;--blue:#155eef;
+ --pale:#eaf1ff;--green:#08774d;--green-bg:#e4f6ee;--amber:#9a5000;--amber-bg:#fff4e3;
+ --red:#b5221d;--red-bg:#ffebe9;--purple:#6c39c7;--purple-bg:#f0e9ff;--shadow:0 4px 16px #25395706;
+ --edge:max(20px,env(safe-area-inset-left),env(safe-area-inset-right));--bar:calc(76px + env(safe-area-inset-top));
+ font:15px/1.42 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+ font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%
+}
+:root[data-theme=dark]{
+ color-scheme:dark;--bg:#101722;--card:#1b2534;--line:#334358;--ink:#ecf2fc;--muted:#a9b8cb;--blue:#80afff;
+ --pale:#253e60;--green:#61d9aa;--green-bg:#163838;--amber:#ffc173;--amber-bg:#392e23;
+ --red:#ff968f;--red-bg:#482632;--purple:#c7afff;--purple-bg:#362b51;--shadow:0 4px 18px #0001
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,p,dl,dd{margin:0}
+body{background:var(--bg);color:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round;flex:none}
+button,summary,#paper{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,a{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ font:inherit;font-weight:600;min-height:44px;background:var(--card);color:var(--ink);
+ border:1px solid var(--line);border-radius:11px;padding:8px 14px;cursor:pointer;text-decoration:none}
+button:disabled{opacity:.55;cursor:default}
+button:not(:disabled):active,summary:active{filter:brightness(.91)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media (hover:hover){button:not(:disabled):hover:not(.primary),a:hover{background:var(--pale)}}
+header{background:var(--card);position:sticky;z-index:3;top:0;padding:env(safe-area-inset-top) var(--edge) 0;
+ box-shadow:0 1px var(--line)}
+.bar{margin:auto;min-height:76px;max-width:1280px;display:flex;align-items:center;gap:12px;padding:10px 0}
+.symbol{width:42px;height:42px;border-radius:12px;background:var(--pale);color:var(--blue);
+ display:grid;place-items:center;flex:none}
+.symbol svg{width:24px;height:24px}
+.title{flex:1;min-width:0}
+h1{font-size:20px;letter-spacing:-.55px;line-height:1.25}
+#meta{font-size:14px;color:var(--muted);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin-top:3px}
+nav{display:flex;gap:9px}
+.primary{background:#155eef;color:#fff;border-color:#155eef;box-shadow:0 3px 8px #124abc24}
+#close{border-radius:100%;width:44px;padding:0;background:var(--bg);margin-left:4px;flex:none}
+#close svg{width:23px;height:23px}
+main{padding:20px var(--edge) 26px}
+#notice,#error{margin:12vh auto 0;max-width:450px;text-align:center;padding:30px}
+#reason{margin:10px 0 18px;color:var(--muted)}
+.card,.strip,#edit{background:var(--card);border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.preview{margin:auto;max-width:876px;display:flex;flex-direction:column;align-items:center;gap:18px}
+details{width:100%;min-width:0}
+.strip{display:flex;gap:12px;align-items:center;cursor:pointer;padding:13px 18px;
+ list-style:none;min-height:63px;font-weight:600}
+.strip::-webkit-details-marker{display:none}
+#summary{display:flex;align-items:center;gap:9px;min-width:0}
+.strip .sum{display:flex;align-items:baseline;gap:12px;white-space:nowrap;margin-left:auto}
+.sum small{color:var(--muted);font-size:14px;font-weight:500}
+#summaryTotal{font-size:20px;letter-spacing:-.4px}
+.strip>svg{color:var(--muted);margin-left:4px}
+details[open] .strip>svg{transform:rotate(180deg)}
+.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:14px;margin-top:14px}
+.card{padding:18px 20px;min-width:0}
+.match{grid-column:1/-1}
+.cap{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cap small{font-weight:700;color:var(--muted);letter-spacing:1.2px;font-size:12px}
+#status{background:var(--pale);color:var(--blue);padding:4px 10px;border-radius:20px;
+ font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+#status:before{content:'';background:currentColor;width:7px;height:7px;border-radius:50%}
+#status[data-status=paid]{background:var(--green-bg);color:var(--green)}
+#status[data-status=billed]{background:var(--red-bg);color:var(--red)}
+#status[data-status=due]{background:var(--amber-bg);color:var(--amber)}
+#status[data-status=review]{background:var(--purple-bg);color:var(--purple)}
+#status[data-status=cancelled]{background:var(--bg);color:var(--muted)}
+h2{display:flex;align-items:center;gap:9px;font-size:18px;line-height:1.3;letter-spacing:-.4px}
+h2 svg{color:var(--blue);width:21px;height:21px}
+#teams{display:block;font-size:21px;margin:12px 0 6px;overflow-wrap:anywhere;letter-spacing:-.55px}
+#league{font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+dl{margin-top:11px}
+dl>div{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 0}
+dl>div+div{border-top:1px solid var(--line)}
+dt{color:var(--muted)}
+dd{font-weight:600;white-space:nowrap}
+dl .total{font-weight:700;padding:14px 0 0}
+.total dt{color:var(--ink)}
+.total dd{font-size:24px;letter-spacing:-.6px}
+#checks{display:grid;gap:12px;margin-top:15px}
+.check{display:flex;align-items:flex-start;gap:9px;font-size:14px}
+.good svg{color:var(--green)}
+.warn svg,.warn{color:var(--amber)}
+.issue{padding:12px 13px 5px;background:var(--amber-bg);border-radius:11px}
+.issue .check{font-weight:650}
+.issue p{font-size:14px;margin:5px 0 0 29px}
+.issue button{border:none;background:none;color:var(--blue);font-size:14px;
+ margin-left:21px;padding:6px 8px;gap:3px}
+.issue button svg{width:16px;height:16px}
+#edit{color:var(--blue);grid-column:1/-1;border-radius:12px;min-height:48px}
+#paper{width:100%;max-width:794px;height:auto;display:block;margin:0 auto;background:white;
+ box-shadow:0 3px 18px #0f24451c,0 1px 3px #0f244514;cursor:zoom-in}
+.preview.zoom{max-width:1250px;display:block}
+.preview.zoom #paper{width:100%;max-width:none;cursor:zoom-out;position:static}
+.zoom details{display:none}
+#toast{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:5;
+ padding:12px 18px;font-weight:500;font-size:14px;background:var(--ink);color:var(--bg);border-radius:12px;
+ box-shadow:0 8px 24px #0003;width:max-content;max-width:90%}
+@media screen and (min-width:960px) and (orientation:landscape){
+ .preview{--pw:clamp(440px,calc((100vh - var(--bar) - 42px - env(safe-area-inset-bottom)) * .707),794px);
+  --pw:clamp(440px,calc((100dvh - var(--bar) - 42px - env(safe-area-inset-bottom)) * .707),794px);
+  display:grid;grid-template-columns:minmax(0,var(--pw)) clamp(360px,31vw,420px);gap:24px;
+  max-width:1250px;justify-content:center;align-items:start}
+ details{grid-column:2;grid-row:1}
+ .strip{display:none}
+ .info{display:flex;flex-direction:column;margin:0}
+ #paper{grid-column:1;grid-row:1;position:sticky;top:calc(var(--bar) + 20px)}
+ main{padding-bottom:20px}
+}
+@media screen and (max-width:850px){
+ :root{--edge:max(14px,env(safe-area-inset-left),env(safe-area-inset-right))}
+ .bar{gap:9px}.symbol{display:none}
+ button{padding:8px 11px;font-size:14px}
+ nav{gap:7px}
+ .preview.zoom{overflow:auto}
+ .preview.zoom #paper{width:160%;min-width:794px}
+ .card{padding:16px}
+ .sum small{display:none}
+}
+@media screen and (max-width:710px){
+ :root{--edge:max(10px,env(safe-area-inset-left),env(safe-area-inset-right))}
+ .bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:9px 2px 11px}
+ .title{padding-left:2px}h1{font-size:18px}#meta{font-size:13px;margin-top:1px}
+ nav{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:6px}
+ nav button{gap:6px;padding:6px 2px;font-size:14px}
+ nav svg{width:18px;height:18px}
+ #close{grid-row:1;grid-column:2}
+ main{padding-top:12px}
+ .preview{gap:13px}
+ .strip{padding:10px 12px;gap:8px;border-radius:12px;font-size:14px;min-height:54px}
+ #summary{gap:7px}
+ .strip>svg{margin:0;width:17px}
+ #summaryTotal{font-size:17px}
+ .info{grid-template-columns:1fr;gap:10px;margin-top:10px}
+ #teams{font-size:19px}
+}
+@media screen and (max-width:365px){nav button{font-size:13px;gap:3px}nav svg{width:16px}.strip{font-size:13px}#summaryTotal{font-size:15px}}
+@media screen and (max-height:520px) and (orientation:landscape){
+ header{position:static}
+ .bar{display:flex;min-height:56px}.bar nav{display:flex;flex:1;justify-content:end}
+ .bar nav button{min-width:44px;padding:8px}
+ .bar nav button span{display:none}
+ .strip .sum small{display:none}
+}
+@page{size:A4 portrait;margin:0}
+@media print{
+ html,body,main,.preview,.preview.zoom{display:block!important;position:static!important;
+  background:#fff!important;padding:0!important;margin:0!important;border:none!important;
+  width:210mm!important;max-width:none!important;height:auto!important;overflow:visible!important}
+ header,details,.info,#error,#notice,#toast,.preview[hidden]{display:none!important}
+ #paper,.preview.zoom #paper{display:block!important;position:static!important;background:white;
+  width:210mm!important;max-width:none!important;height:296.9mm!important;box-shadow:none;
+  margin:0!important;outline:none!important;break-inside:avoid}
+}
+</style>
+<script defer src="./invoice.js?v=7.11.0"></script>
+</head>
+<body>
+<header>
+ <div class="bar">
+  <span class="symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3a1 1 0 0 1 1-1h8l5 5v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1zM14 2v6h5M9 12h6m-6 4h4"/></svg></span>
+  <div class="title"><h1>Rechnungsvorschau</h1><p id="meta"></p></div>
+  <nav aria-label="Rechnung ausgeben">
+   <button id="share" aria-label="Teilen" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M7 10H4v11h16V10h-3"/></svg><span>Teilen</span></button>
+   <button id="print" aria-label="Drucken" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5m0 9h3V8H3v9h3m0-4h12v8H6zM17.5 10.5H18"/></svg><span>Drucken</span></button>
+   <button id="pdfBtn" class="primary" aria-label="PDF sichern" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M3 15v5h18v-5"/></svg><span>PDF sichern</span></button>
+  </nav>
+  <button id="close" aria-label="Schließen und zurück zu den Spielen" title="Zurück zu den Spielen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+ </div>
+</header>
+<main>
+ <div id="notice" role="status">Die Rechnung wird vorbereitet …</div>
+ <div class="card" id="error" role="alert" hidden><h2>Vorschau nicht verfügbar</h2><p id="reason"></p><a class="primary" href="./#games">Zur Spieleliste</a></div>
+ <div id="preview" class="preview" hidden>
+  <details id="details">
+   <summary class="strip"><span id="summary"></span><span class="sum"><small>Rechnungsbetrag</small><strong id="summaryTotal"></strong></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+   <div class="info">
+    <section class="card match"><div class="cap"><small>SPIEL</small><span id="status"></span></div><h2 id="teams"></h2><p id="league"></p></section>
+    <section class="card"><h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 5a8.6 8.6 0 1 0 0 14M3 10h13M3 14h11"/></svg>Rechnungsbetrag</h2>
+     <dl>
+      <div><dt>Vergütung</dt><dd id="fee"></dd></div>
+      <div><dt>Fahrtkosten</dt><dd id="travel"></dd></div>
+      <div><dt>Hotelkosten</dt><dd id="hotel"></dd></div>
+      <div><dt>Sonstige Reisekosten</dt><dd id="other"></dd></div>
+      <div class="total"><dt>Gesamtsumme</dt><dd id="total"></dd></div>
+     </dl>
+    </section>
+    <section class="card"><h2><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="18" rx="3"/><rect x="9" y="2" width="6" height="4" rx="1" fill="var(--card)"/><path d="m8 13 3 3 5-6"/></svg>Angaben prüfen</h2><div id="checks"></div></section>
+    <button id="edit"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21l5-1L21 7l-4-4L4 16zM14 6l4 4M13 21h8"/></svg>Spiel bearbeiten</button>
+   </div>
+  </details>
+  <canvas id="paper" width="1654" height="2339" role="button" aria-pressed="false" tabindex="0" aria-label="DEB-Rechnung vergrößern">Ausgefüllte Schiedsrichter-Gebührenabrechnung des DEB</canvas>
+ </div>
+</main>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

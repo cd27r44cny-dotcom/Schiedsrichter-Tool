@@ -1,4 +1,4 @@
-const CACHE='sr-tool-v7.10.1-20261227';
+const CACHE='sr-tool-v7.11.0-20261228';
 const CORE=['./','./index.html','./invoice.html','./invoice.js','./deb-rechnung-vorlage.png','./manifest.webmanifest','./icons/icon-180.png','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
@@ -6,7 +6,7 @@ self.addEventListener('install',event=>{
     await Promise.all(CORE.map(async path=>{
       const response=await fetch(path,{cache:'reload'});
       if(response.ok)await store.put(path,response);
-      else if(path==='./index.html')throw new Error('Startseite fehlt');
+      else if(!path.includes('icons/')&&!path.includes('manifest'))throw new Error('Datei fehlt '+path);
     }));
     await self.skipWaiting();
   })());

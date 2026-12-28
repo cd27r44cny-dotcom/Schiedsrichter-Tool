@@ -1557,7 +1557,7 @@ dialog.st-dialog::backdrop{background:rgba(13,25,48,.46);-webkit-backdrop-filter
 <div id="appScroll">
 <div class="wrap">
   <h1 style="margin:0 0 4px">Schiedsrichter-Verwaltung</h1>
-  <div class="muted" style="margin-bottom:14px">Version 7.10.1 PWA · Einsätze & Abrechnung</div>
+  <div class="muted" style="margin-bottom:14px">Version 7.11.0 PWA · Einsätze & Abrechnung</div>
 
   <div id="navMarker" aria-hidden="true"></div>
   <div id="navDock"><div class="top">
@@ -1887,7 +1887,7 @@ dialog.st-dialog::backdrop{background:rgba(13,25,48,.46);-webkit-backdrop-filter
 <div class="card st-card "><div class="st-head"><h3 class="home-title"><span class="home-icon ink-teal"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2c2 2 5 3 8 3v6c0 5-3 9-8 11-5-2-8-6-8-11V5c3 0 6-1 8-3ZM8.5 12l2.5 2.5 4.5-5"/></svg></span>Systemprüfung</h3><button type="button" class="btn st-link" id="runSelfCheck"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg>Prüfung starten</button></div><div class="muted">Prüft die Datenstruktur, die Gebührentabellen und wichtige Bedienelemente.</div><div id="selfCheckResult" role="status"></div></div>
 </div>
 </div></div></section>
-  <div class="muted" style="text-align:center;margin:22px 0 8px">Schiedsrichter-Verwaltung 7.10.1 PWA · lokal + optional verschlüsselte Konto-Anmeldung für Cloud-Sync</div>
+  <div class="muted" style="text-align:center;margin:22px 0 8px">Schiedsrichter-Verwaltung 7.11.0 PWA · lokal + optional verschlüsselte Konto-Anmeldung für Cloud-Sync</div>
 </div>
 </div>
 
@@ -4087,19 +4087,21 @@ async function synchronizeEasyRef(automatic=false){
 $('syncEasyRef').onclick=()=>synchronizeEasyRef(false);
 window.printInvoice=function(id){
  const g=state.games.find(x=>x.id===id);if(!g||!invoiceReady(g))return;
- try{sessionStorage.setItem('sr_invoice_return',JSON.stringify({gameId:id,scrollY:appScrollY(),ts:Date.now(),monthChoices:[...gameMonthChoices],
+ const requestId=String(Date.now());
+ try{sessionStorage.setItem('sr_invoice_return',JSON.stringify({gameId:id,requestId,scrollY:appScrollY(),ts:Date.now(),monthChoices:[...gameMonthChoices],
    filters:Object.fromEntries(['gameSeasonFilter','gameYearFilter','gameAssocFilter','gameStatusFilter','gameSearch'].map(key=>[key,$(key).value]))}));}catch(e){}
  const p=state.personal||{},h=state.halls.find(x=>x.id===g.hallId);
  const {invKm,travel,fee,hotel,other,total}=invoiceParts(g);
  const gameDate=String(g.date||'').split('-').reverse().join('.');
  const city=(String(p.city||'').replace(/^\s*\d{5}\s*/,'').trim()||'');
  const payload={
+   requestId,assoc:g.assoc||'DEB',league:g.league,role:g.role,system:g.system,status:visualGameStatus(g),
    name:p.name||'',street:p.street||'',cityFull:p.city||'',iban:p.iban||'',bic:p.bic||'',
    home:g.home||'',away:g.away||'',place:h?(h.name||''):'',gameDate,city,
    fee,travel,invKm,hotel,other,total
  };
  try{sessionStorage.setItem('sr_invoice_payload',JSON.stringify(payload));}catch(e){alert('Rechnungsdaten konnten nicht vorbereitet werden.');return;}
- location.href='./invoice.html?print='+Date.now();
+ location.href='./invoice.html?print='+requestId;
 }
 
 function reportGames(){
@@ -4667,7 +4669,7 @@ if($('mergeDefaultFees'))$('mergeDefaultFees').onclick=()=>{
 function renderAll(){syncAllImportReviews();reconcileBilling();refreshSeasonOptions();updateStatisticsFilters();renderDash();renderGames();renderHalls();renderRoutes();renderFees();renderPersonal();renderReport();renderStatistics();renderTax();renderTeamAliases();updateStorageStatus()}
 function restoreInvoiceReturn(){
  if(location.hash!=='#games')return;let r=null;try{r=JSON.parse(sessionStorage.getItem('sr_invoice_return')||'null')}catch(e){};if(!r)return;
- try{sessionStorage.removeItem('sr_invoice_return')}catch(e){}
+ try{sessionStorage.removeItem('sr_invoice_return');sessionStorage.removeItem('sr_invoice_payload')}catch(e){}
  if(r.filters){
    for(const id of ['gameSeasonFilter','gameYearFilter','gameAssocFilter','gameStatusFilter','gameSearch']){
      const el=$(id),value=r.filters[id];
@@ -4683,7 +4685,26 @@ function restoreInvoiceReturn(){
    if(target)gameMonthChoices.set(gameMonthKey(target),true);
    renderGames();
  }
- requestAnimationFrame(()=>requestAnimationFrame(()=>{const row=[...document.querySelectorAll('[data-game-id]')].find(el=>el.dataset.gameId===String(r.gameId)&&el.getClientRects().length);if(row)row.scrollIntoView({block:'center'});else if(Number.isFinite(r.scrollY))scrollAppTo(r.scrollY)}));
+ const game=state.games.find(g=>g.id===r.gameId);
+ if(game&&r.action==='personal'){
+   history.replaceState(null,'','#settings');
+   showHashView();
+   const field=['pName','pStreet','pCity','pIban','pBic'].includes(r.field)?$(r.field):$('pName');
+   const btn=document.createElement('button');
+   btn.type='button';btn.className='btn primary';btn.id='saveBackToInvoice';
+   btn.textContent='Speichern & zur Rechnung';
+   const normal=$('savePersonal');
+   normal.before(btn);normal.classList.remove('primary');
+   const cleanup=()=>{btn.remove();normal.classList.add('primary')};
+   window.addEventListener('hashchange',cleanup,{once:true});
+   btn.onclick=()=>{if(savePersonalData())window.printInvoice(game.id)};
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{
+     $('st-tab-personal').click();
+     field.focus({preventScroll:true});field.scrollIntoView({block:'center'});
+   }));
+   return;
+ }
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{const row=[...document.querySelectorAll('[data-game-id]')].find(el=>el.dataset.gameId===String(r.gameId)&&el.getClientRects().length);if(row)row.scrollIntoView({block:'center'});else if(Number.isFinite(r.scrollY))scrollAppTo(r.scrollY);if(game&&r.action==='edit')openGame(game.id)}));
 }
 
 const appearanceKey='sr_tool_appearance_v1';
@@ -4723,7 +4744,8 @@ $('exportTaxPdf').onclick=()=>taxOutput(true);
 $('printTax').onclick=()=>taxOutput(false);
 $('gamesTableView').onclick=()=>setGameView('table');$('gamesCardView').onclick=()=>setGameView('cards');
 for(const id of ['dashSeason','dashYear','dashAssoc'])$(id).onchange=()=>{renderDash();renderDays()};$('gameSeasonFilter').onchange=renderGames;$('gameYearFilter').onchange=renderGames;$('gameAssocFilter').onchange=renderGames;$('gameStatusFilter').onchange=renderGames;$('gameSearch').oninput=renderGames;
-$('savePersonal').onclick=()=>{if(!$('pVatRate').reportValidity())return;state.personal={...state.personal,name:$('pName').value,refNumber:$('pRefNumber').value.trim(),street:$('pStreet').value.trim(),city:$('pCity').value.trim(),iban:$('pIban').value,bic:$('pBic').value,vatEnabled:$('pVatEnabled').checked,vatRate:Number($('pVatRate').value)||0};syncHomeStartAddress();state.personal.homeLat=null;state.personal.homeLon=null;save();renderPersonal();alert('Gespeichert – deine Heimadresse wird automatisch als Start- und Zieladresse verwendet.')};
+function savePersonalData(){if(!$('pVatRate').reportValidity())return false;state.personal={...state.personal,name:$('pName').value,refNumber:$('pRefNumber').value.trim(),street:$('pStreet').value.trim(),city:$('pCity').value.trim(),iban:$('pIban').value,bic:$('pBic').value,vatEnabled:$('pVatEnabled').checked,vatRate:Number($('pVatRate').value)||0};syncHomeStartAddress();state.personal.homeLat=null;state.personal.homeLon=null;const ok=save();renderPersonal();if(!ok)alert('Die Daten konnten nicht gespeichert werden. Bitte prüfe den verfügbaren Speicherplatz.');return ok}
+$('savePersonal').onclick=()=>{if(savePersonalData())alert('Gespeichert – deine Heimadresse wird automatisch als Start- und Zieladresse verwendet.')};
 
 $('saveTimeSettings').onclick=()=>{for(const field of document.querySelectorAll('#settings-panel-time input'))if(!field.reportValidity())return;state.personal={...state.personal,prepYouth:Number($('pPrepYouth').value||60),prepDnl:Number($('pPrepDnl').value||75),prepSenior:Number($('pPrepSenior').value||90),gameMinutes:Number($('pGameMin').value)||135,postYouth:Number($('pPostYouth').value||45),postDnl:Number($('pPostDnl').value||45),postSenior:Number($('pPostSenior').value||60)};save();refreshBillingViews();alert('Zeitregeln gespeichert')};
 
@@ -5264,7 +5286,7 @@ setTimeout(async()=>{await cloudStartupSync();if(!billingReady){billingReady=tru
 <script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=7.10.1', {updateViaCache:'none'}).then(reg => reg.update()).catch(err => console.warn('Service Worker:', err));
+    navigator.serviceWorker.register('./sw.js?v=7.11.0', {updateViaCache:'none'}).then(reg => reg.update()).catch(err => console.warn('Service Worker:', err));
   });
 }
 (() => {
