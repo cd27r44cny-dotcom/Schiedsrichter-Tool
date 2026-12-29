@@ -71,11 +71,23 @@ const assoc=d.assoc==='BEV'?'BEV':'DEB';
 const amounts=['fee','travel','hotel','other','total'];
 const join=items=>items.filter(Boolean).join(' · ');
 $('meta').textContent=join([assoc,d.gameDate,d.place]);
-$('teams').textContent=[d.home,d.away].filter(Boolean).join(' – ')||'Spiel';
+const teams=[d.home,d.away].filter(Boolean);
+if(!teams.length)teams.push('Spiel');
+for(const name of teams){
+  const line=document.createElement('span');
+  line.textContent=name;
+  $('teams').append(line);
+}
+$('teams').setAttribute('aria-label',teams.join(' gegen '));
 $('league').textContent=join([d.league,d.role,d.system&&(/^\d+$/.test(d.system)?d.system+'-Mann':d.system)]);
 $('status').textContent=d.status?.label||'';
 $('status').dataset.status=d.status?.key||'';
-amounts.forEach(k=>$(k).textContent=money(d[k])+' €');
+$('details').dataset.status=$('status').dataset.status;
+amounts.forEach(k=>{
+  const value=$(k);
+  value.textContent=money(d[k])+' €';
+  if(k!=='fee' && k!=='total')value.parentElement.hidden=Math.abs(Number(d[k]||0))<0.005;
+});
 $('summaryTotal').textContent=$('total').textContent;
 
 const missing=[];
