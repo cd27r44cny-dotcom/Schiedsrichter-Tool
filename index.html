@@ -357,6 +357,14 @@ html:has(#gameDlg[open]){overflow:hidden}
 .ge-total strong{font-variant-numeric:tabular-nums;font-size:18px;line-height:1.13}
 #editorInvoice{color:var(--accent);justify-content:center;border-color:color-mix(in srgb,var(--accent) 34%,var(--border))}
 #saveGameButton{min-width:125px}
+#saveNextReview[hidden]{display:none!important}
+#gameForm.has-next-review #saveGameButton{color:var(--text);background:var(--card);border:1px solid var(--border);box-shadow:none}
+#gameForm.has-next-review .ge-foot{flex-wrap:wrap}
+@media(max-width:950px){
+ #gameForm.has-next-review .ge-foot{gap:7px}
+ #gameForm.has-next-review .ge-foot .btn{font-size:14px;padding:8px 10px;min-width:0}
+ #gameForm.has-next-review #saveNextReview{flex:1 0 100%}
+}
 @media(min-width:901px) and (max-height:890px){
  #gameDlg{--ge-pad:12px;--ge-gap:10px;--ge-row:8px;--ge-field:40px}
  .ge-head{padding:10px 17px}.ge-foot{padding:10px 16px}
@@ -1557,7 +1565,7 @@ dialog.st-dialog::backdrop{background:rgba(13,25,48,.46);-webkit-backdrop-filter
 <div id="appScroll">
 <div class="wrap">
   <h1 style="margin:0 0 4px">Schiedsrichter-Verwaltung</h1>
-  <div class="muted" style="margin-bottom:14px">Version 7.11.1 PWA · Einsätze & Abrechnung</div>
+  <div class="muted" style="margin-bottom:14px">Version 7.12.0 PWA · Einsätze & Abrechnung</div>
 
   <div id="navMarker" aria-hidden="true"></div>
   <div id="navDock"><div class="top">
@@ -1887,7 +1895,7 @@ dialog.st-dialog::backdrop{background:rgba(13,25,48,.46);-webkit-backdrop-filter
 <div class="card st-card "><div class="st-head"><h3 class="home-title"><span class="home-icon ink-teal"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2c2 2 5 3 8 3v6c0 5-3 9-8 11-5-2-8-6-8-11V5c3 0 6-1 8-3ZM8.5 12l2.5 2.5 4.5-5"/></svg></span>Systemprüfung</h3><button type="button" class="btn st-link" id="runSelfCheck"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg>Prüfung starten</button></div><div class="muted">Prüft die Datenstruktur, die Gebührentabellen und wichtige Bedienelemente.</div><div id="selfCheckResult" role="status"></div></div>
 </div>
 </div></div></section>
-  <div class="muted" style="text-align:center;margin:22px 0 8px">Schiedsrichter-Verwaltung 7.11.1 PWA · lokal + optional verschlüsselte Konto-Anmeldung für Cloud-Sync</div>
+  <div class="muted" style="text-align:center;margin:22px 0 8px">Schiedsrichter-Verwaltung 7.12.0 PWA · lokal + optional verschlüsselte Konto-Anmeldung für Cloud-Sync</div>
 </div>
 </div>
 
@@ -1921,7 +1929,7 @@ dialog.st-dialog::backdrop{background:rgba(13,25,48,.46);-webkit-backdrop-filter
    </div>
    <div id="gameReviewInfo" role="status" hidden>
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg><div><strong id="gameReviewCount"></strong> <span id="gameReviewFields"></span></div>
-    <button type="button" class="ge-link" id="gameReviewJump">Zur Angabe <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button>
+    <button type="button" class="ge-link" id="gameReviewJump"><span id="gameReviewAction">Liga wählen</span> <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button>
    </div>
    <div class="ge-columns">
     <div class="ge-stack">
@@ -2026,6 +2034,7 @@ dialog.st-dialog::backdrop{background:rgba(13,25,48,.46);-webkit-backdrop-filter
    <div class="ge-total"><span>Rechnungsbetrag</span><strong id="gameTotal" aria-live="polite">–</strong></div>
    <button type="button" class="btn" id="editorInvoice"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm7 0v6h6M8 12h7m-7 4h5"/></svg><span id="editorInvoiceText">Rechnung öffnen</span></button>
    <button type="submit" class="btn primary" id="saveGameButton" value="default">Speichern</button>
+   <button type="submit" class="btn primary" id="saveNextReview" value="next" hidden>Speichern &amp; nächstes Spiel prüfen</button>
    <button type="submit" id="saveForInvoice" hidden tabindex="-1">Speichern und Rechnung öffnen</button>
   </footer>
  </form>
@@ -2996,7 +3005,7 @@ function reconcileBilling(){
      g.billingStatus='offen';g.billedDate='';g.autoBilled=false;
      rescheduled=true;continue;
    }
-   if(end<start||end>now||g.keepOpen||(g.billingStatus||'offen')!=='offen'||g.paidDate)continue;
+   if((g.source==='easyRef'&&importRequiredMissing(g))||end<start||end>now||g.keepOpen||(g.billingStatus||'offen')!=='offen'||g.paidDate)continue;
    if($('gameDlg').open&&String(g.id)===$('gId').value)continue;
    const before=billingSnapshot(g);
    g.billingStatus='abgerechnet';g.billedDate=localIsoDate(new Date(end));g.autoBilled=true;
@@ -3030,6 +3039,10 @@ function updateBillingInfo(){
  if(draft.cancelled){info.textContent='Abgesagte Spiele werden nicht automatisch abgerechnet.';return}
  if(status==='bezahlt'){info.textContent='Zahlung erfasst';return}
  if(status==='abgerechnet'){info.textContent='Zahlung ausstehend · '+ageText(draft);return}
+ if(importRequiredMissing(draft)){
+   info.textContent=feePending(draft)?'Automatische Abrechnung pausiert, bis die Angaben für die Gebühr vollständig sind.':'Automatische Abrechnung pausiert, bis die Halle ergänzt ist.';
+   return;
+ }
  const end=gameEndMs(draft);
  if(!Number.isFinite(end)){info.textContent='';return}
  if(end<billingStart()||old?.keepOpen||(old&&old.billingStatus!=='offen'&&hasEnded(draft))){
@@ -4860,6 +4873,7 @@ function editorMissing(g){
  }
  $('gameReviewInfo').hidden=!issues.length;
  $('gameReviewCount').textContent=issues.length?'Noch '+issues.length+(issues.length===1?' Angabe erforderlich':' Angaben erforderlich'):'';
+ $('gameReviewAction').textContent=issues.length?issues[0].label+' wählen':'';
  $('gameReviewFields').textContent=issues.map(item=>item.label).join(' · ');
  return issues;
 }
@@ -4936,6 +4950,38 @@ for(const [status,id] of Object.entries(editorStatusOptions)){
    select.onchange();
  };
 }
+// Vorschläge gelten nur für eindeutige easyRef-Gebühren der Spielsaison.
+function suggestImportSystem(){
+ const field=$('gSystem'),g=gameDraft();
+ if(g.source!=='easyRef'||(field.value&&field.dataset.suggested!==field.value))return false;
+ const season=seasonFromDate(g.date);
+ const systems=new Set(g.date&&g.league&&g.role?state.fees
+   .filter(f=>f.season===season&&f.assoc===g.assoc&&f.league===g.league&&f.role===g.role)
+   .map(f=>f.system):[]);
+ const only=systems.size===1?[...systems][0]:'';
+ const choice=only&&only!=='*'&&Array.from(field.options).some(o=>o.value===only&&!o.disabled)?only:'';
+ if(field.value===choice)return false;
+ field.value=choice;
+ if(choice)field.dataset.suggested=choice;
+ else delete field.dataset.suggested;
+ updateCrewNoteTemplate(false);
+ return true;
+}
+function focusImportField(){
+ const next=missingImportFields(gameDraft())[0];
+ if(next)$(next.id).focus();
+}
+function guideImportChange(event){
+ const id=event.target.id;
+ if(!['gLeague','gRole','gSystem','gDate','gAssoc','gHall'].includes(id))return;
+ if($('gSource').value!=='easyRef')return;
+ if(id==='gSystem')delete $('gSystem').dataset.suggested;
+ else if(id!=='gHall'&&suggestImportSystem()){
+  updateGameRule(false);refreshGameConditionalFields();
+ }
+ if(['gLeague','gRole','gSystem'].includes(id)&&event.target.value)focusImportField();
+}
+$('gameForm').addEventListener('change',guideImportChange);
 $('gameReviewJump').onclick=()=>{
  const next=missingImportFields(gameDraft())[0];
  if(next)$(next.id).focus();
@@ -4955,7 +5001,7 @@ $('editorInvoice').onclick=()=>{
 };
 function setEditorBusy(busy){
  invoiceSaving=busy;
- for(const id of ['saveGameButton','editorInvoice','cancelGame','closeGame','reviewQueueSkip'])$(id).disabled=busy;
+ for(const id of ['saveGameButton','editorInvoice','cancelGame','closeGame','reviewQueueSkip','saveNextReview'])$(id).disabled=busy;
  $('gameScroll').inert=busy;
  $('gameForm').setAttribute('aria-busy',String(busy));
  if(busy)$('editorInvoiceText').textContent='Rechnung wird vorbereitet …';
@@ -4964,29 +5010,40 @@ function setEditorBusy(busy){
 
 // A review queue is a navigation aid only. No games are modified until the user saves.
 let reviewQueue=null;
-function pendingEasyReviews(){return state.games.filter(g=>g.source==='easyRef'&&(g.needsReview||importRequiredMissing(g))).sort((a,b)=>String(a.date||'').localeCompare(String(b.date||''))||String(a.start||'').localeCompare(String(b.start||''))||a.id-b.id).map(g=>g.id)}
-function updateReviewQueueBar(){
- const bar=$('reviewQueueBar'),id=Number($('gId').value),remaining=reviewQueue?.ids.filter(x=>state.games.some(g=>g.id===x&&(g.needsReview||importRequiredMissing(g))))||[];
- const active=!!reviewQueue&&reviewQueue.ids.includes(id);
- bar.hidden=!active;bar.style.display=active?'flex':'none';
- if(!active)return;
- const idx=reviewQueue.ids.indexOf(id);
- $('reviewQueueLabel').textContent=`Importprüfung · ${idx+1} von ${reviewQueue.ids.length} · ${remaining.length} noch offen`;
- $('saveGameButton').textContent='Speichern & weiter →';
-}
-function openNextReview(currentId){
- if(!reviewQueue)return;
- const i=reviewQueue.ids.indexOf(currentId);
- const next=reviewQueue.ids.slice(i+1).find(id=>state.games.some(g=>g.id===id&&(g.needsReview||importRequiredMissing(g))));
- if(next!=null){openGame(next);return}
- reviewQueue=null;$('saveGameButton').textContent='Speichern';$('gameDlg').close();
+function pendingEasyReviews(scope=state.games){
+ return scope.filter(g=>g.source==='easyRef'&&!g.cancelled&&(g.needsReview||importRequiredMissing(g)))
+  .sort((a,b)=>String(a.date||'').localeCompare(String(b.date||''))||(a.start||'').localeCompare(b.start||'')||a.id-b.id).map(g=>g.id);
 }
 window.startImportReview=function(scope){
- const ids=Array.isArray(scope)?scope.filter(g=>g.needsReview&&!g.cancelled)
-   .sort((a,b)=>a.date.localeCompare(b.date)||(a.start||'').localeCompare(b.start||'')).map(g=>g.id):pendingEasyReviews();
+ const ids=pendingEasyReviews(Array.isArray(scope)?scope:state.games);
  if(!ids.length){alert('Keine importierten Spiele zur Prüfung vorhanden.');return}
  reviewQueue={ids};openGame(ids[0]);
 };
+function nextReviewId(currentId){
+ const i=reviewQueue?.ids.indexOf(currentId)??-1;
+ if(i<0)return null;
+ const pending=new Set(pendingEasyReviews());
+ return reviewQueue.ids.slice(i+1).find(id=>pending.has(id))??null;
+}
+function updateReviewQueueBar(){
+ const id=Number($('gId').value);
+ if(!reviewQueue&&id){
+  const ids=pendingEasyReviews(),i=ids.indexOf(id);
+  if(i>=0&&ids.length>1)reviewQueue={ids:ids.slice(i).concat(ids.slice(0,i))};
+ }
+ const i=reviewQueue?.ids.indexOf(id)??-1;
+ const active=i>=0&&reviewQueue.ids.length>1;
+ const more=active&&nextReviewId(id)!=null;
+ const bar=$('reviewQueueBar');bar.hidden=!active;bar.style.display=active?'flex':'none';
+ $('reviewQueueLabel').textContent=active?'Importprüfung · '+(i+1)+' von '+reviewQueue.ids.length:'';
+ $('saveNextReview').hidden=!more;
+ $('gameForm').classList.toggle('has-next-review',more);
+}
+function openNextReview(currentId){
+ const next=nextReviewId(currentId);
+ if(next!=null){openGame(next);return}
+ reviewQueue=null;$('gameDlg').close();
+}
 $('reviewQueueSkip').onclick=()=>{if(editorCanClose())openNextReview(Number($('gId').value))};
 $('gameDlg').addEventListener('close',()=>{
  if($('gameDlg').open)return;
@@ -5011,6 +5068,8 @@ window.openGame=function(id){
    $('gLeague').value='';
    updateGameLeagueOptions('',true);$('gameTitle').textContent='Spiel hinzufügen';
  }
+ delete $('gSystem').dataset.suggested;
+ suggestImportSystem();
  refreshGameConditionalFields();updateGameRule(!id);beginEditor();
 }
 function gameDraft(){return{id:Number($('gId').value)||Date.now(),source:$('gSource').value||'manual',sourceKey:$('gSourceKey').value||'',assoc:$('gAssoc').value,date:$('gDate').value,home:$('gHome').value,away:$('gAway').value,league:$('gLeague').value,role:$('gRole').value,system:$('gSystem').value,start:$('gStart').value,hallId:Number($('gHall').value)||null,km:Number(String($('gKm').value).replace(',','.'))||0,depart:$('gDepart').value,return:$('gReturn').value,actual:Number($('gActual').value)||0,actualManual:$('gActual').dataset.manual==='1',hotel:$('gExtraCosts').checked?Number($('gHotel').value)||0:0,other:$('gExtraCosts').checked?Number($('gOther').value)||0:0,invoicePrepared:$('gInvoicePrepared').checked,invoicePrinted:$('gInvoicePrinted').checked,billingStatus:$('gBillingStatus').value||'offen',billedDate:$('gBilledDate').value||'',paidDate:$('gPaidDate').value||'',cancelAmount:Number($('gCancelAmount').value)||0,cancelMode:$('gCancelMode').value||'auto',note:$('gNote').value,tournament:$('gTournament').checked,tournamentNo:Number($('gTournamentNo').value)||1,cancelled:$('gCancelled').checked,cancelTravel:$('gCancelTravel').checked,invoiceTravel:$('gExtraCosts').checked&&$('gInvoiceTravel').checked,needsReview:$('gNeedsReview').checked}}
@@ -5053,6 +5112,10 @@ $('gameForm').onsubmit=async e=>{
  e.preventDefault();
  if(invoiceSaving)return;
  const forInvoice=e.submitter===$('saveForInvoice');
+ const forNext=e.submitter===$('saveNextReview');
+ if(forNext&&importRequiredMissing(gameDraft())){
+  focusImportField();return;
+ }
  const g=gameDraft();
  if(forInvoice){
    const missing=editorMissing(g);
@@ -5092,12 +5155,12 @@ $('gameForm').onsubmit=async e=>{
    recordBilling([{id:g.id,before:billingSnapshot(old),after:billingSnapshot(g)}],'Abrechnung geändert');
  }else state.games.push(g);
  updateUneditedImportedTeams();
- const continueReview=reviewQueue?.ids.includes(g.id);
+ const continueReview=forNext&&reviewQueue?.ids.includes(g.id);
  const persisted=save();
- if(forInvoice&&!persisted){
+ if((forInvoice||forNext)&&!persisted){
    // Do not navigate away from unsaved edits if storage is unavailable.
    $('gId').value=g.id;
-   alert('Das Spiel ist nur in dieser Sitzung gespeichert. Bitte sichere deine Daten, bevor du zur Rechnung wechselst.');
+   alert('Das Spiel ist nur in dieser Sitzung gespeichert. Bitte sichere deine Daten, bevor du fortfährst.');
    return;
  }
  if(forInvoice)setEditorBusy(true);
@@ -5286,7 +5349,7 @@ setTimeout(async()=>{await cloudStartupSync();if(!billingReady){billingReady=tru
 <script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=7.11.1', {updateViaCache:'none'}).then(reg => reg.update()).catch(err => console.warn('Service Worker:', err));
+    navigator.serviceWorker.register('./sw.js?v=7.12.0', {updateViaCache:'none'}).then(reg => reg.update()).catch(err => console.warn('Service Worker:', err));
   });
 }
 (() => {
