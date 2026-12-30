@@ -326,6 +326,7 @@ html:has(#gameDlg[open]){overflow:hidden}
 .ge-travel{--tone:var(--ge-orange)}
 .ge-journey{grid-template-columns:1.1fr 1fr 1fr}
 .ge-absence{font-size:13px;min-height:24px;color:var(--muted);font-variant-numeric:tabular-nums}
+#gameForm #gReturnDay{margin-inline-start:3px;padding:2px 6px;border-radius:10px;background:color-mix(in srgb,var(--ge-orange,#ed8d19) 15%,transparent);color:var(--text);font-size:11px;font-weight:600;white-space:nowrap}
 .ge-absence strong{font-size:15px;color:var(--text)}
 .ge-prep{--tone:var(--ge-teal);flex:1;justify-content:center;gap:6px}
 #gameForm .prep-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -356,6 +357,7 @@ html:has(#gameDlg[open]){overflow:hidden}
 #gameForm .ge-choices-list button[aria-pressed=true]:enabled{background:#7136cc;border-color:#7136cc;color:white}
 #gameForm .ge-choices-list button:disabled{opacity:1;color:var(--muted);background:var(--bg);border-style:dashed;cursor:default}@media(hover:hover) and (pointer:fine){#gameForm .ge-choices-list button[aria-pressed=false]:enabled:hover{border-color:var(--ge-purple,#8752df);background:var(--hover)}}
 #gameForm .ge-choices-list button:focus-visible{outline:2px solid var(--ge-purple,#8752df);outline-offset:1px}
+#gameForm.ge-touch .ge-choices-list button:focus{outline:none}
 #gameForm #gameReviewInfo.ge-complete{background:rgba(16,185,129,.10);border-color:var(--ge-green,#16976a)}
 #gameForm #gameReviewInfo.ge-complete svg{color:var(--ge-green,#16976a)}
 #gameReviewJump[hidden]{display:none!important}
@@ -1580,7 +1582,7 @@ dialog.st-dialog::backdrop{background:rgba(13,25,48,.46);-webkit-backdrop-filter
 <div id="appScroll">
 <div class="wrap">
   <h1 style="margin:0 0 4px">Schiedsrichter-Verwaltung</h1>
-  <div class="muted" style="margin-bottom:14px">Version 7.12.2 PWA · Einsätze & Abrechnung</div>
+  <div class="muted" style="margin-bottom:14px">Version 7.12.3 PWA · Einsätze & Abrechnung</div>
 
   <div id="navMarker" aria-hidden="true"></div>
   <div id="navDock"><div class="top">
@@ -1910,7 +1912,7 @@ dialog.st-dialog::backdrop{background:rgba(13,25,48,.46);-webkit-backdrop-filter
 <div class="card st-card "><div class="st-head"><h3 class="home-title"><span class="home-icon ink-teal"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2c2 2 5 3 8 3v6c0 5-3 9-8 11-5-2-8-6-8-11V5c3 0 6-1 8-3ZM8.5 12l2.5 2.5 4.5-5"/></svg></span>Systemprüfung</h3><button type="button" class="btn st-link" id="runSelfCheck"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg>Prüfung starten</button></div><div class="muted">Prüft die Datenstruktur, die Gebührentabellen und wichtige Bedienelemente.</div><div id="selfCheckResult" role="status"></div></div>
 </div>
 </div></div></section>
-  <div class="muted" style="text-align:center;margin:22px 0 8px">Schiedsrichter-Verwaltung 7.12.2 PWA · lokal + optional verschlüsselte Konto-Anmeldung für Cloud-Sync</div>
+  <div class="muted" style="text-align:center;margin:22px 0 8px">Schiedsrichter-Verwaltung 7.12.3 PWA · lokal + optional verschlüsselte Konto-Anmeldung für Cloud-Sync</div>
 </div>
 </div>
 
@@ -2016,7 +2018,7 @@ dialog.st-dialog::backdrop{background:rgba(13,25,48,.46);-webkit-backdrop-filter
       <div class="ge-row ge-journey">
        <label class="field">Kilometer (intern)<input type="text" inputmode="decimal" lang="de" id="gKm" placeholder="0,0" pattern="(?:[0-9]+(?:[.,][0-9])?|[.,][0-9])" title="Kilometer mit höchstens einer Nachkommastelle, z. B. 103,5"></label>
        <label class="field">Abfahrt<input type="time" id="gDepart"></label>
-       <label class="field">Rückkehr<input type="time" id="gReturn"></label>
+       <label class="field"><span>Rückkehr <span id="gReturnDay" hidden>+1 Tag</span></span><input type="time" id="gReturn"></label>
       </div>
       <div class="ge-absence"><span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 0v4m6 2 2-2m-8 8 3-3"/></svg> Abwesenheit</span><strong id="gameAbsence">–</strong></div>
      </section>
@@ -4916,6 +4918,10 @@ function editorMissing(g){
  $('gameReviewFields').textContent=issues.map(item=>item.label).join(' · ');
  return issues;
 }
+function editorNextDay(g){
+ const reference=g.start||g.depart;
+ return Boolean(reference&&g.return&&g.return<reference);
+}
 function editorAbsence(g){
  if(g.cancelled)return '–';
  // An einem Tag mit mehreren Spielen sind Abfahrt und Rückkehr ggf. aufgeteilt.
@@ -4955,6 +4961,7 @@ function renderEditor(){
  $('paidWrap').hidden=g.billingStatus!=='bezahlt';
  updateBillingInfo();
  $('gameAbsence').textContent=editorAbsence(g);
+ $('gReturnDay').hidden=!editorNextDay(g);
  const invoice=invoiceParts(g);
  const unknown=actualPending(g)&&!$('gActual').value;
  $('gActual').placeholder=unknown?'–':'';
@@ -5055,10 +5062,7 @@ function alignReviewChoices(g){
 function suggestImportSystem(){
  const field=$('gSystem'),g=gameDraft();
  if(g.source!=='easyRef'||(field.value&&field.dataset.suggested!==field.value))return false;
- const season=seasonFromDate(g.date);
- const systems=new Set(g.date&&g.league&&g.role?state.fees
-   .filter(f=>f.season===season&&f.assoc===g.assoc&&f.league===g.league&&f.role===g.role)
-   .map(f=>f.system):[]);
+ const systems=new Set(reviewRoleRows(reviewFeeRows(g),g.role).map(f=>String(f.system)));
  const only=systems.size===1?[...systems][0]:'';
  const choice=only&&only!=='*'&&Array.from(field.options).some(o=>o.value===only&&!o.disabled)?only:'';
  if(field.value===choice)return false;
@@ -5086,6 +5090,8 @@ function guideImportChange(event){
  if(quickReview)renderQuickChoices(gameDraft(),missingImportFields(gameDraft()));
  if(['gLeague','gRole','gSystem'].includes(id)&&event.target.value)focusImportField();
 }
+$('gameForm').addEventListener('pointerdown',e=>$('gameForm').classList.toggle('ge-touch',e.pointerType==='touch'||e.pointerType==='pen'),true);
+$('gameForm').addEventListener('keydown',()=>$('gameForm').classList.remove('ge-touch'),true);
 $('gameForm').addEventListener('change',guideImportChange);
 $('gameReviewJump').onclick=()=>{
  const next=missingImportFields(gameDraft())[0];
@@ -5462,7 +5468,7 @@ setTimeout(async()=>{await cloudStartupSync();if(!billingReady){billingReady=tru
 <script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=7.12.2', {updateViaCache:'none'}).then(reg => reg.update()).catch(err => console.warn('Service Worker:', err));
+    navigator.serviceWorker.register('./sw.js?v=7.12.3', {updateViaCache:'none'}).then(reg => reg.update()).catch(err => console.warn('Service Worker:', err));
   });
 }
 (() => {
