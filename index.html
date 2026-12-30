@@ -345,6 +345,21 @@ html:has(#gameDlg[open]){overflow:hidden}
 #needsReviewWrap{grid-column:1/-1}
 #reviewQueueBar,#gameReviewInfo{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.35;justify-content:space-between}
 #reviewQueueBar{margin:0 4px 10px}
+#reviewQueueBar .ge-progress{flex:1;min-width:0;display:grid;gap:6px}
+#reviewProgress{display:block;width:100%;height:5px;border:0;border-radius:6px;overflow:hidden;appearance:none;-webkit-appearance:none;background:rgba(134,117,185,.21);color:var(--ge-purple,#8752df);accent-color:var(--ge-purple,#8752df)}
+#reviewProgress::-webkit-progress-bar{background:transparent}
+#reviewProgress::-webkit-progress-value{background:var(--ge-purple,#8752df);border-radius:6px}
+#reviewProgress::-moz-progress-bar{background:var(--ge-purple,#8752df);border-radius:6px}
+#gameForm .ge-choices-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#gameForm .ge-choices-list button{min-width:0;min-height:44px;padding:3px 1px;font-size:12.5px;font-weight:600;white-space:nowrap;line-height:1.2;justify-content:center;touch-action:manipulation}
+#gameForm .ge-choice-needed .ge-choices-list button:enabled{border-color:var(--ge-purple,#8752df);background:rgba(139,92,246,.08)}
+#gameForm .ge-choices-list button[aria-pressed=true]:enabled{background:#7136cc;border-color:#7136cc;color:white}
+#gameForm .ge-choices-list button:disabled{opacity:.48;cursor:default}
+#gameForm .ge-choices-list button:focus-visible{outline:2px solid var(--ge-purple,#8752df);outline-offset:1px}
+#gameForm #gameReviewInfo.ge-complete{background:rgba(16,185,129,.10);border-color:var(--ge-green,#16976a)}
+#gameForm #gameReviewInfo.ge-complete svg{color:var(--ge-green,#16976a)}
+#gameReviewJump[hidden]{display:none!important}
+@media(max-width:600px){#gameForm .ge-choices-list{gap:4px}#gameForm .ge-choices-list button{font-size:12px}}
 #gameReviewInfo{padding:8px 13px;border-radius:12px;border:1px solid #aa91ed;background:var(--card);background:color-mix(in srgb,var(--ge-purple) 9%,var(--card));margin-bottom:var(--ge-gap)}
 #gameReviewInfo>div{flex:1}
 #gameReviewInfo .ge-link,#gameReviewInfo>svg{color:color-mix(in srgb,var(--ge-purple) 70%,var(--text))}
@@ -1565,7 +1580,7 @@ dialog.st-dialog::backdrop{background:rgba(13,25,48,.46);-webkit-backdrop-filter
 <div id="appScroll">
 <div class="wrap">
   <h1 style="margin:0 0 4px">Schiedsrichter-Verwaltung</h1>
-  <div class="muted" style="margin-bottom:14px">Version 7.12.0 PWA · Einsätze & Abrechnung</div>
+  <div class="muted" style="margin-bottom:14px">Version 7.12.1 PWA · Einsätze & Abrechnung</div>
 
   <div id="navMarker" aria-hidden="true"></div>
   <div id="navDock"><div class="top">
@@ -1895,7 +1910,7 @@ dialog.st-dialog::backdrop{background:rgba(13,25,48,.46);-webkit-backdrop-filter
 <div class="card st-card "><div class="st-head"><h3 class="home-title"><span class="home-icon ink-teal"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2c2 2 5 3 8 3v6c0 5-3 9-8 11-5-2-8-6-8-11V5c3 0 6-1 8-3ZM8.5 12l2.5 2.5 4.5-5"/></svg></span>Systemprüfung</h3><button type="button" class="btn st-link" id="runSelfCheck"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg>Prüfung starten</button></div><div class="muted">Prüft die Datenstruktur, die Gebührentabellen und wichtige Bedienelemente.</div><div id="selfCheckResult" role="status"></div></div>
 </div>
 </div></div></section>
-  <div class="muted" style="text-align:center;margin:22px 0 8px">Schiedsrichter-Verwaltung 7.12.0 PWA · lokal + optional verschlüsselte Konto-Anmeldung für Cloud-Sync</div>
+  <div class="muted" style="text-align:center;margin:22px 0 8px">Schiedsrichter-Verwaltung 7.12.1 PWA · lokal + optional verschlüsselte Konto-Anmeldung für Cloud-Sync</div>
 </div>
 </div>
 
@@ -1924,7 +1939,10 @@ dialog.st-dialog::backdrop{background:rgba(13,25,48,.46);-webkit-backdrop-filter
   </header>
   <div id="gameScroll">
    <div id="reviewQueueBar" hidden>
-    <strong id="reviewQueueLabel">Importprüfung</strong>
+    <div class="ge-progress">
+     <strong id="reviewQueueLabel">Importprüfung</strong>
+     <progress id="reviewProgress" max="1" value="0" aria-labelledby="reviewQueueLabel"></progress>
+    </div>
     <button type="button" class="ge-link" id="reviewQueueSkip">Überspringen <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button>
    </div>
    <div id="gameReviewInfo" role="status" hidden>
@@ -1954,6 +1972,22 @@ dialog.st-dialog::backdrop{background:rgba(13,25,48,.46);-webkit-backdrop-filter
       <div class="ge-row">
        <label class="field">Funktion<select id="gRole" required><option value="">Funktion wählen</option><option>LSR</option><option>HSR</option><option>SR</option></select></label>
        <label class="field">System<select id="gSystem" required><option value="">System wählen</option><option value="4">4-Mann</option><option value="3">3-Mann</option><option value="2">2-Mann</option></select></label>
+       <div id="gRoleChoices" class="field ge-choices" hidden>
+        <span id="gRoleCaption">Funktion</span>
+        <div class="ge-choices-list" role="group" aria-labelledby="gRoleCaption">
+         <button type="button" data-value="HSR" aria-pressed="false">HSR</button>
+         <button type="button" data-value="LSR" aria-pressed="false">LSR</button>
+         <button type="button" data-value="SR" aria-pressed="false">SR</button>
+        </div>
+       </div>
+       <div id="gSystemChoices" class="field ge-choices" hidden>
+        <span id="gSystemCaption">System</span>
+        <div class="ge-choices-list" role="group" aria-labelledby="gSystemCaption">
+         <button type="button" data-value="2" aria-pressed="false">2-Mann</button>
+         <button type="button" data-value="3" aria-pressed="false">3-Mann</button>
+         <button type="button" data-value="4" aria-pressed="false">4-Mann</button>
+        </div>
+       </div>
       </div>
       <label class="field ge-note"><span>Kollegen &amp; Notizen <small><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg> Nur für dich</small></span><textarea rows="4" id="gNote" placeholder="Namen und persönliche Notizen"></textarea></label>
      </section>
@@ -4871,8 +4905,13 @@ function editorMissing(g){
    if(missing)field.setAttribute('aria-describedby','gameReviewInfo');
    else field.removeAttribute('aria-describedby');
  }
- $('gameReviewInfo').hidden=!issues.length;
- $('gameReviewCount').textContent=issues.length?'Noch '+issues.length+(issues.length===1?' Angabe erforderlich':' Angaben erforderlich'):'';
+ renderQuickChoices(g,issues);
+ const done=quickReview&&!issues.length;
+ $('gameReviewInfo').hidden=!issues.length&&!done;
+ $('gameReviewInfo').classList.toggle('ge-complete',done);
+ $('gameReviewJump').hidden=!issues.length;
+ $('gameReviewInfo').querySelector('svg path').setAttribute('d',done?'M7 12l3 3 7-7':'M12 11v5m0-9v.5');
+ $('gameReviewCount').textContent=issues.length?'Noch '+issues.length+(issues.length===1?' Angabe erforderlich':' Angaben erforderlich'):done?'Alle Angaben vollständig':'';
  $('gameReviewAction').textContent=issues.length?issues[0].label+' wählen':'';
  $('gameReviewFields').textContent=issues.map(item=>item.label).join(' · ');
  return issues;
@@ -4932,7 +4971,14 @@ function renderEditor(){
    $('gExtraCosts').checked?'Zusatzkosten':'',$('gNeedsReview').checked?'Import prüfen':''].filter(Boolean).join(' · ');
  $('editorInvoiceText').textContent=!$('gId').value||editorChanged()?'Speichern & Rechnung öffnen':'Rechnung öffnen';
 }
+let quickReview=false;
 function beginEditor(){
+ const original=state.games.find(x=>x.id===Number($('gId').value));
+ quickReview=!!(original&&original.source==='easyRef'&&!original.cancelled&&(original.needsReview||importRequiredMissing(original)));
+ for(const id of ['gRole','gSystem']){
+   $(id).parentElement.hidden=quickReview;
+   $(id+'Choices').hidden=!quickReview;
+ }
  $('gameExtras').open=false;
  $('gameScroll').scrollTop=0;
  initialEditorState=editorFingerprint(gameDraft());
@@ -4951,6 +4997,61 @@ for(const [status,id] of Object.entries(editorStatusOptions)){
  };
 }
 // Vorschläge gelten nur für eindeutige easyRef-Gebühren der Spielsaison.
+function reviewFeeRows(g){
+ if(!g.date||!g.league)return [];
+ const season=seasonFromDate(g.date);
+ return state.fees.filter(f=>f.season===season&&f.assoc===g.assoc&&f.league===g.league);
+}
+function reviewAllows(rows,key,value){
+ return !rows.length||rows.some(f=>f[key]==='*'||String(f[key])===String(value));
+}
+function reviewRoleRows(rows,role){
+ return role?rows.filter(f=>f.role==='*'||f.role===role):rows;
+}
+function renderQuickChoices(g,issues){
+ if(!quickReview)return;
+ const fees=reviewFeeRows(g);
+ for(const id of ['gRole','gSystem']){
+  const role=id==='gRole', group=$(id+'Choices');
+  const choices=role?fees:reviewRoleRows(fees,g.role);
+  group.classList.toggle('ge-choice-needed',issues.some(item=>item.id===id));
+  for(const button of group.querySelectorAll('button')){
+   const value=button.dataset.value;
+   button.disabled=!reviewAllows(choices,role?'role':'system',value);
+   button.setAttribute('aria-pressed',String($(id).value===value));
+  }
+ }
+}
+for(const id of ['gRole','gSystem']){
+ $(id+'Choices').addEventListener('click',event=>{
+  const button=event.target.closest('button[data-value]');
+  if(!quickReview||!button||button.disabled)return;
+  $(id).value=button.dataset.value;
+  $(id).dispatchEvent(new Event('change',{bubbles:true}));
+ });
+}
+function focusReviewField(id){
+ if(quickReview&&(id==='gRole'||id==='gSystem')){
+  const group=$(id+'Choices');
+  const button=group.querySelector('button[aria-pressed="true"]:enabled')||group.querySelector('button:enabled');
+  if(button)button.focus();
+ }else $(id).focus();
+}
+function alignReviewChoices(g){
+ const fees=reviewFeeRows(g);
+ let changed=false;
+ if(g.role&&!reviewAllows(fees,'role',g.role)){
+  $('gRole').value='';
+  changed=true;
+ }
+ if(g.system&&!reviewAllows(reviewRoleRows(fees,$('gRole').value),'system',g.system)){
+  $('gSystem').value='';
+  delete $('gSystem').dataset.suggested;
+  updateCrewNoteTemplate(false);
+  changed=true;
+ }
+ return changed;
+}
 function suggestImportSystem(){
  const field=$('gSystem'),g=gameDraft();
  if(g.source!=='easyRef'||(field.value&&field.dataset.suggested!==field.value))return false;
@@ -4969,27 +5070,35 @@ function suggestImportSystem(){
 }
 function focusImportField(){
  const next=missingImportFields(gameDraft())[0];
- if(next)$(next.id).focus();
+ if(next)focusReviewField(next.id);
 }
 function guideImportChange(event){
  const id=event.target.id;
  if(!['gLeague','gRole','gSystem','gDate','gAssoc','gHall'].includes(id))return;
  if($('gSource').value!=='easyRef')return;
  if(id==='gSystem')delete $('gSystem').dataset.suggested;
- else if(id!=='gHall'&&suggestImportSystem()){
-  updateGameRule(false);refreshGameConditionalFields();
+ else if(id!=='gHall'){
+  const updated=quickReview&&alignReviewChoices(gameDraft());
+  if(suggestImportSystem()||updated){
+   updateGameRule(false);refreshGameConditionalFields();
+  }
  }
+ if(quickReview)renderQuickChoices(gameDraft(),missingImportFields(gameDraft()));
  if(['gLeague','gRole','gSystem'].includes(id)&&event.target.value)focusImportField();
 }
 $('gameForm').addEventListener('change',guideImportChange);
 $('gameReviewJump').onclick=()=>{
  const next=missingImportFields(gameDraft())[0];
- if(next)$(next.id).focus();
+ if(next)focusReviewField(next.id);
 };
 $('gameForm').addEventListener('input',renderEditor);
 $('gameForm').addEventListener('change',renderEditor);
 $('gameForm').addEventListener('invalid',e=>{
  if($('gameExtras').contains(e.target))$('gameExtras').open=true;
+ if(quickReview&&['gRole','gSystem'].includes(e.target.id)){
+  e.preventDefault();
+  if(e.target===$('gameForm').querySelector(':invalid'))focusReviewField(e.target.id);
+ }
 },true);
 $('gameDlg').addEventListener('cancel',e=>{if(!editorCanClose())e.preventDefault()});
 $('cancelGame').onclick=editorClose;
@@ -5036,6 +5145,10 @@ function updateReviewQueueBar(){
  const more=active&&nextReviewId(id)!=null;
  const bar=$('reviewQueueBar');bar.hidden=!active;bar.style.display=active?'flex':'none';
  $('reviewQueueLabel').textContent=active?'Importprüfung · '+(i+1)+' von '+reviewQueue.ids.length:'';
+ if(active){
+  $('reviewProgress').max=reviewQueue.ids.length;
+  $('reviewProgress').value=i+1;
+ }
  $('saveNextReview').hidden=!more;
  $('gameForm').classList.toggle('has-next-review',more);
 }
@@ -5349,7 +5462,7 @@ setTimeout(async()=>{await cloudStartupSync();if(!billingReady){billingReady=tru
 <script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=7.12.0', {updateViaCache:'none'}).then(reg => reg.update()).catch(err => console.warn('Service Worker:', err));
+    navigator.serviceWorker.register('./sw.js?v=7.12.1', {updateViaCache:'none'}).then(reg => reg.update()).catch(err => console.warn('Service Worker:', err));
   });
 }
 (() => {
