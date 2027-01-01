@@ -136,31 +136,37 @@ function paint(img){
   const x=paper.getContext('2d'),sx=paper.width/210,sy=paper.height/297;
   x.drawImage(img,0,0,paper.width,paper.height);
   x.fillStyle='#111';
-  x.textBaseline='top';
+  // Unterkanten der Linien auf der DEB-Vorlage in mm ab Blattoberkante.
+  // Ein fester Abstand zur Schriftgrundlinie lässt Platz für Unterlängen.
+  x.textBaseline='alphabetic';
+  x.textAlign='left';
+  const gap=1.5;
   const font=Math.round(4.55*sy)+'px Arial';
   x.font=font;
-  const draw=(text,left,top,width)=>x.fillText(String(text??''),left*sx,top*sy,width*sx);
-  draw(d.name,54,53.7,94);
-  draw(d.street,54,64.4,94);
-  draw(d.cityFull,54,75,94);
-  draw(d.iban,27,85.6,110);
-  draw(d.bic,154,85.6,38);
-  draw(d.home,13,116.2,83);
-  draw(d.away,113,116.2,81);
-  draw(d.place,33,129.9,62);
-  draw(d.gameDate,122,129.9,59);
-  x.textAlign='center';draw(Number(d.invKm||0).toLocaleString('de-DE',{maximumFractionDigits:1}),64.8,172.7,13);x.textAlign='left';
-  draw(d.city,13,257.9,43);
-  draw(d.gameDate,68.5,257.9,25);
+  const draw=(text,left,lineY,width)=>x.fillText(String(text??''),left*sx,(lineY-gap)*sy,width*sx);
+  draw(d.name,54,59.3,94);
+  draw(d.street,54,69.96,94);
+  draw(d.cityFull,54,80.63,94);
+  draw(d.iban,28,92.31,110);
+  draw(d.bic,152,92.31,39);
+  draw(d.home,14,122.79,81.5);
+  draw(d.away,112.5,122.79,81);
+  draw(d.place,34,136.63,61);
+  draw(d.gameDate,119,135.74,59);
+  x.textAlign='center';
+  draw(Number(d.invKm||0).toLocaleString('de-DE',{maximumFractionDigits:1}),63.7,179.29,13);
+  x.textAlign='left';
+  draw(d.city,14,265.76,41.5);
+  draw(d.gameDate,68.5,265.76,24);
   x.textAlign='right';
-  const value=(k,top)=>draw(money(d[k]),190.8,top,24);
-  value('fee',144.1);
-  value('travel',158.3);
-  value('travel',172.7);
-  value('hotel',187);
-  value('other',201.2);
+  const value=(k,lineY)=>draw(money(d[k]),190.8,lineY,24);
+  value('fee',150.85);
+  value('travel',165.07);
+  value('travel',179.29);
+  value('hotel',193.39);
+  value('other',207.1);
   x.font='bold '+font;
-  value('total',215.6);
+  value('total',221.19);
 }
 let noticeTimer;
 function notify(msg){
